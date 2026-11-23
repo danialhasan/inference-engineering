@@ -1,0 +1,35 @@
+{
+  "name": "baseline-vllm-bf16kv-nospec",
+  "colab_session": "inkling",
+  "ssh_identity": "~/.ssh/inference-windows",
+  "model": "thinkingmachines/Inkling-2-Mini",
+  "model_revision": "b85c3cfa615fc413cc9af3379f491b963f3b586a",
+  "served_model_name": "inkling-2-mini",
+  "engine": "vllm",
+  "remote_venv": "/content/vllm-venv",
+  "remote_port": 8000,
+  "local_tunnel_port": 18000,
+  "health_timeout_s": 600,
+  "server_args": [
+    "--tensor-parallel-size", "1",
+    "--max-model-len", "131072",
+    "--gpu-memory-utilization", "0.90",
+    "--language-model-only",
+    "--reasoning-parser", "inkling",
+    "--enable-auto-tool-choice",
+    "--tool-call-parser", "inkling"
+  ],
+  "server_env": {},
+  "benchmark": {
+    "reps": 6,
+    "max_tokens": 512,
+    "temperature": 0.6,
+    "decode_reasoning_effort": "none",
+    "agent_reasoning_effort": "medium",
+    "agent_max_turns": 8,
+    "concurrency": 4,
+    "prefill_lengths": [4096, 16384],
+    "prefix_cache_tokens": 12000,
+    "needle_context_tokens": 16384
+  }
+}

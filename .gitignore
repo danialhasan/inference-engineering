@@ -1,0 +1,13 @@
+.codex/
+.opencode/
+.agents/
+.openresearch/
+opencode.json
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+logs/
+runs/
+*.log
+.ssh_mux*

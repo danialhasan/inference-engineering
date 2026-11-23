@@ -1,0 +1,28 @@
+<signal name="c1_decode_tok_s" label="c1 Decode" unit="tok/s" digits="1" better="higher" />
+<signal name="c4_agg_tok_s" label="c4 Aggregate" unit="tok/s" digits="1" better="higher" />
+<signal name="decode_tok_s" label="Decode" unit="tok/s" digits="1" better="higher" />
+<signal name="ttft_ms" label="TTFT" unit="ms" digits="1" better="lower" />
+<signal name="ttft_short_tunnel_ms" label="Short TTFT (tunnel)" unit="ms" digits="1" better="lower" />
+<signal name="first_tool_call_ms" label="1st Tool Call" unit="ms" digits="0" better="lower" />
+<signal name="agent_total_s" label="Agent Fix Time" unit="s" digits="2" better="lower" />
+<signal name="agent_pass" label="Coding Agent Gate" labels='{"1":"PASS","0":"FAIL"}' />
+<signal name="needle_pass" label="16K Needle Gate" labels='{"1":"PASS","0":"FAIL"}' />
+<signal name="prefill_tok_s" label="Prefill" unit="tok/s" digits="0" better="higher" />
+<signal name="prefill_4k_tok_s" label="Prefill 4K" unit="tok/s" digits="0" better="higher" />
+<signal name="prefill_16k_tok_s" label="Prefill 16K" unit="tok/s" digits="0" better="higher" />
+<signal name="prefix_cold_ttft_ms" label="Prefix Cold TTFT" unit="ms" digits="0" better="lower" />
+<signal name="prefix_warm_ttft_ms" label="Prefix Warm TTFT" unit="ms" digits="0" better="lower" />
+<signal name="prefix_cache_speedup" label="Prefix Cache Speedup" unit="x" digits="2" better="higher" />
+<signal name="vm_local_ttft_ms" label="VM-Local TTFT" unit="ms" digits="1" better="lower" />
+<signal name="tunnel_overhead_ms" label="SSH Tunnel Overhead" unit="ms" digits="1" better="lower" />
+<signal name="vram_used_gib" label="VRAM Used" unit="GiB" digits="1" />
+<signal name="startup_s" label="Startup" unit="s" digits="1" better="lower" />
+<signal name="rep" label="Prompt" />
+<signal name="length_k" label="Context" />
+<view headline="c1_decode_tok_s first_tool_call_ms">
+  <chart from="decode_reps" x="rep" y="decode_tok_s" mark="bars" ghost="parent" title="Single-User Decode Speed (c1, 6 fixed prompts)" />
+  <stats of="c1_decode_tok_s c4_agg_tok_s first_tool_call_ms agent_total_s agent_pass needle_pass" vs="final" title="Headline Speed &amp; Coding-Agent Quality" />
+  <cells from="gates" title="Functional &amp; Quality Gates" />
+  <chart from="prefill" x="length_k" y="prefill_tok_s" mark="bars" ghost="parent" title="Cold Prefill Throughput (tok/s)" />
+  <stats of="prefix_cold_ttft_ms prefix_warm_ttft_ms prefix_cache_speedup vm_local_ttft_ms tunnel_overhead_ms vram_used_gib startup_s" vs="final" title="Prefix Caching, Transport Overhead &amp; Memory" />
+</view>

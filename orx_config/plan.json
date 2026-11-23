@@ -1,0 +1,14 @@
+{
+  "plan": [
+    {"phase": "setup", "of": 3, "unit": "steps"},
+    {"phase": "gates", "of": 3, "unit": "gates"},
+    {"phase": "bench_decode", "of": 7, "unit": "runs"},
+    {"phase": "bench_prefill", "of": 4, "unit": "probes"}
+  ],
+  "brief": {
+    "question": "What are the baseline coding-agent quality, tool-call latency, decode/prefill throughput, prefix-cache speedup, and SSH transport overhead of Inkling-2-Mini on Colab RTX PRO 6000?",
+    "healthy": "All 3 gates pass (chat_reasoning, coding_agent_tools, needle_16k); c1 decode is >100 tok/s; c4 aggregate beats c1; warm prefix-cache TTFT beats cold TTFT.",
+    "noise": "First server startup takes 60-180s for weight load and CUDA graph capture; subsequent runs reuse an identical running server.",
+    "worth_a_flag": "agent_pass=0, needle_pass=0, LOOP flag, or server startup crash."
+  }
+}
