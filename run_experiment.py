@@ -212,47 +212,47 @@ def _run_with_bridge(
     }
 
     # --- Stage 1: Setup & Hardware Roofline ---
-    with orx.progress(total=3, unit="steps", phase="setup") as p:
-        base_url = bridge.ensure_tunnel()
-        p.step(1)
-        srv_info = bridge.ensure_server(cfg)
-        p.step(2, startup_s=srv_info["startup_s"] or 0.0)
+    run = orx.progress(total=3, unit="steps", phase="setup", interval=0.0)
+    base_url = bridge.ensure_tunnel()
+    run.step(1)
+    srv_info = bridge.ensure_server(cfg)
+    run.step(2, startup_s=srv_info["startup_s"] or 0.0)
 
-        hw = bridge.read_hardware_probe()
-        gpu_before = bridge.probe_gpu_stats()
-        usage_before = bridge.probe_colab_usage()
-        kv_bytes = 1 if ("fp8" in " ".join(cfg["server_args"])) else 2
-        ceilings = compute_summary(
-            bandwidth_gbs=hw["bandwidth_gbs"],
-            bf16_tflops=hw["bf16_tflops"]["8192"],
-            buckets_gb=CHECKPOINT_BUCKETS_GB,
-            vram_gib=hw["vram_gib"],
-        )
-        results["server"] = srv_info
-        results["hardware"] = hw
-        results["gpu_before"] = gpu_before
-        results["colab_usage_before"] = usage_before
-        results["ceilings"] = ceilings
+    hw = bridge.read_hardware_probe()
+    gpu_before = bridge.probe_gpu_stats()
+    usage_before = bridge.probe_colab_usage()
+    ceilings = compute_summary(
+        bandwidth_gbs=hw["bandwidth_gbs"],
+        bf16_tflops=hw["bf16_tflops"]["8192"],
+        buckets_gb=CHECKPOINT_BUCKETS_GB,
+        vram_gib=hw["vram_gib"],
+    )
+    results["server"] = srv_info
+    results["hardware"] = hw
+    results["gpu_before"] = gpu_before
+    results["colab_usage_before"] = usage_before
+    results["ceilings"] = ceilings
 
-        # Warmup request (not measured)
-        stream_chat(
-            base_url,
-            cfg["served_model_name"],
-            [{"role": "user", "content": "Say ready."}],
-            max_tokens=16,
-            temperature=0.0,
-            reasoning_effort="none",
-        )
-        p.step(3, vram_used_gib=round(gpu_before["mem_used_mib"] / 1024.0, 2))
-        print(
-            f"[setup] server={srv_info['engine']} reused={srv_info['reused']} "
-            f"startup_s={srv_info['startup_s']} vram={gpu_before['mem_used_mib']:.0f}/{gpu_before['mem_total_mib']:.0f} MiB "
-            f"bw={hw['bandwidth_gbs']} GB/s c1_ceiling={ceilings['decode_c1_bf16kv']['short_0k']['per_user_tok_s']} tok/s",
-            flush=True,
-        )
+    # Warmup request (not measured)
+    stream_chat(
+        base_url,
+        cfg["served_model_name"],
+        [{"role": "user", "content": "Say ready."}],
+        max_tokens=16,
+        temperature=0.0,
+        reasoning_effort="none",
+    )
+    run.step(3, vram_used_gib=round(gpu_before["mem_used_mib"] / 1024.0, 2))
+    run.flush()
+    print(
+        f"[setup] server={srv_info['engine']} reused={srv_info['reused']} "
+        f"startup_s={srv_info['startup_s']} vram={gpu_before['mem_used_mib']:.0f}/{gpu_before['mem_total_mib']:.0f} MiB "
+        f"bw={hw['bandwidth_gbs']} GB/s c1_ceiling={ceilings['decode_c1_bf16kv']['short_0k']['per_user_tok_s']} tok/s",
+        flush=True,
+    )
 
     # --- Stage 2: Functional & Coding-Agent Quality Gates ---
-    with orx.progress(total=3, unit="gates", phase="gates") as p:
+    with run.phase("gates", total=3, unit="gates") as p:
         # Gate 1: Reasoning separation check
         g1 = stream_chat(
             base_url,
@@ -315,7 +315,7 @@ def _run_with_bridge(
         )
 
     # --- Stage 3: Decode Throughput (c1 median of 6 + c4 aggregate) ---
-    with orx.progress(total=reps + 1, unit="runs", phase="bench_decode") as p:
+    with run.phase("bench_decode", total=reps + 1, unit="runs") as p:
         c1_rates: list[float] = []
         c1_ttfts: list[float] = []
         c1_details: list[dict[str, Any]] = []
@@ -389,7 +389,7 @@ def _run_with_bridge(
         )
 
     # --- Stage 4: Cold Prefill, Multi-Turn Prefix Cache & Transport Overhead ---
-    with orx.progress(total=len(prefill_lengths) + 2, unit="probes", phase="bench_prefill") as p:
+    with run.phase("bench_prefill", total=len(prefill_lengths) + 2, unit="probes") as p:
         prefill_results: dict[str, Any] = {}
         step_n = 0
         for L in prefill_lengths:
