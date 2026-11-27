@@ -1,0 +1,14 @@
+{
+  "plan": [
+    {"phase": "setup", "of": 5, "unit": "steps"},
+    {"phase": "base_eval", "of": 3, "unit": "checks"},
+    {"phase": "evolve", "of": 100, "unit": "iters"},
+    {"phase": "final_eval", "of": 4, "unit": "checks"}
+  ],
+  "brief": {
+    "question": "Does vanilla full-parameter ES (N=30, sigma=1e-3, alpha=5e-4) reproduce Qiu et al. (arXiv:2509.24372) on Qwen2.5-1.5B-Instruct Countdown, and what are its ES Paradox rate, Pass@8 coverage, weight drift, and off-task KL?",
+    "healthy": "Base Countdown accuracy starts near ~1% and climbs steadily over iterations; train_reward rises from ~0.05-0.10 toward 0.30+; iter_s stays steady; offtask_qa_acc remains coherent.",
+    "noise": "Early iterations can fluctuate slightly in train_reward; eval_acc updates every 10 iterations while train_reward updates every iteration.",
+    "worth_a_flag": "train_reward_std stays 0.0 across several iterations, eval_acc collapses to 0 after rising, NaN metrics, or remote vLLM crash."
+  }
+}

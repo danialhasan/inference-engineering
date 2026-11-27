@@ -1,0 +1,22 @@
+<signal name="final_acc" label="Test Pass@1" scale="100" unit="%" digits="2" better="higher" />
+<signal name="eval_acc" label="Held-out Acc" scale="100" unit="%" digits="2" better="higher" />
+<signal name="base_acc" label="Base Acc" scale="100" unit="%" digits="2" />
+<signal name="eval_passk" label="Pass@8" scale="100" unit="%" digits="1" better="higher" />
+<signal name="final_passk" label="Final Pass@8" scale="100" unit="%" digits="1" better="higher" />
+<signal name="eval_format_acc" label="Format Acc" scale="100" unit="%" digits="1" better="higher" />
+<signal name="train_reward" label="Pop Mean Reward" digits="4" better="higher" />
+<signal name="train_reward_max" label="Pop Max Reward" digits="4" />
+<signal name="parent_reward" label="Parent Reward" digits="4" better="higher" />
+<signal name="frac_offspring_worse" label="Offspring Worse" scale="100" unit="%" digits="1" />
+<signal name="delta_l2" label="Weight Drift L2" digits="3" better="lower" />
+<signal name="offtask_kl" label="Off-task KL" digits="4" better="lower" />
+<signal name="offtask_qa_acc" label="Off-task QA" scale="100" unit="%" digits="1" better="higher" />
+<signal name="iter_s" label="Iter Time" unit="s" digits="1" better="lower" />
+<signal name="iter" label="Iter" digits="0" />
+<view headline="final_acc eval_acc train_reward">
+  <chart y="eval_acc" ghost="parent" phase="evolve" title="Held-out Countdown Accuracy (500-prompt eval)" />
+  <chart y="parent_reward train_reward train_reward_max" ghost="parent" phase="evolve" title="ES Fitness &amp; ES Paradox (Parent vs. Offspring Mean/Max)" />
+  <stats of="final_acc eval_acc base_acc final_passk offtask_kl offtask_qa_acc delta_l2 iter_s" vs="final" title="Headline Accuracy, Coverage, Drift &amp; Speed" />
+  <chart y="delta_l2" ghost="parent" phase="evolve" title="Cumulative Parameter Drift L2 from Base" />
+  <table name="checkpoints" columns="iter eval_acc train_reward parent_reward delta_l2" vs="final" title="Checkpoint Log" />
+</view>
