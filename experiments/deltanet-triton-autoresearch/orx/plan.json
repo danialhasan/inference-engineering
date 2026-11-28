@@ -1,0 +1,10 @@
+{
+  "run_command": "ORX_RUN=1 python3 bench.py --device auto --dtype auto --batches 1,8,32,64 --draft-ks 1,4,8,16 --orx --json-out results/bench_summary.json",
+  "primary_metric": "geomean_spec_speedup_x",
+  "direction": "maximize",
+  "stages": [
+    { "id": "oracle_gate", "label": "FP32 Numerical Oracle Gate", "unit": "gates" },
+    { "id": "roofline_sweep", "label": "Roofline & Speculative Rollback Sweep", "unit": "configs" },
+    { "id": "quant_pareto", "label": "State Precision Pareto", "unit": "precisions" }
+  ]
+}

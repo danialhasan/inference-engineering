@@ -1,0 +1,2 @@
+timestamp	exp_id	device	dtype	status	geomean_spec_speedup_x	step_b1_bw_gbps	step_b32_bw_gbps	step_b32_pct_peak	spec_k8_b1_speedup_x	spec_k16_b8_speedup_x	oracle_max_abs_err	hypothesis_and_notes
+2026-11-28	local-mps-baseline	Apple M2 Pro (MPS)	float32	BASELINE	3.1152	2.76	26.02	13.01	1.449	2.854	1.79e-07	Local MPS fallback (vectorized fixed-shape Copy-on-Accept delta rollback; 8.61x at B=64 K=16, 2.86x branching tree K=16; Triton CUDA pending Colab run)

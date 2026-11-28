@@ -1,0 +1,14 @@
+<view>
+  <stages />
+  <metrics>
+    <metric key="geomean_spec_speedup_x" label="Geomean Speculative Speedup" format="0.00x" higher-is-better="true" />
+    <metric key="step_b1_eff_bw_gbps" label="Decode Step B=1 Eff BW" format="0.0 GB/s" higher-is-better="true" />
+    <metric key="step_b32_eff_bw_gbps" label="Decode Step B=32 Eff BW" format="0.0 GB/s" higher-is-better="true" />
+    <metric key="step_b32_pct_peak_bw" label="Decode Step B=32 % Peak BW" format="0.0%" higher-is-better="true" />
+    <metric key="spec_k8_b1_speedup_x" label="Spec Verify K=8 B=1 Speedup" format="0.00x" higher-is-better="true" />
+    <metric key="spec_k16_b8_speedup_x" label="Spec Verify K=16 B=8 Speedup" format="0.00x" higher-is-better="true" />
+    <metric key="oracle_max_abs_err" label="Oracle Max Abs Error" format="0.00e+0" higher-is-better="false" />
+  </metrics>
+  <bars group="config" metric="speedup_x" label="Speedup vs Snapshot-Copy Rollback &amp; Eager Decode" />
+  <cells row="id" status="status" label="Numerical Oracle &amp; Roofline Gate Matrix" />
+</view>
