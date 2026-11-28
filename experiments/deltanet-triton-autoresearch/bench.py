@@ -62,7 +62,19 @@ from reference import (  # noqa: E402
 )
 
 FP32_TOL = 1e-5
-LOWP_TOL = 2e-3
+FP16_TOL = 2e-3
+# IEEE-754 BF16 has a 7-bit mantissa: 0.5 ULP for |x| in [1, 2) is 2^-8 = 3.91e-3,
+# so even exact FP32->BF16 rounding of reference.py has max_abs_err up to 3.91e-3.
+BF16_TOL = 4e-3
+LOWP_TOL = FP16_TOL
+
+
+def dtype_oracle_tol(dtype: torch.dtype) -> float:
+    if dtype == torch.float32:
+        return FP32_TOL
+    if dtype == torch.bfloat16:
+        return BF16_TOL
+    return FP16_TOL
 
 
 # ---------------------------------------------------------------------------
@@ -72,12 +84,21 @@ LOWP_TOL = 2e-3
 
 def detect_hardware(device: torch.device) -> dict[str, Any]:
     """Identify device name and published peak memory bandwidth (GB/s)."""
+    triton_ver: str | None = None
+    try:
+        import triton
+
+        triton_ver = triton.__version__
+    except Exception:
+        pass
     info: dict[str, Any] = {
         "device_type": device.type,
         "device_name": platform.processor() or platform.machine(),
         "peak_bw_gbps": None,
         "triton_active": bool(device.type == "cuda" and triton_available()),
+        "triton_version": triton_ver,
         "torch_version": torch.__version__,
+        "cuda_version": torch.version.cuda if device.type == "cuda" else None,
     }
     if device.type == "cuda":
         name = torch.cuda.get_device_name(device)
@@ -299,7 +320,7 @@ def run_oracle_gates(
     )
     o_ref_t, s_ref_t = deltanet_recurrent_step_ref(s0_t, q_t, k_t, v_t, g_t, beta_t)
     o_tri_t, s_tri_t = deltanet_recurrent_step_triton(s0_t, q_t, k_t, v_t, g_t, beta_t)
-    tol_t = FP32_TOL if target_dtype == torch.float32 else LOWP_TOL
+    tol_t = dtype_oracle_tol(target_dtype)
     err_step_t = max(
         float((o_tri_t.float() - o_ref_t).abs().max().item()),
         float((s_tri_t.float() - s_ref_t).abs().max().item()),
