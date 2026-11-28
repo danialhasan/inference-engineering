@@ -1,0 +1,14 @@
+<view>
+  <stages />
+  <metrics>
+    <metric key="slot_spec_speedup_x" label="Slot-Parallel Speedup vs Monolithic" format="0.00x" higher-is-better="true" />
+    <metric key="spec_compact_plus_speedup_x" label="SpecCompact+ Compaction Speedup" format="0.00x" higher-is-better="true" />
+    <metric key="slot_acceptance_rate_pct" label="Draft Slot Acceptance Rate" format="0.0%" higher-is-better="true" />
+    <metric key="monolithic_retention_pct" label="Monolithic Factual Retention" format="0.0%" higher-is-better="true" />
+    <metric key="spec_compact_plus_retention_pct" label="SpecCompact+ Factual Retention" format="0.0%" higher-is-better="true" />
+    <metric key="ttft_prefetch_speedup_x" label="Next-Turn TTFT Speedup (Warm vs Cold)" format="0.00x" higher-is-better="true" />
+    <metric key="ttft_vs_full_context_x" label="Next-Turn TTFT Speedup vs Uncompacted" format="0.00x" higher-is-better="true" />
+  </metrics>
+  <bars group="method" metric="compaction_latency_ms" label="Compaction Latency (ms)" />
+  <cells row="id" status="status" label="KV-Equivalence &amp; Hallucination-Guard Oracle Gates" />
+</view>

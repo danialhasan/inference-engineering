@@ -1,0 +1,15 @@
+<view>
+  <stages />
+  <metrics>
+    <metric key="dense_prose_ppl" label="Dense Prose PPL" format="0.00" higher-is-better="false" />
+    <metric key="dense_code_ppl" label="Dense Code PPL" format="0.00" higher-is-better="false" />
+    <metric key="dense_decode_b1_tok_s" label="Dense Decode B=1" format="0.0 tok/s" higher-is-better="true" />
+    <metric key="pareto_20pct_speedup_x" label="20% Carved Decode Speedup" format="0.00x" higher-is-better="true" />
+    <metric key="pareto_30pct_speedup_x" label="30% Carved Decode Speedup" format="0.00x" higher-is-better="true" />
+    <metric key="full_attn_survival_code_20" label="Code 20% Full-Attn Survival" format="0.0%" higher-is-better="true" />
+    <metric key="deltanet_attn_survival_code_20" label="Code 20% DeltaNet-Attn Survival" format="0.0%" higher-is-better="true" />
+    <metric key="parity_max_abs_err" label="Physical Carving Max Logit Err" format="0.00e+0" higher-is-better="false" />
+  </metrics>
+  <bars group="config" metric="decode_speedup_x" label="Autoregressive Decode Speedup vs Dense Baseline" />
+  <cells row="id" status="status" label="Physical Carving Equivalence &amp; Sparsity Gates" />
+</view>

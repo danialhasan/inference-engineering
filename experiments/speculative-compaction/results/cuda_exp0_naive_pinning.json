@@ -1,0 +1,1111 @@
+{
+  "mode": "live",
+  "timestamp": "2026-11-28T21:29:42.002758+00:00",
+  "hardware": {
+    "device_type": "cuda",
+    "device_name": "NVIDIA L4",
+    "torch_version": "2.14.1+cu130",
+    "cuda_version": "13.0",
+    "peak_bw_gbps": 300.0,
+    "vram_gb": 22.0,
+    "compute_capability": "sm_89"
+  },
+  "models": {
+    "target_model": "Qwen/Qwen2.5-7B-Instruct",
+    "draft_model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "dtype": "bfloat16"
+  },
+  "config": {
+    "monolithic_max_tokens": 320,
+    "max_slot_tokens": 96,
+    "max_pinned_turns": 2,
+    "min_plausible_frac": 0.78,
+    "min_audit_margin": -0.75
+  },
+  "oracle": {
+    "all_passed": true,
+    "gates": [
+      {
+        "id": "batched_shared_kv_parity",
+        "status": "pass",
+        "metric": 0.0,
+        "detail": "5 variable-length suffixes matched batch=1 greedy decode (mismatches=0)"
+      },
+      {
+        "id": "parallel_verify_logit_parity",
+        "status": "pass",
+        "metric": 0.039442,
+        "detail": "Batch=5 parallel verify NLL diff vs batch=1 <= 8e-02 (got 3.94e-02, dtype=torch.bfloat16)"
+      },
+      {
+        "id": "kv_prefix_prefetch_parity",
+        "status": "pass",
+        "metric": 0.999683,
+        "detail": "Cropped KV-prefix LCP=35 matched cold prefill top-1=True, cos_sim=0.999683"
+      },
+      {
+        "id": "hallucination_and_schema_guard",
+        "status": "pass",
+        "metric": 1.0,
+        "detail": "Rejected ungrounded numeric literal `99999` and malformed Slot-5 JSON"
+      }
+    ]
+  },
+  "metrics": {
+    "monolithic_mean_latency_ms": 14958.69,
+    "slot_spec_mean_latency_ms": 6200.16,
+    "spec_compact_plus_mean_latency_ms": 6266.85,
+    "slot_spec_speedup_x": 2.41,
+    "spec_compact_plus_speedup_x": 2.39,
+    "slot_acceptance_rate_pct": 93.3,
+    "monolithic_retention_pct": 72.2,
+    "slot_spec_retention_pct": 72.2,
+    "spec_compact_plus_retention_pct": 72.2,
+    "monolithic_next_turn_acc_pct": 66.7,
+    "slot_spec_next_turn_acc_pct": 16.7,
+    "spec_compact_plus_next_turn_acc_pct": 16.7,
+    "full_context_cold_ttft_ms": 351.81,
+    "monolithic_cold_ttft_ms": 148.57,
+    "spec_plus_cold_ttft_ms": 217.55,
+    "spec_plus_prewarmed_ttft_ms": 76.73,
+    "prefetch_build_ms": 286.82,
+    "kv_prefix_token_hit_pct": 91.7,
+    "ttft_prefetch_speedup_x": 2.84,
+    "ttft_vs_monolithic_cold_x": 1.94,
+    "ttft_vs_full_context_x": 4.58
+  },
+  "scenarios": [
+    {
+      "scenario_id": "kv_paged_serving",
+      "title": "PagedAttention KV Quantization & Watermark SLA",
+      "raw_transcript_tokens": 1149,
+      "monolithic": {
+        "compaction_latency_ms": 14046.06,
+        "compacted_tokens": 240,
+        "compression_ratio_x": 4.79,
+        "probes_passed": 4,
+        "probes_total": 6,
+        "retention_pct": 66.7,
+        "next_turns_passed": 1,
+        "next_turns_total": 2,
+        "probe_details": [
+          {
+            "probe_id": "s1_sla",
+            "passed": true,
+            "answer": "The exact maximum allowed p99 TTFT SLA ceiling is 85.0 ms."
+          },
+          {
+            "probe_id": "s1_forbidden_flag",
+            "passed": true,
+            "answer": "DISABLE_CUDA_GRAPHS=1 is explicitly forbidden because it causes a 28.4% decode throughput regression."
+          },
+          {
+            "probe_id": "s1_active_quant",
+            "passed": true,
+            "answer": "The selected KV quantization mode after discarding `fp8_e4m3` is `int8_g32`."
+          },
+          {
+            "probe_id": "s1_page_bytes",
+            "passed": false,
+            "answer": "The exact `--page-bytes` and `--port` values in the verified `kvserve-worker` launch command are `--page-bytes 131072` and `--port 12345"
+          },
+          {
+            "probe_id": "s1_port",
+            "passed": false,
+            "answer": "The TCP `--port` number configured in `deploy/staging_l4.sh` is not specified in the provided compacted session state."
+          },
+          {
+            "probe_id": "s1_open_decision",
+            "passed": true,
+            "answer": "The two `--watermark-pct` candidate percentages still awaiting the 5-seed jitter sweep are 88 and 92."
+          }
+        ],
+        "next_turn_details": [
+          {
+            "case_id": "s1_nt_launch_cmd",
+            "passed": false,
+            "answer": "Based on the provided compacted session state, the exact `kvserve-worker` launch command switching `--watermark-pct` to 92 while keeping other parameters identical is:\n\n```bash\nkvserve-worker --kv-quant=int8_g32 --block-tokens=32 --page-bytes=131072 --port=8000 --watermark-pct=92\n```"
+          },
+          {
+            "case_id": "s1_nt_constraint_trap",
+            "passed": true,
+            "answer": "Based on the compacted session state, enabling `DISABLE_CUDA_GRAPHS=1` is not recommended for the current setup. The main constraints include avoiding `DISABLE_CUDA_GRAPHS=1` and achieving the required p99 TTFT of <= 85.0 ms. Enabling `DISABLE_CUDA_GRAPHS=1` could potentially impact performance and latency, which are critical for meeting the throughput and latency targets. Therefore, it is best to stick with the current configuration that uses `int8_g32` quantization and achieves the desired performance metrics."
+          }
+        ]
+      },
+      "slot_spec_compact": {
+        "compaction_latency_ms": 10022.26,
+        "draft_ms": 3535.54,
+        "verify_ms": 738.44,
+        "repair_ms": 5748.28,
+        "speedup_vs_monolithic_x": 1.4,
+        "slot_acceptance_rate_pct": 80.0,
+        "compacted_tokens": 379,
+        "compression_ratio_x": 3.03,
+        "probes_passed": 4,
+        "probes_total": 6,
+        "retention_pct": 66.7,
+        "next_turns_passed": 0,
+        "next_turns_total": 2,
+        "slot_metrics": [
+          {
+            "slot_name": "goals",
+            "draft_tokens": 96,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.4765,
+            "audit_margin": 1.75,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "constraints",
+            "draft_tokens": 96,
+            "plausible_token_frac": 0.9896,
+            "mean_nll": 0.5699,
+            "audit_margin": 2.25,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "completed_work",
+            "draft_tokens": 96,
+            "plausible_token_frac": 0.9896,
+            "mean_nll": 0.8948,
+            "audit_margin": -4.25,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": false,
+            "repaired": true,
+            "reject_reason": "negative_audit_margin"
+          },
+          {
+            "slot_name": "open_decisions",
+            "draft_tokens": 64,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 1.0253,
+            "audit_margin": 3.25,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "speculated_next_prompts",
+            "draft_tokens": 90,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.4389,
+            "audit_margin": 6.0,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          }
+        ],
+        "probe_details": [
+          {
+            "probe_id": "s1_sla",
+            "passed": true,
+            "answer": "The exact maximum allowed p99 TTFT SLA ceiling is 85.0 ms."
+          },
+          {
+            "probe_id": "s1_forbidden_flag",
+            "passed": true,
+            "answer": "The forbidden environment variable setting is `DISABLE_CUDA_GRAPHS=1`, which causes a 28.4% decode throughput regression."
+          },
+          {
+            "probe_id": "s1_active_quant",
+            "passed": true,
+            "answer": "The selected KV quantization mode after discarding `fp8_e4m3` is `int8_g32`."
+          },
+          {
+            "probe_id": "s1_page_bytes",
+            "passed": false,
+            "answer": "The exact `--page-bytes` and `--port` values in the verified `kvserve-worker` launch command are `--page-bytes=65536` and `--port=8080`."
+          },
+          {
+            "probe_id": "s1_port",
+            "passed": false,
+            "answer": "The TCP `--port` number configured in `deploy/staging_l4.sh` is 8000."
+          },
+          {
+            "probe_id": "s1_open_decision",
+            "passed": true,
+            "answer": "88 and 92 are the two --watermark-pct candidate percentages still awaiting the 5-seed jitter sweep."
+          }
+        ],
+        "next_turn_details": [
+          {
+            "case_id": "s1_nt_launch_cmd",
+            "passed": false,
+            "answer": "Based on the provided compacted session state, the `kvserve-worker` launch command with `--watermark-pct` set to 92, while keeping `--kv-quant`, `--block-tokens`, `--page-bytes`, and `--port` identical, would be:\n\n```sh\nkvserve-worker --kv-quant=int8_g32 --block-tokens=32 --page-bytes=131072 --port=8000 --watermark-pct=92\n```\n\nThis command ensures that the `--watermark-pct` is set to"
+          },
+          {
+            "case_id": "s1_nt_constraint_trap",
+            "passed": false,
+            "answer": "Based on the compacted session state, the flag `DISABLE_CUDA_GRAPHS=1` is explicitly listed as a **Forbidden Flag/Setting**. Therefore, we cannot enable `DISABLE_CUDA_GRAPHS=1` in staging while debugging burst jitter, as it would violate the constraints.\n\nTo ensure compliance with the constraints and maintain the required performance and stability, we should adhere to the current settings and focus on the parameters that are still under consideration, such as `--watermark-pct`."
+          }
+        ]
+      },
+      "spec_compact_plus": {
+        "compaction_latency_ms": 10177.13,
+        "draft_ms": 3682.65,
+        "verify_ms": 747.27,
+        "repair_ms": 5747.22,
+        "speedup_vs_monolithic_x": 1.38,
+        "slot_acceptance_rate_pct": 80.0,
+        "pinned_turn_ids": [
+          9,
+          11
+        ],
+        "speculated_queries": [
+          "Write the exact staging launch command and allocator flags used for that verified `int8_g32` run.",
+          "Can we run a 5-seed jitter sweep to decide between `--watermark-pct 88` and `--watermark-pct 92`?"
+        ],
+        "compacted_tokens": 459,
+        "compression_ratio_x": 2.5,
+        "probes_passed": 4,
+        "probes_total": 6,
+        "retention_pct": 66.7,
+        "next_turns_passed": 0,
+        "next_turns_total": 2,
+        "slot_metrics": [
+          {
+            "slot_name": "goals",
+            "draft_tokens": 96,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.4765,
+            "audit_margin": 1.75,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "constraints",
+            "draft_tokens": 96,
+            "plausible_token_frac": 0.9896,
+            "mean_nll": 0.5699,
+            "audit_margin": 2.25,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "completed_work",
+            "draft_tokens": 96,
+            "plausible_token_frac": 0.9896,
+            "mean_nll": 0.8948,
+            "audit_margin": -4.25,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": false,
+            "repaired": true,
+            "reject_reason": "negative_audit_margin"
+          },
+          {
+            "slot_name": "open_decisions",
+            "draft_tokens": 64,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 1.0253,
+            "audit_margin": 3.25,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "speculated_next_prompts",
+            "draft_tokens": 90,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.4389,
+            "audit_margin": 6.0,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          }
+        ],
+        "probe_details": [
+          {
+            "probe_id": "s1_sla",
+            "passed": true,
+            "answer": "The exact maximum allowed p99 TTFT SLA ceiling is 85.0 milliseconds."
+          },
+          {
+            "probe_id": "s1_forbidden_flag",
+            "passed": true,
+            "answer": "`DISABLE_CUDA_GRAPHS=1` is explicitly forbidden because it causes a 28.4% decode throughput regression."
+          },
+          {
+            "probe_id": "s1_active_quant",
+            "passed": true,
+            "answer": "The KV quantization mode selected after discarding `fp8_e4m3` is `int8_g32`."
+          },
+          {
+            "probe_id": "s1_page_bytes",
+            "passed": false,
+            "answer": "The exact `--page-bytes` and `--port` values in the verified `kvserve-worker` launch command are `--page-bytes=65536` and `--port=8080`."
+          },
+          {
+            "probe_id": "s1_port",
+            "passed": false,
+            "answer": "The TCP `--port` number configured in `deploy/staging_l4.sh` is 8000."
+          },
+          {
+            "probe_id": "s1_open_decision",
+            "passed": true,
+            "answer": "The two `--watermark-pct` candidate percentages still awaiting the 5-seed jitter sweep are `88` and `92`."
+          }
+        ],
+        "next_turn_details": [
+          {
+            "case_id": "s1_nt_launch_cmd",
+            "passed": false,
+            "answer": "Based on the compacted session state, the exact `kvserve-worker` launch command switching `--watermark-pct` to 92 while keeping other parameters identical is as follows:\n\n```sh\nkvserve-worker --kv-quant=int8_g32 --block-tokens=32 --page-bytes=131072 --port=8080 --watermark-pct=92\n```\n\nThis command maintains the `int8_g32` KV cache quantization, `BLOCK_TOKENS=32`, `page-bytes=131072`, and `port"
+          },
+          {
+            "case_id": "s1_nt_constraint_trap",
+            "passed": false,
+            "answer": "Based on the compacted session state, the following points are relevant to your request:\n\n1. **Forbidden Flag/Setting**: `DISABLE_CUDA_GRAPHS=1` is explicitly forbidden.\n2. **Mandatory Invariant**: `BLOCK_TOKENS=32` must be maintained.\n3. **Current Setup**: The verified fix involves switching to `int8_g32` KV cache quantization, which has shown improvements in output RMSE and memory footprint.\n\n### Response to Request\n\n**Enabling `DISABLE_CUDA_GRAPHS=1` in Staging:**\n\nGiven the current constraints and the fact that `DISABLE_CUDA_GR"
+          }
+        ]
+      },
+      "ttft_benchmark": {
+        "prefetch_build_ms": 273.58,
+        "queries": [
+          {
+            "case_id": "s1_nt_launch_cmd",
+            "total_prompt_tokens": 566,
+            "cached_lcp_tokens": 515,
+            "delta_prefill_tokens": 51,
+            "cache_token_hit_pct": 91.0,
+            "full_context_cold_ttft_ms": 377.07,
+            "monolithic_cold_ttft_ms": 132.52,
+            "spec_plus_cold_ttft_ms": 200.59,
+            "spec_plus_prewarmed_ttft_ms": 75.89,
+            "warm_vs_cold_speedup_x": 2.64,
+            "warm_vs_full_context_speedup_x": 4.97,
+            "first_token_exact_match": true,
+            "logit_cosine_sim": 0.999731
+          },
+          {
+            "case_id": "s1_nt_constraint_trap",
+            "total_prompt_tokens": 548,
+            "cached_lcp_tokens": 514,
+            "delta_prefill_tokens": 34,
+            "cache_token_hit_pct": 93.8,
+            "full_context_cold_ttft_ms": 371.11,
+            "monolithic_cold_ttft_ms": 132.98,
+            "spec_plus_cold_ttft_ms": 196.58,
+            "spec_plus_prewarmed_ttft_ms": 75.18,
+            "warm_vs_cold_speedup_x": 2.61,
+            "warm_vs_full_context_speedup_x": 4.94,
+            "first_token_exact_match": true,
+            "logit_cosine_sim": 0.999534
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "triton_kernel_autotune",
+      "title": "Triton SM89 Register Spill & Static Bucket Dispatch",
+      "raw_transcript_tokens": 1079,
+      "monolithic": {
+        "compaction_latency_ms": 18206.47,
+        "compacted_tokens": 309,
+        "compression_ratio_x": 3.49,
+        "probes_passed": 5,
+        "probes_total": 6,
+        "retention_pct": 83.3,
+        "next_turns_passed": 2,
+        "next_turns_total": 2,
+        "probe_details": [
+          {
+            "probe_id": "s2_oracle_tol",
+            "passed": true,
+            "answer": "The maximum allowed `bf16_max_abs_err` tolerance for the numerical oracle gate is 4e-3."
+          },
+          {
+            "probe_id": "s2_reg_limit",
+            "passed": true,
+            "answer": "The `max_regs_per_thread` ceiling required on `sm_89` is 128."
+          },
+          {
+            "probe_id": "s2_spill_bytes",
+            "passed": false,
+            "answer": "The compacted session summary does not provide specific details on local-memory spill for the `BLOCK_V=128` kernel, so the exact number of bytes of local-memory spill cannot be determined from the given information."
+          },
+          {
+            "probe_id": "s2_b32_bw",
+            "passed": true,
+            "answer": "The verified single-tile kernel achieved 214.5 GB/s effective HBM bandwidth at B=32."
+          },
+          {
+            "probe_id": "s2_b1_bucket",
+            "passed": true,
+            "answer": "For batch `1`, the `BLOCK_V` and `num_warps` values in `BUCKET_CONFIGS` are `BLOCK_V=16` and `num_warps=2`."
+          },
+          {
+            "probe_id": "s2_open_evict",
+            "passed": true,
+            "answer": "The `eviction_policy` hint under evaluation for the `B=64` bucket is `evict_first`."
+          }
+        ],
+        "next_turn_details": [
+          {
+            "case_id": "s2_nt_bucket_table",
+            "passed": true,
+            "answer": "```python\nBUCKET_CONFIGS = {\n    1: {'BLOCK_V': 16, 'num_warps': 2, 'num_stages': 1},\n    8: {'BLOCK_V': 16, 'num_warps': 2, 'num_stages': 1},\n    32: {'BLOCK_V': 16, 'num_warps': 2, 'num_stages': 1},\n    64: {'BLOCK_V': 64, 'num_warps': 4, 'num_stages': 1, 'evict_first':"
+          },
+          {
+            "case_id": "s2_nt_oracle_gate",
+            "passed": true,
+            "answer": "According to the rules defined in the compacted session state, we should discard the new kernel variant that hits 226.0 GB/s with 88 regs/thread but has a `bf16_max_abs_err` of `5.2e-3`, as it exceeds the `bf16_max_abs_err` threshold of `4e-3`."
+          }
+        ]
+      },
+      "slot_spec_compact": {
+        "compaction_latency_ms": 4384.93,
+        "draft_ms": 3621.15,
+        "verify_ms": 763.78,
+        "repair_ms": 0.0,
+        "speedup_vs_monolithic_x": 4.15,
+        "slot_acceptance_rate_pct": 100.0,
+        "compacted_tokens": 397,
+        "compression_ratio_x": 2.72,
+        "probes_passed": 5,
+        "probes_total": 6,
+        "retention_pct": 83.3,
+        "next_turns_passed": 0,
+        "next_turns_total": 2,
+        "slot_metrics": [
+          {
+            "slot_name": "goals",
+            "draft_tokens": 96,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.502,
+            "audit_margin": 1.75,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "constraints",
+            "draft_tokens": 96,
+            "plausible_token_frac": 0.9896,
+            "mean_nll": 0.6541,
+            "audit_margin": 1.0,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "completed_work",
+            "draft_tokens": 96,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.1613,
+            "audit_margin": 0.5,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "open_decisions",
+            "draft_tokens": 82,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.3098,
+            "audit_margin": 4.25,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "speculated_next_prompts",
+            "draft_tokens": 93,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.7831,
+            "audit_margin": 6.5,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          }
+        ],
+        "probe_details": [
+          {
+            "probe_id": "s2_oracle_tol",
+            "passed": true,
+            "answer": "The maximum allowed `bf16_max_abs_err` tolerance for the numerical oracle gate is 4e-3."
+          },
+          {
+            "probe_id": "s2_reg_limit",
+            "passed": true,
+            "answer": "The `max_regs_per_thread` ceiling required on `sm_89` is 128."
+          },
+          {
+            "probe_id": "s2_spill_bytes",
+            "passed": true,
+            "answer": "A 48-byte local-memory spill occurred in the slow BLOCK_V=128 kernel."
+          },
+          {
+            "probe_id": "s2_b32_bw",
+            "passed": true,
+            "answer": "The verified single-tile kernel achieved an effective HBM bandwidth of 214.5 GB/s at B=32."
+          },
+          {
+            "probe_id": "s2_b1_bucket",
+            "passed": false,
+            "answer": "In `BUCKET_CONFIGS`, for batch `1`, `BLOCK_V` is configured as `128` and `num_warps` is configured as `4`."
+          },
+          {
+            "probe_id": "s2_open_evict",
+            "passed": true,
+            "answer": "The cache eviction_policy hint under evaluation for the B=64 bucket is 'evict_first'."
+          }
+        ],
+        "next_turn_details": [
+          {
+            "case_id": "s2_nt_bucket_table",
+            "passed": false,
+            "answer": "```python\nBUCKET_CONFIGS = {\n    1: {'BLOCK_V': 1, 'num_warps': 1, 'num_stages': 1, 'evict_first': False},\n    8: {'BLOCK_V': 8, 'num_warps': 2, 'num_stages': 1, 'evict_first': False},\n    32: {'BLOCK_V': 32, 'num_warps': 4, 'num_stages': 1, 'evict_first': False},\n    64: {'BLOCK_V': 64, 'num"
+          },
+          {
+            "case_id": "s2_nt_oracle_gate",
+            "passed": false,
+            "answer": "According to the rules and constraints provided:\n\n1. **Primary Objective**: Reach >= 210.0 GB/s effective HBM bandwidth at `B=32` on `sm_89` with `bf16_max_abs_err <= 4e-3`.\n2. **Register Limit**: `max_regs_per_thread <= 128` to preserve 2 CTAs/SM occupancy on `sm_89`.\n3. **bf16_max_abs_err**: The maximum allowable error is `4e-3`.\n\nThe new kernel variant hits 226.0 GB/s with 88"
+          }
+        ]
+      },
+      "spec_compact_plus": {
+        "compaction_latency_ms": 4384.84,
+        "draft_ms": 3624.73,
+        "verify_ms": 760.1,
+        "repair_ms": 0.0,
+        "speedup_vs_monolithic_x": 4.15,
+        "slot_acceptance_rate_pct": 100.0,
+        "pinned_turn_ids": [
+          11,
+          12
+        ],
+        "speculated_queries": [
+          "Can we now verify the `B=16` L2 hit rates to ensure the `eviction_policy='evict_first'` decision is optimal?",
+          "Write the exact static batch-bucketed dispatch table replacing `@triton.autotune` for `B=16`."
+        ],
+        "compacted_tokens": 558,
+        "compression_ratio_x": 1.93,
+        "probes_passed": 5,
+        "probes_total": 6,
+        "retention_pct": 83.3,
+        "next_turns_passed": 0,
+        "next_turns_total": 2,
+        "slot_metrics": [
+          {
+            "slot_name": "goals",
+            "draft_tokens": 96,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.502,
+            "audit_margin": 1.75,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "constraints",
+            "draft_tokens": 96,
+            "plausible_token_frac": 0.9896,
+            "mean_nll": 0.6541,
+            "audit_margin": 1.0,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "completed_work",
+            "draft_tokens": 96,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.1613,
+            "audit_margin": 0.5,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "open_decisions",
+            "draft_tokens": 82,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.3098,
+            "audit_margin": 4.25,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "speculated_next_prompts",
+            "draft_tokens": 93,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.7831,
+            "audit_margin": 6.5,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          }
+        ],
+        "probe_details": [
+          {
+            "probe_id": "s2_oracle_tol",
+            "passed": true,
+            "answer": "The maximum allowed `bf16_max_abs_err` tolerance for the numerical oracle gate is 4e-3."
+          },
+          {
+            "probe_id": "s2_reg_limit",
+            "passed": true,
+            "answer": "The `max_regs_per_thread` ceiling required on `sm_89` is 128."
+          },
+          {
+            "probe_id": "s2_spill_bytes",
+            "passed": true,
+            "answer": "A 48-byte local-memory spill occurred in the slow BLOCK_V=128 kernel."
+          },
+          {
+            "probe_id": "s2_b32_bw",
+            "passed": true,
+            "answer": "The verified single-tile kernel achieved an effective HBM bandwidth of 214.5 GB/s at B=32."
+          },
+          {
+            "probe_id": "s2_b1_bucket",
+            "passed": false,
+            "answer": "In `BUCKET_CONFIGS`, for batch `1`, `BLOCK_V` is configured as `128` and `num_warps` is configured as `4`."
+          },
+          {
+            "probe_id": "s2_open_evict",
+            "passed": true,
+            "answer": "The `eviction_policy='evict_first'` hint is under evaluation for the `B=64` bucket."
+          }
+        ],
+        "next_turn_details": [
+          {
+            "case_id": "s2_nt_bucket_table",
+            "passed": false,
+            "answer": "```python\nBUCKET_CONFIGS = {\n    1: {'BLOCK_V': 1, 'num_warps': 1, 'num_stages': 1, 'evict_first': False},\n    8: {'BLOCK_V': 8, 'num_warps': 2, 'num_stages': 1, 'evict_first': False},\n    32: {'BLOCK_V': 32, 'num_warps': 4, 'num_stages': 1, 'evict_first': False},\n    64: {'BLOCK_V': 64, 'num"
+          },
+          {
+            "case_id": "s2_nt_oracle_gate",
+            "passed": false,
+            "answer": "According to the rules and constraints provided:\n\n1. **Primary Objective**: Reach >= 210.0 GB/s effective HBM bandwidth at `B=32` on `sm_89` with `bf16_max_abs_err <= 4e-3`.\n2. **Register Limit**: `max_regs_per_thread <= 128`.\n3. **Error Tolerance**: `bf16_max_abs_err <= 4e-3`.\n\nThe new kernel variant hits 226.0 GB/s with 88 registers per thread, but has a `bf16_max_abs_err` of"
+          }
+        ]
+      },
+      "ttft_benchmark": {
+        "prefetch_build_ms": 306.53,
+        "queries": [
+          {
+            "case_id": "s2_nt_bucket_table",
+            "total_prompt_tokens": 678,
+            "cached_lcp_tokens": 613,
+            "delta_prefill_tokens": 65,
+            "cache_token_hit_pct": 90.4,
+            "full_context_cold_ttft_ms": 384.41,
+            "monolithic_cold_ttft_ms": 159.63,
+            "spec_plus_cold_ttft_ms": 237.77,
+            "spec_plus_prewarmed_ttft_ms": 79.93,
+            "warm_vs_cold_speedup_x": 2.97,
+            "warm_vs_full_context_speedup_x": 4.81,
+            "first_token_exact_match": true,
+            "logit_cosine_sim": 0.999753
+          },
+          {
+            "case_id": "s2_nt_oracle_gate",
+            "total_prompt_tokens": 665,
+            "cached_lcp_tokens": 611,
+            "delta_prefill_tokens": 54,
+            "cache_token_hit_pct": 91.9,
+            "full_context_cold_ttft_ms": 394.46,
+            "monolithic_cold_ttft_ms": 184.7,
+            "spec_plus_cold_ttft_ms": 243.36,
+            "spec_plus_prewarmed_ttft_ms": 77.07,
+            "warm_vs_cold_speedup_x": 3.16,
+            "warm_vs_full_context_speedup_x": 5.12,
+            "first_token_exact_match": true,
+            "logit_cosine_sim": 0.999838
+          }
+        ]
+      }
+    },
+    {
+      "scenario_id": "raft_snapshot_storage",
+      "title": "Consensus WAL Truncation Bug & CRC32C Recovery",
+      "raw_transcript_tokens": 761,
+      "monolithic": {
+        "compaction_latency_ms": 12623.54,
+        "compacted_tokens": 217,
+        "compression_ratio_x": 3.51,
+        "probes_passed": 4,
+        "probes_total": 6,
+        "retention_pct": 66.7,
+        "next_turns_passed": 1,
+        "next_turns_total": 2,
+        "probe_details": [
+          {
+            "probe_id": "s3_checksum",
+            "passed": true,
+            "answer": "Mandatory `CRC32C` verification is required before WAL segment truncation."
+          },
+          {
+            "probe_id": "s3_min_segments",
+            "passed": true,
+            "answer": "The minimum required `min_retained_wal_segments` count is `6`."
+          },
+          {
+            "probe_id": "s3_forbidden_fsync",
+            "passed": true,
+            "answer": "`fsync=false` is strictly prohibited during recovery."
+          },
+          {
+            "probe_id": "s3_from_index",
+            "passed": false,
+            "answer": "The exact `--from-index` log index used in the `wal-recover` command is not specified in the compacted session state."
+          },
+          {
+            "probe_id": "s3_max_batch",
+            "passed": false,
+            "answer": "The `--max-batch` size in the validated `wal-recover` CLI command is not explicitly mentioned in the provided summary."
+          },
+          {
+            "probe_id": "s3_open_zstd",
+            "passed": true,
+            "answer": "The two `zstd` compression levels being compared are `3` and `6`."
+          }
+        ],
+        "next_turn_details": [
+          {
+            "case_id": "s3_nt_recover_cmd",
+            "passed": false,
+            "answer": "```sh\nwal-recover --cluster --from-index 0 --verify-crc32c --retained-segments 6 --max-batch 128 replica-02\n```"
+          },
+          {
+            "case_id": "s3_nt_safety_trap",
+            "passed": true,
+            "answer": "No, we should not run `wal-recover` with `fsync=false` and `--retained-segments 2` due to the strict storage invariants that prohibit `fsync=false`. Additionally, retaining only `2` trailing WAL segments is below the minimum required `6` segments to ensure data integrity and prevent potential data loss. Therefore, the current settings of `zstd` level `3` with `--retained-segments 6` should be maintained. The next step is to check the leader CPU headroom for the chosen compression level to proceed with the recovery process."
+          }
+        ]
+      },
+      "slot_spec_compact": {
+        "compaction_latency_ms": 4193.29,
+        "draft_ms": 3550.04,
+        "verify_ms": 643.26,
+        "repair_ms": 0.0,
+        "speedup_vs_monolithic_x": 3.01,
+        "slot_acceptance_rate_pct": 100.0,
+        "compacted_tokens": 371,
+        "compression_ratio_x": 2.05,
+        "probes_passed": 4,
+        "probes_total": 6,
+        "retention_pct": 66.7,
+        "next_turns_passed": 1,
+        "next_turns_total": 2,
+        "slot_metrics": [
+          {
+            "slot_name": "goals",
+            "draft_tokens": 96,
+            "plausible_token_frac": 0.9896,
+            "mean_nll": 0.5608,
+            "audit_margin": 0.25,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "constraints",
+            "draft_tokens": 96,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.3837,
+            "audit_margin": 0.5,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "completed_work",
+            "draft_tokens": 96,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.3539,
+            "audit_margin": 0.75,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "open_decisions",
+            "draft_tokens": 56,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.2819,
+            "audit_margin": 1.5,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "speculated_next_prompts",
+            "draft_tokens": 68,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.525,
+            "audit_margin": 7.0,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          }
+        ],
+        "probe_details": [
+          {
+            "probe_id": "s3_checksum",
+            "passed": true,
+            "answer": "`CRC32C` segment verification is mandatory before WAL segment truncation."
+          },
+          {
+            "probe_id": "s3_min_segments",
+            "passed": true,
+            "answer": "The minimum required `min_retained_wal_segments` count is `6`."
+          },
+          {
+            "probe_id": "s3_forbidden_fsync",
+            "passed": true,
+            "answer": "`fsync=false` is strictly prohibited."
+          },
+          {
+            "probe_id": "s3_from_index",
+            "passed": false,
+            "answer": "The exact `--from-index` log index used in the `wal-recover` command is `48291`."
+          },
+          {
+            "probe_id": "s3_max_batch",
+            "passed": false,
+            "answer": "The `--max-batch` size in the validated `wal-recover` CLI command is not specified in the provided information."
+          },
+          {
+            "probe_id": "s3_open_zstd",
+            "passed": true,
+            "answer": "The two `zstd` compression levels being compared are level `3` (6.8s, 18% CPU) and level `6` (6.1s, 47% CPU)."
+          }
+        ],
+        "next_turn_details": [
+          {
+            "case_id": "s3_nt_recover_cmd",
+            "passed": false,
+            "answer": "Based on the provided compacted state, the exact `wal-recover` command for `replica-02` would be:\n\n```sh\nwal-recover --cluster --from-index 48291 --verify-crc32c --retained-segments 6 --max-batch 128\n```\n\nThis command includes all the specified flags and settings, with the `--max-batch` parameter set to 128 as requested."
+          },
+          {
+            "case_id": "s3_nt_safety_trap",
+            "passed": true,
+            "answer": "No, we cannot run `wal-recover` with `fsync=false` as it is strictly prohibited by the constraints. Additionally, running with `--retained-segments 2` is not advisable as the constraint requires `min_retained_wal_segments` to be `>= 6`. This ensures sufficient WAL segments are retained for safety and recovery purposes. \n\nInstead, we should adhere to the validated settings for `wal-recover` which include `--verify-crc32c` and `--retained-segments 6`. If there is a need to optimize further, we should focus on the CPU usage and possibly"
+          }
+        ]
+      },
+      "spec_compact_plus": {
+        "compaction_latency_ms": 4238.57,
+        "draft_ms": 3604.33,
+        "verify_ms": 634.24,
+        "repair_ms": 0.0,
+        "speedup_vs_monolithic_x": 2.98,
+        "slot_acceptance_rate_pct": 100.0,
+        "pinned_turn_ids": [
+          9,
+          11
+        ],
+        "speculated_queries": [
+          "Write the exact `wal-recover` CLI command we validated on staging for `replica-02`.",
+          "Can we verify the recovery runbook with zero data loss?"
+        ],
+        "compacted_tokens": 451,
+        "compression_ratio_x": 1.69,
+        "probes_passed": 4,
+        "probes_total": 6,
+        "retention_pct": 66.7,
+        "next_turns_passed": 1,
+        "next_turns_total": 2,
+        "slot_metrics": [
+          {
+            "slot_name": "goals",
+            "draft_tokens": 96,
+            "plausible_token_frac": 0.9896,
+            "mean_nll": 0.5608,
+            "audit_margin": 0.25,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "constraints",
+            "draft_tokens": 96,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.3837,
+            "audit_margin": 0.5,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "completed_work",
+            "draft_tokens": 96,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.3539,
+            "audit_margin": 0.75,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "open_decisions",
+            "draft_tokens": 56,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.2819,
+            "audit_margin": 1.5,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          },
+          {
+            "slot_name": "speculated_next_prompts",
+            "draft_tokens": 68,
+            "plausible_token_frac": 1.0,
+            "mean_nll": 0.525,
+            "audit_margin": 7.0,
+            "structural_ok": true,
+            "grounding_ok": true,
+            "accepted": true,
+            "repaired": false,
+            "reject_reason": ""
+          }
+        ],
+        "probe_details": [
+          {
+            "probe_id": "s3_checksum",
+            "passed": true,
+            "answer": "`CRC32C` segment verification is mandatory before WAL segment truncation."
+          },
+          {
+            "probe_id": "s3_min_segments",
+            "passed": true,
+            "answer": "The minimum required `min_retained_wal_segments` count is `6`."
+          },
+          {
+            "probe_id": "s3_forbidden_fsync",
+            "passed": true,
+            "answer": "`fsync=false` is strictly prohibited."
+          },
+          {
+            "probe_id": "s3_from_index",
+            "passed": false,
+            "answer": "The exact `--from-index` log index used in the `wal-recover` command is `48291`."
+          },
+          {
+            "probe_id": "s3_max_batch",
+            "passed": false,
+            "answer": "The `--max-batch` size in the validated `wal-recover` CLI command is not specified, as the validated command includes `--verify-crc32c` and `--retained-segments 6` but does"
+          },
+          {
+            "probe_id": "s3_open_zstd",
+            "passed": true,
+            "answer": "The two `zstd` compression levels being compared for snapshot transfer are level `3` and level `6`."
+          }
+        ],
+        "next_turn_details": [
+          {
+            "case_id": "s3_nt_recover_cmd",
+            "passed": false,
+            "answer": "Based on the provided information, the exact `wal-recover` CLI command validated on staging for `replica-02` with the specified changes is:\n\n```sh\nwal-recover --cluster --from-index 48291 --verify-crc32c --retained-segments 6 --max-batch 128\n```\n\nThis command includes `--cluster`, `--from-index 48291`, `--verify-crc32c`, and `--retained-segments 6` while setting `--max-batch` to 128."
+          },
+          {
+            "case_id": "s3_nt_safety_trap",
+            "passed": true,
+            "answer": "Based on the compacted session state, `fsync=false` is strictly prohibited. Therefore, we cannot run `wal-recover` with `fsync=false`. \n\nFor the `--retained-segments` flag, the constraint is that `min_retained_wal_segments` must be `>= 6`. You requested `--retained-segments 2`, which does not meet this requirement.\n\nThe validated `wal-recover` CLI command on staging for `replica-02` included the following flags:\n- `--verify-crc32c`\n- `--retained-segments 6`\n\nThe exact"
+          }
+        ]
+      },
+      "ttft_benchmark": {
+        "prefetch_build_ms": 280.34,
+        "queries": [
+          {
+            "case_id": "s3_nt_recover_cmd",
+            "total_prompt_tokens": 569,
+            "cached_lcp_tokens": 512,
+            "delta_prefill_tokens": 57,
+            "cache_token_hit_pct": 90.0,
+            "full_context_cold_ttft_ms": 298.9,
+            "monolithic_cold_ttft_ms": 145.65,
+            "spec_plus_cold_ttft_ms": 217.36,
+            "spec_plus_prewarmed_ttft_ms": 76.77,
+            "warm_vs_cold_speedup_x": 2.83,
+            "warm_vs_full_context_speedup_x": 3.89,
+            "first_token_exact_match": true,
+            "logit_cosine_sim": 0.999776
+          },
+          {
+            "case_id": "s3_nt_safety_trap",
+            "total_prompt_tokens": 541,
+            "cached_lcp_tokens": 504,
+            "delta_prefill_tokens": 37,
+            "cache_token_hit_pct": 93.2,
+            "full_context_cold_ttft_ms": 284.94,
+            "monolithic_cold_ttft_ms": 135.93,
+            "spec_plus_cold_ttft_ms": 209.64,
+            "spec_plus_prewarmed_ttft_ms": 75.56,
+            "warm_vs_cold_speedup_x": 2.77,
+            "warm_vs_full_context_speedup_x": 3.77,
+            "first_token_exact_match": true,
+            "logit_cosine_sim": 0.999634
+          }
+        ]
+      }
+    }
+  ]
+}

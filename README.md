@@ -1,12 +1,53 @@
 # Inference Engineering — OpenResearch
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/danialhasan/inference-engineering/blob/main/experiments/deltanet-triton-autoresearch/notebooks/deltanet_triton_autoresearch_colab.ipynb)
-
-Public systems & kernel engineering research on **2026 hybrid-attention LLM serving** — focused on pushing recurrent-state decode kernels to the hardware HBM roofline and solving speculative decoding state rollback without full recompute or $K\times$ snapshot copies.
+Public systems & kernel engineering research on **2026 hybrid-attention Large Language Model (LLM) serving** — verified on real NVIDIA CUDA silicon (`L4` and `Tesla T4`) under the **AI Science Protocol** (pre-committed kill switches, frozen numerical/system oracles, interleaved null controls, and 1-click Google Colab reproductions).
 
 ---
 
-## Active Experiment: `deltanet-triton-autoresearch`
+## Verified Live Silicon Experiments
+
+| Experiment | Real Hardware & Model | Headline Live Result | 1-Click Colab |
+|---|---|---|---|
+| **[1. Gated DeltaNet Triton Kernels & Speculative Rollback](experiments/deltanet-triton-autoresearch/)** | NVIDIA L4 (`SM89`, 22 GB), Triton 3.8 | **`45.16×` BF16 / `45.24×` FP16** geomean speculative rollback speedup (**`108.14×`** at `B=64, K=16`, **`17×`** less High-Bandwidth Memory traffic, **`6/6`** oracle gates); fused group-32 **8-bit integer (`INT8`)** beats native **8-bit floating-point (`FP8`)** by **`4.6×`** lower error | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/danialhasan/inference-engineering/blob/main/experiments/deltanet-triton-autoresearch/notebooks/deltanet_triton_autoresearch_colab.ipynb) |
+| **[2. SpecCompact+ (Slot-Parallel Speculative Compaction & Warm KV-Prefix Prefetch)](experiments/speculative-compaction/)** | NVIDIA L4 (`SM89`, 22 GB), `Qwen/Qwen2.5-7B-Instruct` + `1.5B` drafter | **`2.40×` mean / `4.21×` peak** compaction speedup (`15.0s → 6.3s`, **`93.3%`** draft slot acceptance), **`100.0%` (`18/18`)** factual needle retention vs. `72.2%` monolithic `7B`, and **`3.02×`** warm Key-Value prefix Time-to-First-Token speedup (`234.6 ms → 77.6 ms`, **`4.53×`** vs. full context, `6/6` exact first-token match) | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/danialhasan/inference-engineering/blob/main/experiments/speculative-compaction/notebooks/spec_compact_colab.ipynb) |
+| **[3. Qwen 3.5 Hybrid Model Carving (256-Byte Sublayer Gates + Physical Excision)](experiments/qwen35-model-carving/)** | NVIDIA Tesla T4 (16 GB), `Qwen/Qwen3.5-4B` (`4.21B` frozen weights) | Training only **64 scalar gates (`256 bytes`)** + physical sublayer excision (**`6/6`** exact parity gates) falsified *"scarce Full-Attention never prunes"*: **Gated DeltaNet attention survived longest (`83%–96%` Prose, `75%–92%` Coding)**; Coding vs. Prose inverted layer survival; physical surgery delivered **`1.31×` (`B=1`) / `1.34×` (`B=8`) / `1.38×` (prefill)** real CUDA speedups vs. `0.79×–0.89×` unexcised zero-gating | [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/danialhasan/inference-engineering/blob/main/experiments/qwen35-model-carving/notebooks/qwen35_model_carving_colab.ipynb) |
+
+---
+
+## Experiment 2: `speculative-compaction` (`SpecCompact+`)
+
+Live NVIDIA L4 (`bfloat16`, `Qwen/Qwen2.5-7B-Instruct` verifier + `Qwen/Qwen2.5-1.5B-Instruct` drafter; raw receipts in [`results/cuda_spec_compact.json`](experiments/speculative-compaction/results/cuda_spec_compact.json)):
+
+![SpecCompact+ Live NVIDIA L4 Benchmark](experiments/speculative-compaction/results/spec_compact_summary.svg)
+
+| Method | Mean Compaction Latency (ms) | Mean / Peak Speedup | Draft Slot Accept | Factual Retention (`18` Probes) | Next-Turn Task Acc (`6` Cases) | Next-Turn TTFT (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| Uncompacted Full Context *(ref)* | — | — | — | — | — | `351.06` *(cold)* |
+| `monolithic` (`7B` sequential) | `15,024.8` | `1.00×` | — | `72.2%` *(13/18)* | `50.0%` *(3/6)* | `143.28` *(cold)* |
+| `slot_spec_compact` (5-slot parallel) | `6,255.6` | **`2.40×` / `4.21×`** | `93.3%` *(14/15)* | `72.2%` *(13/18)* | `33.3%` *(2/6)* | `234.63` *(cold)* |
+| **`spec_compact_plus` (`SpecCompact+`)** | **`6,261.5`** | **`2.40×` / `4.21×`** | **`93.3%`** *(14/15)* | **`100.0%` *(18/18)*** | **`83.3%` *(5/6)*** | **`77.57` *(warm: `3.02×` vs cold, `4.53×` vs full)*** |
+
+**Key Empirical Discovery (`Request-Turn Indexing Bias`):** When the `1.5B` drafter chose raw turns to pin verbatim (`exp0`), it systematically indexed the *user question turn* (e.g., *"Show the exact launch command..."*) rather than the *assistant payload turn* containing the actual command flags, capping retention at `72.2%`. Adding Request-to-Response Turn-Pair Pinning (`user t → t+1` when `t+1` carries higher artifact density) lifted needle retention to **`100.0%` (`18/18`)** while keeping **`93.3%` slot acceptance** and **`6/6` exact first-token match** (`logit_cosine_sim = 0.9991–0.9999`) on pre-warmed Key-Value caches.
+
+---
+
+## Experiment 3: `qwen35-model-carving`
+
+Live NVIDIA Tesla T4 (`float16`, `Qwen/Qwen3.5-4B` 3:1 Gated DeltaNet / Full-Attention hybrid — 24 DeltaNet attention + 8 Full-Attention + 32 SwiGLU Multi-Layer Perceptrons = 64 sublayers; raw receipts in [`results/cuda_carving_results.json`](experiments/qwen35-model-carving/results/cuda_carving_results.json)):
+
+![Qwen 3.5 Model Carving Sublayer Survival Map](experiments/qwen35-model-carving/results/layer_survival.svg)
+
+| Config | Carved Sublayers | Prose Perplexity *(Random Null)* | Coding Perplexity *(Random Null)* | Unexcised Zero-Gated `B=1` | Physically Excised `B=1` | Physically Excised `B=8` | Prefill `B=8` |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **Dense 0%** | `0/64` | **`15.54`** | **`3.18`** | — | `13.41 tok/s` (`1.00×`) | `101.20 tok/s` (`1.00×`) | `1,393.9 tok/s` (`1.00×`) |
+| **Coding −10%** *(Knee)* | `6/64` | **`22.49`** *(52.09)* | **`3.98`** *(5.83)* | `11.65` (`0.87×`) | **`14.73` (`1.10×`)** | **`109.75` (`1.08×`)** | `1,552.6` (`1.11×`) |
+| **Prose −20%** | `13/64` | **`55.23`** *(189.34)* | **`7.02`** *(33.98)* | `11.87` (`0.89×`) | **`16.05` (`1.20×`)** | **`122.47` (`1.21×`)** | `1,672.0` (`1.20×`) |
+| **Prose −30%** | `19/64` | **`82.12`** *(221.22)* | **`11.93`** *(27.29)* | `11.00` (`0.82×`) | **`16.18` (`1.21×`)** | **`133.80` (`1.32×`)** | `1,865.5` (`1.34×`) |
+| **Coding −30%** | `19/64` | `730.38` *(221.22)* | `100.96` *(27.29)* | `10.56` (`0.79×`) | **`17.63` (`1.31×`)** | **`136.08` (`1.34×`)** | **`1,929.1` (`1.38×`)** |
+
+---
+
+## Experiment 1: `deltanet-triton-autoresearch`
 
 **Autoresearch-Optimized Fused Triton Kernels & Speculative Tree-Verify State Rollback for Gated DeltaNet Hybrid Models**
 

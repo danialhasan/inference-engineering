@@ -1,0 +1,10 @@
+{
+  "run_command": "ORX_RUN=1 python3 model_carving.py --smoke-test --orx --out results/smoke_carving_results.json",
+  "primary_metric": "pareto_best_speedup_x",
+  "direction": "maximize",
+  "stages": [
+    { "id": "dense_baseline", "label": "Dense Baseline PPL & Decode Throughput", "unit": "evals" },
+    { "id": "carving_sweep", "label": "Sublayer Gate Carving & Parity Gate", "unit": "configs" },
+    { "id": "null_controls", "label": "Random Carving Null Controls", "unit": "controls" }
+  ]
+}

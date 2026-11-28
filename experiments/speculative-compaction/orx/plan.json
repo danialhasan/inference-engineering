@@ -1,0 +1,10 @@
+{
+  "run_command": "ORX_RUN=1 python3 spec_compact.py --device cuda --orx --json-out results/cuda_spec_compact.json",
+  "primary_metric": "spec_compact_plus_speedup_x",
+  "direction": "maximize",
+  "stages": [
+    { "id": "oracle_gate", "label": "KV-Cache & Verifier Equivalence Gate", "unit": "gates" },
+    { "id": "compaction_bench", "label": "Multi-Turn Compaction & Retention Suite", "unit": "scenarios" },
+    { "id": "prefetch_ttft", "label": "Speculative KV-Prefix Next-Turn TTFT", "unit": "queries" }
+  ]
+}
