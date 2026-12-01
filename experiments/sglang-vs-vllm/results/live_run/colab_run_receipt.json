@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-01T06:12:59+00:00",
+  "cu_start": 2627.61,
+  "requested_gpus": [
+    "H100",
+    "A100",
+    "L4",
+    "T4"
+  ],
+  "model": "auto",
+  "max_model_len": 8192,
+  "allocated_gpu": "T4",
+  "gpu_info": "Tesla T4, 15360 MiB, 7.5",
+  "remote_rc": 1,
+  "cu_end": 2626.08,
+  "cu_spent": 1.53,
+  "wall_s": 2310.9,
+  "ended_utc": "2026-12-01T06:51:30+00:00"
+}

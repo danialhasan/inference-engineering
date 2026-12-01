@@ -1,0 +1,134 @@
+/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/launch_server.py:71: UserWarning: 'python -m sglang.launch_server' is still supported, but 'sglang serve' is the recommended entrypoint.
+  Example: sglang serve --model-path <model> [options]
+  warnings.warn(
+[2026-12-01 06:49:55] Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Multi-thread loading shards:   0% Completed | 0/2 [00:00<?, ?it/s]Multi-thread loading shards:  50% Completed | 1/2 [00:14<00:14, 14.61s/it]Multi-thread loading shards: 100% Completed | 2/2 [00:23<00:00, 11.16s/it]Multi-thread loading shards: 100% Completed | 2/2 [00:23<00:00, 11.68s/it]
+  0%|          | 0/42 [00:00<?, ?it/s]Capturing prefill shape (num_tokens=2048 avail_mem=2.26 GB):   0%|          | 0/42 [00:00<?, ?it/s]Capturing prefill shape (num_tokens=2048 avail_mem=2.26 GB):   0%|          | 0/42 [00:02<?, ?it/s]
+[2026-12-01 06:51:11] FileNotFoundError: [Errno 2] No such file or directory: 'ninja'
+Fail when using backend: breakable for prefill runner.
+Possible suggestions:
+1. disable the prefill CUDA graph by --cuda-graph-backend-prefill=disabled
+2. if it is an OOM problem, set --mem-fraction-static to a smaller value (e.g., 0.8 or 0.7) or set --cuda-graph-max-bs-prefill to a smaller value (e.g., 2048)
+Open an issue on GitHub https://github.com/sgl-project/sglang/issues/new/choose 
+
+[2026-12-01 06:51:12] Scheduler hit an exception: Traceback (most recent call last):
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py", line 6362, in run_scheduler_process
+    scheduler = Scheduler(server_args, port_args)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py", line 568, in __init__
+    self.init_model_worker()
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py", line 1146, in init_model_worker
+    self.init_all_cuda_graphs()
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/managers/scheduler.py", line 1124, in init_all_cuda_graphs
+    self.tp_worker.init_cuda_graphs()
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/managers/tp_worker.py", line 435, in init_cuda_graphs
+    self.model_runner.init_cuda_graphs(
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner.py", line 1192, in init_cuda_graphs
+    capture = capture_cuda_graphs(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner_components/cuda_graph_setup.py", line 424, in capture_cuda_graphs
+    prefill = capture_prefill_graph(
+              ^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/model_executor/model_runner_components/cuda_graph_setup.py", line 690, in capture_prefill_graph
+    prefill_runner = PrefillCudaGraphRunner(model_runner)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/model_executor/runner/prefill_cuda_graph_runner.py", line 700, in __init__
+    self.capture()
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/model_executor/runner/prefill_cuda_graph_runner.py", line 1685, in capture
+    self._capture()
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/model_executor/runner/prefill_cuda_graph_runner.py", line 1700, in _capture
+    self._capture_one_stream()
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/model_executor/runner/prefill_cuda_graph_runner.py", line 1736, in _capture_one_stream
+    self.capture_one_shape(num_tokens)
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/model_executor/runner/prefill_cuda_graph_runner.py", line 1832, in capture_one_shape
+    self.backend.capture_one(
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/model_executor/runner_backend/breakable_cuda_graph_backend.py", line 125, in capture_one
+    warmup_out = forward_fn()
+                 ^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/model_executor/runner/prefill_cuda_graph_runner.py", line 1805, in run_once
+    return self._run_forward(forward_batch, num_tokens)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/model_executor/runner/prefill_cuda_graph_runner.py", line 883, in _run_forward
+    output = self.layer_model.forward(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/models/qwen2.py", line 457, in forward
+    hidden_states = self.layers[i](
+                    ^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/models/qwen2.py", line 337, in forward
+    hidden_states = self.attn_boundary.prepare(
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/layers/layer_boundary/stage.py", line 193, in prepare
+    hidden_states, forward_batch.residual_stream = prepare(
+                                                   ^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/layers/layer_boundary/stage.py", line 436, in _prepare_attention
+    hidden_states, stream = self._prepare(
+                            ^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/layers/layer_boundary/stage.py", line 119, in _prepare
+    hidden_states, residual = entry.prepare(
+                              ^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/layers/layer_boundary/prepare.py", line 411, in _run_entry
+    return step(hidden_states, residual, forward_batch, norm, update=update, **call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/layers/layer_boundary/prepare.py", line 450, in _update_read
+    return read.read(hidden_states, norm, quant_format)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/layers/layer_boundary/residual/add_norm.py", line 352, in read
+    return _norm_quant_kernel(quant_format)(norm, residual, None, None)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/layers/layer_boundary/residual/add_norm.py", line 189, in _update_and_read_residual_plain
+    return norm(hidden_states), hidden_states
+           ^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/kernels/fused_op.py", line 663, in forward
+    result = method(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sglang/srt/layers/layernorm.py", line 631, in forward_cuda
+    result = rmsnorm(x, self.weight.data, self.variance_epsilon)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/sgl_kernel/elementwise.py", line 120, in rmsnorm
+    return _flashinfer_norm.rmsnorm(input, weight, eps, out, enable_pdl)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/flashinfer/api_logging.py", line 2369, in _auto_dump_wrapper
+    return _inner(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/flashinfer/norm/__init__.py", line 174, in rmsnorm
+    _rmsnorm_impl(out, input, weight, eps, enable_pdl)
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/flashinfer/norm/__init__.py", line 189, in _rmsnorm_impl
+    get_norm_module().rmsnorm(out, input, weight, eps, enable_pdl)
+    ^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/flashinfer/norm/__init__.py", line 111, in get_norm_module
+    return gen_norm_module().build_and_load()
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/flashinfer/jit/core.py", line 357, in build_and_load
+    self.build()
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/flashinfer/jit/core.py", line 599, in build
+    run_ninja(self.build_dir, self.ninja_path, verbose)
+  File "/content/sglang_vs_vllm/venv_sglang/lib/python3.12/site-packages/flashinfer/jit/cpp_ext.py", line 433, in run_ninja
+    subprocess.run(
+  File "/usr/lib/python3.12/subprocess.py", line 548, in run
+    with Popen(*popenargs, **kwargs) as process:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/subprocess.py", line 1026, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/usr/lib/python3.12/subprocess.py", line 1955, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'ninja'
+
+[2026-12-01 06:51:12] Received sigquit from a child process. It usually means the child failed.

@@ -1,0 +1,475 @@
+[sglang_vs_vllm 07:04:24] GPU: {'gpu_name': 'Tesla T4', 'total_memory_gb': 15.0, 'driver_version': '580.82.07', 'pricing_tier': 'T4', 'hourly_usd': 0.45}
+[sglang_vs_vllm 07:04:24] Resolved model=Qwen/Qwen2.5-3B-Instruct dtype=float16 mem_frac=0.84 sat_frac=0.58 engines=('sglang',)
+[sglang_vs_vllm 07:04:27] Creating isolated Python 3.12 venv_sglang and installing sglang[all] + ninja...
+warning: The `--system` flag has no effect, `uv venv` always ignores virtual environments when finding a Python interpreter; did you mean `--no-managed-python`?
+Using CPython 3.12.3 interpreter at: /usr/bin/python3.12
+Creating virtual environment at: sglang_vs_vllm/venv_sglang
+Activate with: source sglang_vs_vllm/venv_sglang/bin/activate
+Using Python 3.12.3 environment at: sglang_vs_vllm/venv_sglang
+Resolved 248 packages in 1.47s
+Downloading nvidia-cusolver (191.6MiB)
+Downloading pandas (11.5MiB)
+Downloading torchvision (7.2MiB)
+Downloading grpcio (7.0MiB)
+Downloading modelscope (5.8MiB)
+Downloading nvidia-nccl-cu13 (206.0MiB)
+Downloading pyarrow (52.5MiB)
+Downloading cuda-bindings (8.0MiB)
+Downloading nvidia-curand (56.8MiB)
+Downloading nvidia-cuda-cupti (10.2MiB)
+Downloading sympy (6.0MiB)
+Downloading cuda-core (6.3MiB)
+Downloading nvidia-cublas (403.5MiB)
+Downloading sgl-flash-mla (9.4MiB)
+Downloading nvidia-cudnn-cu13 (527.5MiB)
+Downloading scipy (33.7MiB)
+Downloading numpy (15.8MiB)
+Downloading nvidia-cufft (204.2MiB)
+Downloading nvidia-cusparse (139.2MiB)
+Downloading nvidia-cusparselt-cu13 (162.3MiB)
+Downloading pillow (6.3MiB)
+Downloading nvidia-nvjitlink (44.5MiB)
+Downloading pycountry (7.7MiB)
+Downloading transformers (12.0MiB)
+Downloading z3-solver (27.9MiB)
+Downloading nvidia-nvshmem-cu13 (57.6MiB)
+Downloading opencv-python-headless (47.5MiB)
+Downloading sglang (37.2MiB)
+Downloading nvidia-cuda-nvcc (44.8MiB)
+Downloading sglang-kernel (355.7MiB)
+Downloading sgl-deep-ep (14.7MiB)
+Downloading triton (236.5MiB)
+Downloading scikit-image (14.3MiB)
+Downloading deepseek-recipe (12.3MiB)
+Downloading nccl-extensions (24.0MiB)
+Downloading nvidia-cutlass-dsl-libs-cu13 (87.7MiB)
+Downloading pulp (15.6MiB)
+Downloading nvidia-cuda-nvrtc (86.0MiB)
+Downloading torch (528.9MiB)
+Downloading torchcodec (9.5MiB)
+Downloading mistral-common (6.3MiB)
+Downloading nvidia-cudnn-frontend (27.1MiB)
+Downloading nvidia-cutlass-dsl-libs-cu12 (87.5MiB)
+Downloading imageio-ffmpeg (25.7MiB)
+Downloading av (39.3MiB)
+Downloading flashinfer-python (62.2MiB)
+Downloading tilelang (48.2MiB)
+Downloading nvidia-mathdx (21.9MiB)
+Downloading llvmlite (53.7MiB)
+Downloading nvidia-nvvm (71.7MiB)
+ Downloaded modelscope
+Downloading zstandard (5.3MiB)
+ Downloaded sympy
+Downloading lxml (5.0MiB)
+ Downloaded cuda-core
+ Downloaded mistral-common
+Downloading granian (5.0MiB)
+ Downloaded pillow
+Downloading diffusers (4.8MiB)
+Downloading nvshmem4py-cu13 (4.8MiB)
+ Downloaded grpcio
+Downloading jedi (4.7MiB)
+ Downloaded torchvision
+Downloading cryptography (4.5MiB)
+ Downloaded pycountry
+Downloading sgl-deep-gemm (4.5MiB)
+ Downloaded cuda-bindings
+Downloading tml-renderers (4.5MiB)
+ Downloaded sgl-flash-mla
+ Downloaded torchcodec
+Downloading hf-xet (4.1MiB)
+Downloading uvloop (4.3MiB)
+ Downloaded nvidia-cuda-cupti
+Downloading nvidia-cuda-cccl (3.9MiB)
+ Downloaded diffusers
+ Downloaded lxml
+Downloading fastokens (3.7MiB)
+Downloading numba (3.6MiB)
+ Downloaded nvshmem4py-cu13
+ Downloaded zstandard
+ Downloaded granian
+ Downloaded pandas
+Downloading st-attn (3.4MiB)
+Downloading nccl4py (3.5MiB)
+Downloading cython (3.3MiB)
+Downloading tokenizers (3.2MiB)
+ Downloaded jedi
+Downloading vsa (3.0MiB)
+ Downloaded cryptography
+Downloading llguidance (2.9MiB)
+ Downloaded transformers
+Downloading nvidia-cutlass-dsl-libs-base (2.9MiB)
+ Downloaded sgl-deep-gemm
+Downloading openai-harmony (2.9MiB)
+ Downloaded deepseek-recipe
+Downloading py-spy (2.8MiB)
+ Downloaded tml-renderers
+Downloading anthropic (2.6MiB)
+ Downloaded hf-xet
+ Downloaded uvloop
+Downloading apache-tvm-ffi (2.6MiB)
+Downloading nvidia-modelopt (2.5MiB)
+ Downloaded nvidia-cuda-cccl
+Downloading torch-memory-saver (2.5MiB)
+ Downloaded scikit-image
+Downloading timm (2.4MiB)
+ Downloaded cython
+ Downloaded tokenizers
+ Downloaded sgl-deep-ep
+ Downloaded vsa
+ Downloaded st-attn
+ Downloaded llguidance
+ Downloaded fastokens
+ Downloaded numba
+ Downloaded nccl4py
+ Downloaded nvidia-cutlass-dsl-libs-base
+ Downloaded openai-harmony
+ Downloaded py-spy
+ Downloaded pulp
+ Downloaded numpy
+Downloading pycryptodomex (2.2MiB)
+Downloading pydantic-core (2.2MiB)
+Downloading nvidia-cuda-runtime (2.1MiB)
+ Downloaded anthropic
+Downloading networkx (2.0MiB)
+Downloading aiohttp (1.8MiB)
+Downloading nvidia-cutlass-dsl-libs-core (1.6MiB)
+Downloading torchaudio (1.7MiB)
+Downloading sentencepiece (1.3MiB)
+Downloading soundfile (1.3MiB)
+Downloading xgrammar (1.2MiB)
+Downloading kernels-data (1.2MiB)
+Downloading nvidia-cufile (1.2MiB)
+Downloading pygments (1.2MiB)
+Downloading tiktoken (1.1MiB)
+ Downloaded nvidia-modelopt
+ Downloaded apache-tvm-ffi
+ Downloaded torch-memory-saver
+ Downloaded timm
+ Downloaded tiktoken
+ Downloaded nvidia-cufile
+ Downloaded pygments
+ Downloaded xgrammar
+ Downloaded soundfile
+ Downloaded kernels-data
+ Downloaded sentencepiece
+ Downloaded nvidia-cutlass-dsl-libs-core
+ Downloaded torchaudio
+ Downloaded aiohttp
+ Downloaded networkx
+ Downloaded pycryptodomex
+ Downloaded pydantic-core
+ Downloaded nvidia-cuda-runtime
+ Downloaded nvidia-mathdx
+ Downloaded nccl-extensions
+ Downloaded imageio-ffmpeg
+ Downloaded nvidia-cudnn-frontend
+ Downloaded z3-solver
+ Downloaded scipy
+ Downloaded sglang
+ Downloaded av
+ Downloaded nvidia-nvjitlink
+ Downloaded nvidia-cuda-nvcc
+ Downloaded opencv-python-headless
+ Downloaded tilelang
+ Downloaded pyarrow
+ Downloaded llvmlite
+ Downloaded nvidia-curand
+ Downloaded nvidia-nvshmem-cu13
+ Downloaded flashinfer-python
+ Downloaded nvidia-nvvm
+ Downloaded nvidia-cuda-nvrtc
+ Downloaded nvidia-cutlass-dsl-libs-cu12
+ Downloaded nvidia-cutlass-dsl-libs-cu13
+ Downloaded nvidia-cusparse
+ Downloaded nvidia-cusparselt-cu13
+ Downloaded nvidia-cusolver
+ Downloaded nvidia-cufft
+ Downloaded nvidia-nccl-cu13
+ Downloaded triton
+ Downloaded sglang-kernel
+ Downloaded nvidia-cublas
+ Downloaded nvidia-cudnn-cu13
+ Downloaded torch
+Prepared 248 packages in 1m 46s
+Installed 248 packages in 1.84s
+ + addict==2.4.0
+ + aiohappyeyeballs==2.7.1
+ + aiohttp==3.14.5
+ + aiosignal==1.4.0
+ + airportsdata==20261126
+ + annotated-doc==0.0.7
+ + annotated-types==0.8.0
+ + anthropic==2.15.0
+ + anyio==4.16.0
+ + apache-tvm-ffi==0.1.11
+ + asttokens==3.0.2
+ + attrs==26.1.0
+ + av==16.1.0
+ + blobfile==3.0.0
+ + build==1.6.1
+ + cache-dit==1.5.1
+ + certifi==2026.11.20
+ + cffi==2.1.1
+ + charset-normalizer==3.5.3
+ + click==8.5.1
+ + cloudpickle==3.1.2
+ + compressed-tensors==0.18.0
+ + cryptography==50.0.2
+ + cuda-bindings==13.5.0
+ + cuda-core==1.2.2
+ + cuda-pathfinder==1.9.1
+ + cuda-python==13.5.0
+ + cuda-tile==1.8.1
+ + cuda-toolkit==13.0.3.0
+ + cython==3.3.2
+ + datasets==5.2.0
+ + decorator==5.3.2
+ + deepseek-recipe==0.2.0
+ + diffusers==0.37.0
+ + dill==0.4.1
+ + diskcache==5.6.3
+ + distro==1.9.0
+ + docstring-parser==0.18.0
+ + easydict==1.14
+ + einops==0.8.2
+ + executing==2.3.0
+ + fastapi==0.165.0
+ + fastokens==0.3.7
+ + filelock==4.3.2
+ + flash-attn-4==4.0.0b41
+ + flashinfer-python==0.7.2
+ + frozenlist==1.8.0
+ + fsspec==2026.9.0
+ + gguf==0.19.0
+ + googleapis-common-protos==1.76.0
+ + granian==2.8.9
+ + grpcio==1.86.0
+ + grpcio-health-checking==1.86.0
+ + grpcio-reflection==1.86.0
+ + h11==0.16.0
+ + hf-xet==1.8.0
+ + httpcore==1.0.9
+ + httpcore2==2.17.0
+ + httpx==0.29.0
+ + httpx2==2.17.0
+ + huggingface-hub==1.33.0
+ + humanize==4.17.0
+ + humming-kernels==0.1.12
+ + idna==3.20
+ + imageio==2.36.0
+ + imageio-ffmpeg==0.5.1
+ + importlib-metadata==10.2.0
+ + interegular==0.3.3
+ + ipython==9.19.1
+ + ipython-pygments-lexers==1.1.1
+ + jedi==0.20.1
+ + jinja2==3.1.6
+ + jiter==0.19.0
+ + jsonschema==4.26.0
+ + jsonschema-specifications==2025.9.1
+ + kernels==0.14.1
+ + kernels-data==0.16.2
+ + lark==1.3.1
+ + lazy-importer==0.1.0
+ + lazy-loader==0.6
+ + llguidance==1.9.1
+ + llvmlite==0.47.0
+ + loguru==0.8.0
+ + lxml==6.2.1
+ + markdown-it-py==4.3.0
+ + markupsafe==3.0.4
+ + matplotlib-inline==0.2.2
+ + mdurl==0.1.2
+ + mistral-common==1.13.1
+ + ml-dtypes==0.7.0
+ + modelscope==1.40.3
+ + modelscope-hub==0.7.2
+ + moviepy==2.2.1
+ + mpmath==1.3.0
+ + msgpack==1.2.4
+ + msgspec==0.23.0
+ + multidict==7.2.1
+ + multiprocess==0.70.19
+ + nccl-extensions==0.2.0
+ + nccl4py==0.6.0
+ + nest-asyncio==1.6.0
+ + networkx==3.7
+ + ninja==1.13.2
+ + numba==0.65.1
+ + numpy==2.3.5
+ + nvidia-cublas==13.1.1.3
+ + nvidia-cuda-cccl==13.3.5.0.6
+ + nvidia-cuda-crt==13.5.37
+ + nvidia-cuda-cupti==13.0.85
+ + nvidia-cuda-nvcc==13.5.37
+ + nvidia-cuda-nvrtc==13.0.88
+ + nvidia-cuda-runtime==13.0.96
+ + nvidia-cudnn-cu13==9.24.0.43
+ + nvidia-cudnn-frontend==1.33.0
+ + nvidia-cufft==12.0.0.61
+ + nvidia-cufile==1.15.1.6
+ + nvidia-curand==10.4.0.35
+ + nvidia-cusolver==12.0.4.66
+ + nvidia-cusparse==12.6.3.3
+ + nvidia-cusparselt-cu13==0.8.1
+ + nvidia-cutlass-dsl==4.8.0
+ + nvidia-cutlass-dsl-libs-base==4.8.0
+ + nvidia-cutlass-dsl-libs-core==4.8.0
+ + nvidia-cutlass-dsl-libs-cu12==4.8.0
+ + nvidia-cutlass-dsl-libs-cu13==4.8.0
+ + nvidia-mathdx==25.6.0
+ + nvidia-ml-py==13.615.71
+ + nvidia-modelopt==0.48.0
+ + nvidia-nccl-cu13==2.30.7
+ + nvidia-nvjitlink==13.5.37
+ + nvidia-nvshmem-cu13==3.4.5
+ + nvidia-nvtx==13.0.85
+ + nvidia-nvvm==13.5.37
+ + nvshmem4py-cu13==0.4.1
+ + omegaconf==2.4.0
+ + openai==2.8.0
+ + openai-harmony==0.0.4
+ + opencv-python-headless==4.10.0.84
+ + opentelemetry-api==1.45.2
+ + opentelemetry-exporter-http-transport==0.66b2
+ + opentelemetry-exporter-otlp==1.45.2
+ + opentelemetry-exporter-otlp-common==0.66b2
+ + opentelemetry-exporter-otlp-proto-common==1.45.2
+ + opentelemetry-exporter-otlp-proto-grpc==1.45.2
+ + opentelemetry-exporter-otlp-proto-http==1.45.2
+ + opentelemetry-proto==1.45.2
+ + opentelemetry-sdk==1.45.2
+ + opentelemetry-semantic-conventions==0.66b2
+ + orjson==3.13.0
+ + outlines==0.1.11
+ + outlines-core==0.1.26
+ + packaging==26.4
+ + pandas==3.1.2
+ + parso==0.8.7
+ + partial-json-parser==0.2.1.1.post7
+ + pexpect==4.9.0
+ + pillow==11.3.0
+ + proglog==0.1.12
+ + prometheus-client==0.26.0
+ + prompt-toolkit==3.0.53
+ + propcache==0.5.4
+ + protobuf==7.36.2
+ + psutil==7.2.2
+ + ptyprocess==0.7.0
+ + pulp==3.3.2
+ + pure-eval==0.2.4
+ + py-spy==0.4.4
+ + pyarrow==26.0.1
+ + pybase64==1.5.2
+ + pycountry==26.2.16
+ + pycparser==3.12
+ + pycryptodomex==3.24.2
+ + pydantic==2.14.4
+ + pydantic-core==2.50.5
+ + pydantic-extra-types==2.11.1
+ + pygments==2.21.0
+ + pyproject-hooks==1.3.3
+ + python-dateutil==2.9.0.post0
+ + python-dotenv==1.2.4
+ + python-multipart==0.0.34
+ + pyyaml==6.0.1
+ + pyzmq==27.3.0
+ + quack-kernels==0.6.5
+ + referencing==0.37.0
+ + regex==2026.11.30
+ + remote-pdb==2.1.0
+ + requests==2.34.2
+ + rich==15.0.0
+ + rpds-py==2026.9.1
+ + runai-model-streamer==0.17.3
+ + safetensors==0.8.0
+ + scikit-image==0.25.2
+ + scipy==1.18.1
+ + sentencepiece==0.2.1
+ + setproctitle==1.3.8
+ + setuptools==84.2.1
+ + sgl-deep-ep==0.1.2.post1
+ + sgl-deep-gemm==0.2.3.post2
+ + sgl-flash-mla==1.0.0
+ + sglang==0.5.23
+ + sglang-kernel==0.4.10
+ + shellingham==1.5.4
+ + six==1.17.0
+ + smg-grpc-proto==0.5.0
+ + smg-grpc-servicer==0.16.0
+ + sniffio==1.3.1
+ + soundfile==0.13.1
+ + st-attn==0.0.7
+ + stack-data==0.6.3
+ + starlette==1.10.0
+ + sympy==1.14.0
+ + tabulate==0.10.0
+ + tifffile==2026.11.26
+ + tiktoken==0.14.0
+ + tilelang==0.1.12
+ + timm==1.0.25
+ + tml-renderers==0.1.0
+ + tokenizers==0.23.2
+ + tomlkit==0.15.3
+ + torch==2.14.1
+ + torch-c-dlpack-ext==0.1.5
+ + torch-memory-saver==0.0.10
+ + torchaudio==2.11.0
+ + torchcodec==0.17.0
+ + torchvision==0.29.2
+ + tqdm==4.70.1
+ + traitlets==5.16.1
+ + transformers==5.19.0
+ + trimesh==5.2.2
+ + triton==3.8.0
+ + truststore==0.10.5
+ + typer==0.29.3
+ + typing-extensions==4.16.0
+ + typing-inspection==0.4.5
+ + urllib3==2.8.0
+ + uvicorn==0.55.0
+ + uvloop==0.23.0
+ + vsa==0.0.4
+ + watchfiles==1.3.0
+ + wcwidth==0.9.5
+ + websockets==17.4
+ + xatlas==0.0.11
+ + xgrammar==0.2.7
+ + xxhash==4.1.0
+ + yarl==1.25.1
+ + z3-solver==4.15.4.0
+ + zipp==4.1.2
+ + zstandard==0.25.0
+[sglang_vs_vllm 07:06:47] Isolated envs ready in 143.6s | vllm=(None) | sglang=(0.5.23 2.14.1+cu130)
+[sglang_vs_vllm 07:06:47] Pre-fetching model weights for Qwen/Qwen2.5-3B-Instruct...
+Fetching 12 files:   0%|          | 0/12 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 12 files:   8%|▊         | 1/12 [00:00<00:01,  9.07it/s]Fetching 12 files:  50%|█████     | 6/12 [00:00<00:00, 31.41it/s]Fetching 12 files:  83%|████████▎ | 10/12 [00:00<00:00, 28.35it/s]Fetching 12 files:  83%|████████▎ | 10/12 [00:20<00:00, 28.35it/s]Fetching 12 files:  92%|█████████▏| 11/12 [00:59<00:09,  9.01s/it]Fetching 12 files: 100%|██████████| 12/12 [00:59<00:00,  4.96s/it]
+[sglang_vs_vllm 07:07:47] Loaded pre-existing vLLM results from /content/sglang_vs_vllm/existing_vllm_results.json
+[sglang_vs_vllm 07:07:47] [sglang] starting server on port 8012: /content/sglang_vs_vllm/venv_sglang/bin/python -m sglang.launch_server --model-path Qwen/Qwen2.5-3B-Instruct --host 127.0.0.1 --port ...
+[sglang_vs_vllm 07:12:46] [sglang] healthy in 298.19s
+[sglang_vs_vllm 07:14:13]   [sglang:exp1:t0:w0] n=4/4 ttft_p50=39.2037s ttft_p95=56.774s tpot_p95=457.11ms out_tps=6.08 hit=0.81%
+[sglang_vs_vllm 07:15:29]   [sglang:exp1:t0:w1] n=8/8 ttft_p50=47.9457s ttft_p95=69.8677s tpot_p95=606.91ms out_tps=10.1 hit=62.13%
+[sglang_vs_vllm 07:16:02]   [sglang:exp1:t0:w2] n=12/12 ttft_p50=7.9054s ttft_p95=15.5897s tpot_p95=166.43ms out_tps=34.61 hit=93.04%
+[sglang_vs_vllm 07:17:04]   [sglang:exp1:t1:w0] n=4/4 ttft_p50=37.3582s ttft_p95=54.9408s tpot_p95=457.76ms out_tps=6.24 hit=0.96%
+[sglang_vs_vllm 07:18:20]   [sglang:exp1:t1:w1] n=8/8 ttft_p50=42.975s ttft_p95=67.763s tpot_p95=652.59ms out_tps=10.18 hit=62.11%
+[sglang_vs_vllm 07:18:53]   [sglang:exp1:t1:w2] n=12/12 ttft_p50=15.6771s ttft_p95=15.68s tpot_p95=148.05ms out_tps=34.26 hit=93.1%
+[sglang_vs_vllm 07:19:03] [sglang] starting server on port 8012: /content/sglang_vs_vllm/venv_sglang/bin/python -m sglang.launch_server --model-path Qwen/Qwen2.5-3B-Instruct --host 127.0.0.1 --port ...
+[sglang_vs_vllm 07:20:37] [sglang] healthy in 94.05s
+[sglang_vs_vllm 07:25:03]   [sglang:exp2:chunk= 512] ttft_p95=152.5914s tpot_p95=1202.54ms goodput=0.0 tok/s out_tps=11.63 $/1M_out=10.7453
+[sglang_vs_vllm 07:25:13] [sglang] starting server on port 8012: /content/sglang_vs_vllm/venv_sglang/bin/python -m sglang.launch_server --model-path Qwen/Qwen2.5-3B-Instruct --host 127.0.0.1 --port ...
+[sglang_vs_vllm 07:27:07] [sglang] healthy in 114.06s
+[sglang_vs_vllm 07:31:32]   [sglang:exp2:chunk=1024] ttft_p95=152.8563s tpot_p95=1192.32ms goodput=0.0 tok/s out_tps=11.72 $/1M_out=10.6684
+[sglang_vs_vllm 07:31:42] [sglang] starting server on port 8012: /content/sglang_vs_vllm/venv_sglang/bin/python -m sglang.launch_server --model-path Qwen/Qwen2.5-3B-Instruct --host 127.0.0.1 --port ...
+[sglang_vs_vllm 07:34:18] [sglang] healthy in 156.07s
+[sglang_vs_vllm 07:38:42]   [sglang:exp2:chunk=2048] ttft_p95=155.4639s tpot_p95=1179.76ms goodput=0.0 tok/s out_tps=11.77 $/1M_out=10.6217
+[sglang_vs_vllm 07:38:51] [sglang] starting server on port 8012: /content/sglang_vs_vllm/venv_sglang/bin/python -m sglang.launch_server --model-path Qwen/Qwen2.5-3B-Instruct --host 127.0.0.1 --port ...
+[sglang_vs_vllm 07:46:25] [sglang] healthy in 454.18s
+[sglang_vs_vllm 07:50:51]   [sglang:exp2:chunk=4096] ttft_p95=155.2314s tpot_p95=1174.53ms goodput=0.0 tok/s out_tps=11.64 $/1M_out=10.7377
+[sglang_vs_vllm 07:51:01] [sglang] starting server on port 8012: /content/sglang_vs_vllm/venv_sglang/bin/python -m sglang.launch_server --model-path Qwen/Qwen2.5-3B-Instruct --host 127.0.0.1 --port ...
+[sglang_vs_vllm 07:53:39] [sglang] healthy in 158.08s
+[sglang_vs_vllm 08:01:05]   [sglang:exp3:c= 8] ok=24/24 kv_peak=44.0% wait_peak=6 preempt=0.0 ttft_p95=137.7127s tpot_p95=817.1ms goodput=0.0 $/1M_out=14.419
+[sglang_vs_vllm 08:08:21]   [sglang:exp3:c=16] ok=24/24 kv_peak=87.0% wait_peak=14 preempt=0.0 ttft_p95=254.6935s tpot_p95=1580.05ms goodput=0.0 $/1M_out=14.2098
+[sglang_vs_vllm 08:13:22]   [sglang:exp3:c=24] ok=0/24 kv_peak=94.0% wait_peak=22 preempt=0.0 ttft_p95=0.0s tpot_p95=0.0ms goodput=0.0 $/1M_out=None
+[sglang_vs_vllm 08:18:23]   [sglang:exp3:c=32] ok=0/32 kv_peak=95.0% wait_peak=32 preempt=0.0 ttft_p95=0.0s tpot_p95=0.0ms goodput=0.0 $/1M_out=None
+[sglang_vs_vllm 08:18:33] COMPLETE in 4449.75s | canary exact=3/4 -> /content/sglang_vs_vllm/out/sglang_vs_vllm_master.json
