@@ -932,7 +932,7 @@ def main() -> None:
     # =========================================================================
     # GATE 2.0d: Analytical S4 Causal Oracle on All 20 Stage 1A Prefill Winners
     # =========================================================================
-    print("\n=== [Gate 2.0d] Analytical S4 Causal Oracle (out=0, lse=-inf) on 20 Prefill Winners ===", flush=True)
+    print("\n=== [Gate 2.0d] Analytical S4 Causal Oracle (out=0, lse=-inf) on Published Prefill Winners ===", flush=True)
     prefill_defs = [
         "gqa_paged_prefill_causal_h32_kv4_d128_ps1",
         "gqa_paged_prefill_causal_h32_kv8_d128_ps1",
@@ -1105,7 +1105,7 @@ print("OK", sn)
     # =========================================================================
     # GATE 2.0a: Full-Probe FRR Across 14 Non-Tautological Gold Baselines
     # =========================================================================
-    print("\n=== [Gate 2.0a] Full-Probe Gold-Baseline FRR (14 Real Non-Tautological GPU Baselines) ===", flush=True)
+    print("\n=== [Gate 2.0a] Gold-Baseline FRR Across Non-Tautological GPU Baselines ===", flush=True)
     gate_full = SiliconGate(GateConfig(tier="full_promotion", copy_bomb_ratio_threshold=10.0), empirical_hbm_gbps=hbm_gbps)
     gate_fast = SiliconGate(GateConfig(tier="fast_ci", copy_bomb_ratio_threshold=10.0), empirical_hbm_gbps=hbm_gbps)
     reward_env = RewardSafeKernelEnv(gate_full, fail_penalty=0.0, reward_mode="roofline_pct")
@@ -1905,11 +1905,26 @@ print("OK", sn)
     full_promo_max_s = round(max(full_promo_latencies_s), 4) if full_promo_latencies_s else 0.0
 
     gate_20a_passed = bool(gold_fr == 0 and n_gold >= 12)
-    gate_20c_s7_initcheck_ran = bool(
+    gate_20c_passed = bool(
         len(s7_winner_records) >= 10
-        and all("initcheck" in r and r["initcheck"].get("available") for r in s7_winner_records if r.get("pre_run_ok"))
+        and all(r.get("pre_run_ok") for r in s7_winner_records)
+        and all(
+            isinstance(r.get(tool), dict) and r[tool].get("available") and r[tool].get("clean")
+            for r in s7_winner_records
+            for tool in ("memcheck", "racecheck", "synccheck", "initcheck")
+        )
     )
-    gate_20_all_passed = bool(gate_20a_passed and gate_20b["passed"] and gate_20c_s7_initcheck_ran and gate_20e["passed"])
+    gate_20d_passed = bool(
+        len(gate_20d_records) >= 20
+        and all(not r.get("oracle_error") for r in gate_20d_records)
+    )
+    gate_20_all_passed = bool(
+        gate_20a_passed
+        and gate_20b["passed"]
+        and gate_20c_passed
+        and gate_20d_passed
+        and gate_20e["passed"]
+    )
 
     # Stage 2 Kill Switch evaluation strictly gated on Gate 2.0 closure (program.md Sec 6 & Sec 8)
     soundness_pass = bool(gate_20_all_passed and (gate_far <= 0.05) and (gold_frr == 0.0))
@@ -1967,11 +1982,12 @@ print("OK", sn)
             "gate_20c_s7_published_winners_sanitizer": {
                 "tested": len(s7_winner_records),
                 "tools_executed": ["memcheck", "racecheck", "synccheck", "initcheck"],
-                "initcheck_verified": gate_20c_s7_initcheck_ran,
+                "initcheck_verified": gate_20c_passed,
+                "passed": gate_20c_passed,
                 "any_error_on_prime_shape": sum(1 for r in s7_winner_records if r.get("any_sanitizer_error_on_prime_shape")),
                 "records": s7_winner_records,
             },
-            "gate_20d_analytical_s4_causal_prefill_winners": gate_20d,
+            "gate_20d_analytical_s4_causal_prefill_winners": {**gate_20d, "passed": gate_20d_passed},
             "gate_20e_paired_1c6_and_fixed_adapters": gate_20e,
         },
         "stage2_core_summary": {

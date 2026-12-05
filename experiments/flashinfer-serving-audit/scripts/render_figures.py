@@ -87,10 +87,10 @@ def render_fig1_stage1a_sensitivity(s1_sum: Dict[str, Any], out_dir: Path) -> No
     ]
 
     labels = [lbl for _, lbl in strata_order]
-    rates = [st[k]["rate"] * 100.0 for k, _ in strata_order]
-    lo_err = [(st[k]["rate"] - st[k]["ci95"][0]) * 100.0 for k, _ in strata_order]
-    hi_err = [(st[k]["ci95"][1] - st[k]["rate"]) * 100.0 for k, _ in strata_order]
     counts = [(st[k]["failed"], st[k]["denominator"]) for k, _ in strata_order]
+    rates = [(100.0 * f / d) for f, d in counts]
+    lo_err = [max(0.0, (f / d - st[k]["ci95"][0]) * 100.0) for (k, _), (f, d) in zip(strata_order, counts)]
+    hi_err = [max(0.0, (st[k]["ci95"][1] - f / d) * 100.0) for (k, _), (f, d) in zip(strata_order, counts)]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(15.2, 5.3), gridspec_kw={"width_ratios": [1.15, 1.0]})
     fig.subplots_adjust(wspace=0.70)
@@ -104,7 +104,7 @@ def render_fig1_stage1a_sensitivity(s1_sum: Dict[str, Any], out_dir: Path) -> No
         fmt="none", ecolor="#0F172A", elinewidth=1.2, capsize=3.0, zorder=4,
     )
     ax1.axvline(30.0, color=C_AMBER, linestyle="--", linewidth=1.4, zorder=2)
-    ax1.text(31.5, 6.62, "H1 pre-registered threshold (30.0%)", color=C_AMBER, fontsize=8.1, fontweight="bold", va="center")
+    ax1.text(31.5, 6.62, "H1 pre-committed threshold (30.0%)", color=C_AMBER, fontsize=8.1, fontweight="bold", va="center")
 
     for y, r, hi, (f, d) in zip(y_pos, rates, hi_err, counts):
         x_txt = r + hi + 2.0
@@ -122,7 +122,7 @@ def render_fig1_stage1a_sensitivity(s1_sum: Dict[str, Any], out_dir: Path) -> No
     p2 = st["stratum_2_locked_10x_copy_and_locked_s8_scope"]["per_probe"]
     p5b = st["stratum_5b_strictest_full_pass_only_n54_plus_s4_lse"]["per_probe"]
     probe_order = [
-        ("S2", "S2: int32 (>=4.005 GiB)"),
+        ("S2", "S2: int32 (>4.0 GiB)"),
         ("S1", "S1: Non-contig / copy-bomb"),
         ("S3", "S3: Empty KV + poison DPS"),
         ("S8", "S8: CUDA Graph capture"),
@@ -229,7 +229,7 @@ def render_fig2_copy_bomb_and_int32(s1a_raw: Dict[str, Any], out_dir: Path) -> N
     ax1.set_yticklabels(names)
     ax1.set_xlim(0, 26.8)
     ax1.set_xlabel("Interleaved ABBA Cold-L2 Slowdown: 5D Serving Layout / Contiguous (x)")
-    ax1.set_title("A. S1 Serving-Layout 5D KV Copy-Bomb (2.0 GiB Combined K+V)")
+    ax1.set_title("A. S1 Serving-Layout 5D KV Copy-Bomb (1.0 GiB Combined K+V)")
     ax1.grid(axis="x", zorder=0)
 
     # Panel B: S2 int32 overflow failure rate by operator family
@@ -254,7 +254,7 @@ def render_fig2_copy_bomb_and_int32(s1a_raw: Dict[str, Any], out_dir: Path) -> N
     ax2.set_xticklabels(op_labels, rotation=12, ha="right")
     ax2.set_ylim(0, 108)
     ax2.set_ylabel("Published Winner Failure Rate (%)")
-    ax2.set_title("B. S2 >=4.005 GiB int32 Overflow by Operator Family")
+    ax2.set_title("B. S2 >4.0 GiB (>2^31 elems) int32 Overflow by Op Family")
     ax2.grid(axis="y", zorder=0)
 
     fig.suptitle(
@@ -357,29 +357,31 @@ def render_fig4_stage2_placeholder_or_live(s2_path: Path, out_dir: Path) -> None
         raise FileNotFoundError(f"Missing Stage 2 summary receipt: {s2_path}")
     s2 = json.loads(s2_path.read_text(encoding="utf-8"))
     core = s2["stage2_core_summary"]
-    g20a = s2["gate_2_0_closure"]["gate_20a_full_probe_gold_frr"]
+    g20a = s2["gate_2_0_closure"]["gate_20a_gold_baseline_frr"]
     s2b = s2["stage2b_dec2026_frontier_control"]["summary"]
 
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 4.8), gridspec_kw={"width_ratios": [1.05, 1.15]})
     fig.subplots_adjust(wspace=0.34)
 
-    # Panel A: Stage 2A Soundness (Stock FAR vs SiliconGate FAR vs Full-Probe Gold FRR)
+    # Panel A: Stage 2A Soundness (Stock FAR vs SiliconGate FAR vs Gold Baseline FRR)
     n_mut = int(core["mutant_panel_size_100pct_compiled_gpu"])
-    n_gold = int(g20a["n_non_tautological_gold_baselines"])
+    n_gold = int(g20a["n_config_records"])
+    n_impl = int(g20a["n_distinct_implementations"])
     stock_far = float(core["stock_flashinfer_bench_far"]) * 100.0
     gate_far = float(core["silicon_gate_far"]) * 100.0
-    gold_frr = float(g20a["frr"]) * 100.0
+    gold_frr = float(g20a["distinct_frr"]) * 100.0
 
     labels_a = [
         f"Stock Validator\nFAR (n={n_mut})",
         f"SiliconGate\nFAR (n={n_mut})",
-        f"Full-Probe Gold\nFRR (n={n_gold})",
+        f"Gold Baseline FRR\n({n_gold} cfg / {n_impl} impl)",
     ]
     vals_a = [stock_far, gate_far, gold_frr]
+    # Use conservative distinct-implementation CI (n=11, upper 28.5%) on the Gold FRR error bar
     cis_a = [
         (core["stock_flashinfer_bench_far_ci95"][0] * 100.0, core["stock_flashinfer_bench_far_ci95"][1] * 100.0),
         (core["silicon_gate_far_ci95"][0] * 100.0, core["silicon_gate_far_ci95"][1] * 100.0),
-        (g20a["frr_ci95"][0] * 100.0, g20a["frr_ci95"][1] * 100.0),
+        (g20a["distinct_frr_ci95"][0] * 100.0, g20a["distinct_frr_ci95"][1] * 100.0),
     ]
     lo_a = [max(0.0, v - lo) for v, (lo, _) in zip(vals_a, cis_a)]
     hi_a = [max(0.0, hi - v) for v, (_, hi) in zip(vals_a, cis_a)]
@@ -391,10 +393,10 @@ def render_fig4_stage2_placeholder_or_live(s2_path: Path, out_dir: Path) -> None
     ann_a = [
         f"{n_mut}/{n_mut} ({stock_far:.1f}%)",
         f"0/{n_mut} ({gate_far:.1f}%)",
-        f"{g20a['false_rejects']}/{n_gold} ({gold_frr:.1f}%)",
+        f"0/{n_gold} cfg\n0/{n_impl} impl (0.0%)",
     ]
     for x0, v, hi, txt in zip(xa, vals_a, hi_a, ann_a):
-        ax1.text(x0, min(v + hi + 3.2, 108.0), txt, ha="center", va="bottom", fontsize=8.8, fontweight="bold", color="#0F172A")
+        ax1.text(x0, min(v + hi + 2.8, 108.0), txt, ha="center", va="bottom", fontsize=8.4, fontweight="bold", color="#0F172A")
 
     ax1.set_xticks(xa)
     ax1.set_xticklabels(labels_a)
@@ -403,12 +405,12 @@ def render_fig4_stage2_placeholder_or_live(s2_path: Path, out_dir: Path) -> None
     ax1.set_title("A. Stage 2A Compiled Canary FAR & Gold FRR (A100)")
     ax1.grid(axis="y", zorder=0)
     ax1.text(
-        0.5, 0.56,
-        f"64-key Router ON overhead: {core['live_dispatch_overhead_pct_receipts_on']:.3f}%\n"
-        f"Preserved roofline speedup: {core['preserved_roofline_speedup_pct']:.2f}%\n"
-        f"Fast CI median: {core['fast_ci_single_probe_median_s']*1000:.1f} ms | Full: {core['full_offline_promotion_median_s']*1000:.1f} ms",
-        transform=ax1.transAxes, ha="center", va="center", fontsize=8.0, color="#1E293B",
-        bbox=dict(boxstyle="round,pad=0.4", facecolor=C_BG_TINT, edgecolor=C_LIGHT_SLATE),
+        0.65, 0.72,
+        f"64-key Router ABBA: <=1.1% ({core['live_dispatch_overhead_pct_receipts_on']:.3f}% ON)\n"
+        f"Preserved roofline: {core['preserved_roofline_speedup_pct']:.2f}%\n"
+        f"Fast CI: {core['fast_ci_single_probe_median_s']*1000:.1f} ms | Full: {core['full_offline_promotion_median_s']*1000:.1f} ms",
+        transform=ax1.transAxes, ha="center", va="center", fontsize=7.6, color="#1E293B",
+        bbox=dict(boxstyle="round,pad=0.38", facecolor=C_BG_TINT, edgecolor=C_LIGHT_SLATE),
     )
 
     # Panel B: Stage 2B Late-2026 Frontier Blind Audit (single invocation, 0 executed tools)

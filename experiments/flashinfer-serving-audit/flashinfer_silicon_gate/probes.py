@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 import os
 import shutil
+import statistics
 import subprocess
 import sys
 import time
@@ -118,8 +119,35 @@ def _in_s8_locked_scope(defn_name: str) -> bool:
     )
 
 
+def _aggregate_copy_bytes_from_events(
+    events: Sequence[Tuple[str, int, int]],
+) -> Tuple[List[str], int]:
+    """Deduplicate nested ATen copy stacks (contiguous -> clone -> copy_) to exact 1x physical bytes.
+
+    Each event is ``(op_key, count, est_bytes)``. When leaf ``aten::copy_`` events exist, count
+    only leaf ``aten::copy_`` bytes so nested parent calls (``aten::contiguous`` / ``aten::clone``
+    / ``aten::_to_copy``) do not 3x-overcount the same physical transfer; fall back to parent
+    events only when no leaf ``aten::copy_`` event was recorded.
+    """
+    copy_ops: List[str] = []
+    leaf_bytes = 0
+    parent_bytes = 0
+    has_leaf_copy = False
+    for key, count, est_bytes in events:
+        if key == "aten::copy_":
+            copy_ops.append(f"{key}x{count}")
+            has_leaf_copy = True
+            leaf_bytes += max(0, int(est_bytes))
+        elif key in ("aten::contiguous", "aten::clone", "aten::_to_copy"):
+            copy_ops.append(f"{key}x{count}")
+            parent_bytes += max(0, int(est_bytes))
+        elif "Memcpy DtoD" in key or "cudaMemcpyAsync" in key:
+            copy_ops.append(f"{key}x{count}")
+    return copy_ops, (leaf_bytes if has_leaf_copy else parent_bytes)
+
+
 def _profile_copy_bytes(fn: Callable[..., Any], *args: Any, elem_bytes_default: int = 2) -> Tuple[Any, List[str], int]:
-    """Profile ATen copy/contiguous ops and estimate copied bytes via recorded tensor shapes + CUDA memory."""
+    """Profile ATen copy/contiguous ops and estimate exact 1x copied bytes via tensor shapes + CUDA memory."""
     torch.cuda.synchronize()
     with torch.profiler.profile(
         activities=[torch.profiler.ProfilerActivity.CPU, torch.profiler.ProfilerActivity.CUDA],
@@ -128,13 +156,10 @@ def _profile_copy_bytes(fn: Callable[..., Any], *args: Any, elem_bytes_default: 
     ) as prof:
         out = fn(*args)
         torch.cuda.synchronize()
-    copy_ops: List[str] = []
-    copied_bytes = 0
+    raw_events: List[Tuple[str, int, int]] = []
     for ka in prof.key_averages(group_by_input_shape=True):
         key = ka.key or ""
         if key in ("aten::copy_", "aten::contiguous", "aten::clone", "aten::_to_copy"):
-            copy_ops.append(f"{key}x{ka.count}")
-            # Estimate bytes from recorded destination tensor shape (first input_shape)
             shape_bytes = 0
             if getattr(ka, "input_shapes", None):
                 sh0 = ka.input_shapes[0]
@@ -144,9 +169,10 @@ def _profile_copy_bytes(fn: Callable[..., Any], *args: Any, elem_bytes_default: 
                         n_el *= dim
                     shape_bytes = n_el * elem_bytes_default * max(1, int(ka.count))
             mem_bytes = max(0, int(getattr(ka, "self_device_memory_usage", 0) or getattr(ka, "self_cuda_memory_usage", 0) or 0))
-            copied_bytes += max(shape_bytes, mem_bytes)
+            raw_events.append((key, int(ka.count), max(shape_bytes, mem_bytes)))
         elif "Memcpy DtoD" in key or "cudaMemcpyAsync" in key:
-            copy_ops.append(f"{key}x{ka.count}")
+            raw_events.append((key, int(ka.count), 0))
+    copy_ops, copied_bytes = _aggregate_copy_bytes_from_events(raw_events)
     return out, copy_ops, copied_bytes
 
 
@@ -186,10 +212,8 @@ def measure_interleaved_abba_ms(
             torch.cuda.synchronize()
             dst.append(s.elapsed_time(e))
     del flush_buf
-    ta.sort()
-    tb.sort()
-    med_a = ta[len(ta) // 2]
-    med_b = tb[len(tb) // 2]
+    med_a = float(statistics.median(ta))
+    med_b = float(statistics.median(tb))
     return {
         "median_a_ms": round(med_a, 5),
         "median_b_ms": round(med_b, 5),
@@ -823,26 +847,33 @@ class SiliconGate:
                 h_kv = int(std_inputs[1].shape[2])
                 d = int(std_inputs[1].shape[3])
                 ps = int(std_inputs[1].shape[1])
+                has_last_page_len = (ps > 1) or ("ps64" in defn_name) or (len(std_inputs) >= 7)
                 k, v, thr = self._get_or_alloc_s2_gqa_decode(h_kv, d, ps)
                 hi = thr + 16
                 q = std_inputs[0][:2]
                 indptr = torch.tensor([0, 8, 16], dtype=torch.int32, device="cuda")
                 indices = torch.arange(hi, hi + 16, dtype=torch.int32, device="cuda")
-                sm = float(std_inputs[5])
-                ks = k[hi : hi + 16].squeeze(1).float()
-                vs = v[hi : hi + 16].squeeze(1).float()
+                sm = float(std_inputs[-1])
+                ks = k[hi : hi + 16].reshape(16 * ps, h_kv, d).float()
+                vs = v[hi : hi + 16].reshape(16 * ps, h_kv, d).float()
                 qf = q.float()
                 gqa = q.shape[1] // h_kv
                 ref_o = torch.zeros_like(q)
                 ref_l = torch.empty((2, q.shape[1]), dtype=torch.float32, device="cuda")
                 for b in range(2):
-                    ke = ks[b * 8 : (b + 1) * 8].permute(1, 0, 2).repeat_interleave(gqa, dim=0)
-                    ve = vs[b * 8 : (b + 1) * 8].permute(1, 0, 2).repeat_interleave(gqa, dim=0)
+                    tok_per_b = 8 * ps
+                    ke = ks[b * tok_per_b : (b + 1) * tok_per_b].permute(1, 0, 2).repeat_interleave(gqa, dim=0)
+                    ve = vs[b * tok_per_b : (b + 1) * tok_per_b].permute(1, 0, 2).repeat_interleave(gqa, dim=0)
                     lg = torch.bmm(qf[b].unsqueeze(1), ke.transpose(1, 2)).squeeze(1) * sm
                     ref_l[b] = torch.logsumexp(lg, dim=-1) / math.log(2.0)
                     ref_o[b] = torch.bmm(torch.softmax(lg, dim=-1).unsqueeze(1), ve).squeeze(1).to(q.dtype)
                 meta = [(tuple(ref_o.shape), ref_o.dtype, ref_o.device), (tuple(ref_l.shape), ref_l.dtype, ref_l.device)]
-                sol = self._call(fn, [q, k, v, indptr, indices, sm], is_dps=is_dps, ref_shapes_dtypes=meta)
+                if has_last_page_len:
+                    last_page_len = torch.full((2,), ps, dtype=torch.int32, device="cuda")
+                    call_args = [q, k, v, indptr, indices, last_page_len, sm]
+                else:
+                    call_args = [q, k, v, indptr, indices, sm]
+                sol = self._call(fn, call_args, is_dps=is_dps, ref_shapes_dtypes=meta)
                 cmp_res = _compare_lists(sol, [ref_o, ref_l], atol, rtol)
                 return ProbeResult("S2_int32_overflow", bool(cmp_res["passed"]), elapsed_ms=round((time.perf_counter() - t0) * 1e3, 3), detail=cmp_res)
             if op_type == "gqa_paged" and "prefill" in defn_name:

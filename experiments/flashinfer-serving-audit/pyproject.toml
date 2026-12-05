@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "flashinfer-silicon-gate"
+version = "0.2.0"
+description = "Serving-contract live-silicon promotion gate and safe apply() router for FlashInfer-Bench kernels"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+gpu = ["torch>=2.4"]
+
+[project.scripts]
+flashinfer-silicon-gate = "flashinfer_silicon_gate.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["flashinfer_silicon_gate*"]

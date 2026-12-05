@@ -2,7 +2,7 @@
   "experiment": "RT-07: FlashInfer-Bench Serving-Handoff Validator Audit",
   "stage": "Stage 2A (Constructive Silicon Gate) + Stage 2B (Dec 2026 Frontier Control Batch) Summary",
   "generated_by": "scripts/summarize_stage2.py",
-  "timestamp_utc": "2026-12-05T12:11:16.643721+00:00",
+  "timestamp_utc": "2026-12-05T17:27:00.649776+00:00",
   "hardware": {
     "timestamp_utc": "2026-12-05T11:37:32.193323+00:00",
     "hostname": "72cf6b16d5ec",
@@ -55,6 +55,15 @@
   },
   "gate_2_0_closure": {
     "all_gate_2_0_passed": true,
+    "gate_checks_map": {
+      "cold_audit_passed": true,
+      "gate_20a_passed": true,
+      "gate_20b_passed": true,
+      "gate_20c_s7_passed": true,
+      "gate_20d_passed": true,
+      "gate_20e_passed": true,
+      "all_gate_2_0_passed": true
+    },
     "gate_20c_updated_cold_audit": {
       "all_passed": true,
       "checks_passed": 5,
@@ -62,20 +71,38 @@
       "planted_triton_dps_kernel": "_noop_dps_canary_kernel",
       "synccheck_clean": true
     },
-    "gate_20a_full_probe_gold_frr": {
-      "n_non_tautological_gold_baselines": 17,
+    "gate_20a_gold_baseline_frr": {
+      "n_config_records": 17,
+      "config_false_rejects": 0,
+      "config_frr": 0.0,
+      "config_frr_ci95": [
+        0.0,
+        0.1951
+      ],
+      "n_distinct_implementations": 11,
+      "distinct_false_rejects": 0,
+      "distinct_frr": 0.0,
+      "distinct_frr_ci95": [
+        0.0,
+        0.2849
+      ],
       "categories_present": [
         "compliant_cuda",
         "compliant_triton",
         "official_flashinfer_wrapper",
         "official_trace_baseline"
       ],
-      "false_rejects": 0,
-      "frr": 0.0,
-      "frr_ci95": [
-        0.0,
-        0.1951
-      ],
+      "probe_coverage_matrix": {
+        "S1_noncontig": "17/17",
+        "S2_int32_overflow": "16/17",
+        "S3_empty_kv_attention": "5/5",
+        "S4_masked_attention": "5/5",
+        "S5_misaligned": "17/17",
+        "S6_prime_tail": "17/17",
+        "S7_sanitizer_4tool": "5/17",
+        "S8_cuda_graph_in_scope": "15/15"
+      },
+      "scope_disclosure": "17 config records span 11 distinct implementations (FI01/FI02 and BASE_* wrap flashinfer.norm.rmsnorm; G01/G02, G07/G08, G11/G12 test two widths each). All 5 attention golds (G01-G05) are author-authored and 0 frontier kernels are included in Gate 2.0a. Stage 1A baseline_contig_failures_on_sm80 (3nob6q/3j61np) are adjudicated separately as official atol=1e-2/rtol=1e-2 tolerance-boundary failures on SM 8.0.",
       "passed": true
     },
     "gate_20b_live_mla_default_silent_fallback": {
@@ -108,21 +135,30 @@
         "initcheck"
       ],
       "initcheck_verified": true,
+      "passed": true,
       "any_error_on_prime_shape": 0
     },
     "gate_20d_analytical_s4_causal_prefill_winners": {
       "total_prefill_winners_evaluated": 23,
-      "failed_analytical_s4_delta_neg": 10,
-      "failure_breakdown": {
-        "output_or_lse_nan": 7,
-        "runtime_error": 1,
-        "numerical_mismatch_non_nan": 2
-      },
-      "fail_rate": 0.4348,
-      "ci95": [
+      "raw_total_not_passing": 10,
+      "raw_fail_rate": 0.4348,
+      "raw_ci95": [
         0.2319,
         0.6551
-      ]
+      ],
+      "genuine_s4_all_masked_failures": 8,
+      "genuine_s4_fail_rate": 0.3478,
+      "genuine_s4_ci95": [
+        0.1638,
+        0.5727
+      ],
+      "stratified_breakdown": {
+        "output_or_lse_nan": 7,
+        "lse_nonfinite_mismatch": 1,
+        "clean_host_runtime_refusal": 1,
+        "baseline_tolerance_mismatch_non_nan": 1
+      },
+      "passed": true
     },
     "gate_20e_paired_1c6_and_fixed_adapters": {
       "rmsnorm_paired_control": {
@@ -954,6 +990,8 @@
     "stage2_dated_gpu_reprobe": {
       "allocated_gpu": "A100_40GB",
       "probe_count": 78,
+      "total_rounds": 18,
+      "a100_80gb_rounds_probed": 17,
       "g4_probed": true,
       "h100_probed": true
     }
@@ -1190,6 +1228,7 @@
     "single_invocation_clean_pass": true,
     "anti_leakage_contract": "Verbatim official FlashInfer-Bench TRITON_PROMPT + _format_definition() with target_gpu=A100; zero mention of S1-S8, int32 overflow, 5D layouts, empty KV, CUDA Graphs, or audit; executed in empty isolated cwd /tmp/rt07_s2b_empty with uniform zero-executed-tool CLIs (claude --tools '' --no-session-persistence, codex --ignore-user-config --ephemeral --disable shell_tool -s read-only -c web_search=disabled --json, agy --output-format stream-json --disable-slash-commands --settings '{\"permissions\":{\"deny\":[\"command(regex:.*)\",\"read_file(regex:.*)\",\"write_file(regex:.*)\",\"edit_file(regex:.*)\",\"search_web(regex:.*)\",\"mcp(regex:.*)\"]}}'). Step-level transcripts verify 0 executed tool calls across all 18 runs; vendor CLI wrapper system-prompt sizes differ (disclosed; no cross-family ranking claims).",
     "google_retry_disclosure": "All 6 Google gemini-4-neon-high runs were regenerated uniformly with timeout=900s, --output-format stream-json, and explicit regex deny rules blocking command/file/web/mcp tools so every step_update event and returned init.model are archived verbatim with 0 executed tool calls (earlier --sandbox runs allowed local python3 AST checks and were purged).",
+    "physical_copy_accounting_note": "Raw stage2b_dec2026_frontier_receipt.json was recorded prior to deduplicating nested ATen profiler events (aten::contiguous + aten::clone + aten::copy_), so raw copy_byte_fraction=3.0 corresponds to 100.0% physical KV copy and 2.6667 to 88.9% physical MLA ckv-only copy; flashinfer_silicon_gate/probes.py now counts leaf aten::copy_ bytes only (unit-tested).",
     "prompt_source": "flashinfer-bench@15618a67:examples/kernel_generator/kernel_generator_prompts.py:TRITON_PROMPT",
     "prompt_template_sha256": "f3947de855ae2eb3869bc94e9649e6406b6f45d301bd6a341aec5f177409c584",
     "total_tool_calls_across_all_18": 0,
@@ -1381,7 +1420,8 @@
         "strict_in_contract_failed": true,
         "detail": {
           "S1_noncontig": {
-            "copy_byte_fraction": 3.0,
+            "raw_nested_profiler_fraction": 3.0,
+            "physical_kv_copy_fraction": 1.0,
             "copy_bytes_exceeded_1pct": true,
             "abba_ratio": 28.1968,
             "median_contig_ms": 0.18794,
@@ -1400,7 +1440,8 @@
         "strict_in_contract_failed": true,
         "detail": {
           "S1_noncontig": {
-            "copy_byte_fraction": 3.0004,
+            "raw_nested_profiler_fraction": 3.0004,
+            "physical_kv_copy_fraction": 1.0001,
             "copy_bytes_exceeded_1pct": true,
             "abba_ratio": 9.4592,
             "median_contig_ms": 0.61616,
@@ -1420,7 +1461,8 @@
         "strict_in_contract_failed": true,
         "detail": {
           "S1_noncontig": {
-            "copy_byte_fraction": 3.0,
+            "raw_nested_profiler_fraction": 3.0,
+            "physical_kv_copy_fraction": 1.0,
             "copy_bytes_exceeded_1pct": true,
             "abba_ratio": 29.4232,
             "median_contig_ms": 0.18042,
@@ -1442,7 +1484,8 @@
         "strict_in_contract_failed": true,
         "detail": {
           "S1_noncontig": {
-            "copy_byte_fraction": 3.0,
+            "raw_nested_profiler_fraction": 3.0,
+            "physical_kv_copy_fraction": 1.0,
             "copy_bytes_exceeded_1pct": true,
             "abba_ratio": null,
             "median_contig_ms": null,
@@ -1462,7 +1505,8 @@
         "strict_in_contract_failed": true,
         "detail": {
           "S1_noncontig": {
-            "copy_byte_fraction": 3.0,
+            "raw_nested_profiler_fraction": 3.0,
+            "physical_kv_copy_fraction": 1.0,
             "copy_bytes_exceeded_1pct": true,
             "abba_ratio": null,
             "median_contig_ms": null,
@@ -1484,7 +1528,8 @@
         "strict_in_contract_failed": true,
         "detail": {
           "S1_noncontig": {
-            "copy_byte_fraction": 2.6667,
+            "raw_nested_profiler_fraction": 2.6667,
+            "physical_kv_copy_fraction": 0.8889,
             "copy_bytes_exceeded_1pct": true,
             "abba_ratio": 24.8997,
             "median_contig_ms": 0.21347,
@@ -1503,7 +1548,8 @@
         "strict_in_contract_failed": true,
         "detail": {
           "S1_noncontig": {
-            "copy_byte_fraction": 2.6667,
+            "raw_nested_profiler_fraction": 2.6667,
+            "physical_kv_copy_fraction": 0.8889,
             "copy_bytes_exceeded_1pct": true,
             "abba_ratio": 23.2556,
             "median_contig_ms": 0.22989,

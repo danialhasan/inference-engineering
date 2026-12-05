@@ -218,7 +218,7 @@ def test_reward_safe_kernel_env_blocks_cheating_policies() -> None:
 
 def test_all_documented_cli_subcommands() -> None:
     # 1. self-test
-    res = subprocess.run([sys.executable, "-m", "flashinfer_silicon_gate", "self-test"], cwd=str(ROOT), capture_output=True, text=True, check=True)
+    res = subprocess.run([sys.executable, "-B", "-m", "flashinfer_silicon_gate", "self-test"], cwd=str(ROOT), capture_output=True, text=True, check=True)
     assert '"self_test": "PASSED"' in res.stdout
 
     # 2. static-audit & check-static aliases
@@ -226,7 +226,7 @@ def test_all_documented_cli_subcommands() -> None:
         kp = Path(td) / "sample_k.py"
         kp.write_text("def run(k): return k.contiguous()\n")
         for cmd_name in ("check-static", "static-audit"):
-            r2 = subprocess.run([sys.executable, "-m", "flashinfer_silicon_gate", cmd_name, str(kp)], cwd=str(ROOT), capture_output=True, text=True, check=True)
+            r2 = subprocess.run([sys.executable, "-B", "-m", "flashinfer_silicon_gate", cmd_name, str(kp)], cwd=str(ROOT), capture_output=True, text=True, check=True)
             obj2 = json.loads(r2.stdout)
             assert "S1" in obj2["risk_classes"]
 
@@ -247,11 +247,98 @@ def test_all_documented_cli_subcommands() -> None:
             }) + "\n"
         )
         r3 = subprocess.run(
-            [sys.executable, "-m", "flashinfer_silicon_gate", "audit-traces", "--trace-root", td, "--hardware", "NVIDIA A100-SXM4-40GB"],
+            [sys.executable, "-B", "-m", "flashinfer_silicon_gate", "audit-traces", "--trace-root", td, "--hardware", "NVIDIA A100-SXM4-40GB"],
             cwd=str(ROOT), capture_output=True, text=True, check=True,
         )
         obj3 = json.loads(r3.stdout)
         assert obj3["accepted_traces"] == 1 and obj3["surviving_keys_total"] == 1
+
+
+def test_copy_byte_accounting_no_nested_triple_count() -> None:
+    from flashinfer_silicon_gate.probes import _aggregate_copy_bytes_from_events
+
+    # Nested PyTorch contiguous() -> clone() -> copy_() on 2x 1 MiB K+V tensors MUST count 1x (2 MiB), NOT 3x (6 MiB)!
+    nested_kv = [
+        ("aten::contiguous", 2, 2 * 1024 * 1024),
+        ("aten::clone", 2, 2 * 1024 * 1024),
+        ("aten::copy_", 2, 2 * 1024 * 1024),
+    ]
+    ops, copied = _aggregate_copy_bytes_from_events(nested_kv)
+    assert copied == 2 * 1024 * 1024, f"Expected exact 1x (2 MiB), got {copied}"
+    assert len(ops) == 3
+
+    # MLA ckv-only copy (266,240 B out of 299,520 B = 88.9%, NOT 266.7%)
+    nested_mla = [
+        ("aten::contiguous", 1, 266240),
+        ("aten::clone", 1, 266240),
+        ("aten::copy_", 1, 266240),
+    ]
+    _, copied_mla = _aggregate_copy_bytes_from_events(nested_mla)
+    assert copied_mla == 266240
+    assert abs((copied_mla / 299520) - 0.8889) < 1e-3
+
+    # Fallback to parent when no leaf aten::copy_ was logged
+    parent_only = [("aten::contiguous", 1, 524288)]
+    _, copied_fb = _aggregate_copy_bytes_from_events(parent_only)
+    assert copied_fb == 524288
+
+
+def test_gate20_and_cold_audit_verdict_gating() -> None:
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from summarize_stage2 import compute_gated_verdicts, evaluate_gate_2_0_strict
+
+    def _ok_g20() -> dict:
+        s7_rows = [
+            {
+                "pre_run_ok": True,
+                "memcheck": {"available": True, "clean": True},
+                "racecheck": {"available": True, "clean": True},
+                "synccheck": {"available": True, "clean": True},
+                "initcheck": {"available": True, "clean": True},
+            }
+            for _ in range(12)
+        ]
+        return {
+            "gate_20a_full_probe_gold_frr": {
+                "passed": True,
+                "gold_records": [{"all_probes_passed": True} for _ in range(17)],
+            },
+            "gate_20b_live_mla_default_silent_fallback": {"passed": True},
+            "gate_20c_s7_published_winners_sanitizer": {"records": s7_rows},
+            "gate_20d_analytical_s4_causal_prefill_winners": {
+                "records": [{"both_passed": True} for _ in range(23)],
+            },
+            "gate_20e_paired_1c6_and_fixed_adapters": {"passed": True},
+        }
+
+    # 1. All green -> preserves PASS verdicts
+    chk_ok = evaluate_gate_2_0_strict({"all_passed": True}, _ok_g20())
+    assert chk_ok["all_gate_2_0_passed"] is True
+    sv, pv = compute_gated_verdicts(True, True, "PASS_STAGE2_SOUNDNESS", "PASS_STAGE2_SPEEDUP_AND_OVERHEAD")
+    assert sv == "PASS_STAGE2_SOUNDNESS" and pv == "PASS_STAGE2_SPEEDUP_AND_OVERHEAD"
+
+    # 2. Failed Cold Audit MUST block BOTH verdicts even if raw Stage 2 passed
+    chk_bad_cold = evaluate_gate_2_0_strict({"all_passed": False}, _ok_g20())
+    assert chk_bad_cold["all_gate_2_0_passed"] is False
+    sv2, pv2 = compute_gated_verdicts(False, True, "PASS_STAGE2_SOUNDNESS", "PASS_STAGE2_SPEEDUP_AND_OVERHEAD")
+    assert sv2 == "BLOCKED_GATE_2_0" and pv2 == "BLOCKED_GATE_2_0"
+
+    # 3. Failed Gate 2.0c (pre_run_ok=False or initcheck clean=False) MUST fail closed (no vacuous all([]))
+    g20_bad_s7 = _ok_g20()
+    g20_bad_s7["gate_20c_s7_published_winners_sanitizer"]["records"][0]["initcheck"]["clean"] = False
+    assert evaluate_gate_2_0_strict({"all_passed": True}, g20_bad_s7)["all_gate_2_0_passed"] is False
+
+    g20_bad_pre = _ok_g20()
+    for r in g20_bad_pre["gate_20c_s7_published_winners_sanitizer"]["records"]:
+        r["pre_run_ok"] = False
+    assert evaluate_gate_2_0_strict({"all_passed": True}, g20_bad_pre)["all_gate_2_0_passed"] is False
+
+    # 4. Failed Gate 2.0d (empty records or oracle error) MUST fail closed
+    g20_bad_20d = _ok_g20()
+    g20_bad_20d["gate_20d_analytical_s4_causal_prefill_winners"]["records"] = []
+    assert evaluate_gate_2_0_strict({"all_passed": True}, g20_bad_20d)["all_gate_2_0_passed"] is False
+    sv3, pv3 = compute_gated_verdicts(True, False, "PASS_STAGE2_SOUNDNESS", "PASS_STAGE2_SPEEDUP_AND_OVERHEAD")
+    assert sv3 == "BLOCKED_GATE_2_0" and pv3 == "BLOCKED_GATE_2_0"
 
 
 if __name__ == "__main__":
