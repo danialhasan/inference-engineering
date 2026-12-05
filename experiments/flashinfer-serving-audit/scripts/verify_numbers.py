@@ -245,12 +245,12 @@ def verify_tex_file(path: Path, claims: Dict[str, str]) -> Tuple[List[str], int]
 
 
 def verify_all_repo_files(exp_root: Path) -> List[str]:
-    """Scan ALL committed repo files (.md, .py, .json, .txt, .log, .tex) for privacy/secret/em-dash hygiene."""
+    """Scan ALL committed repo files (.md, .py, .json, .txt, .log, .tex, .ipynb) for privacy/secret/em-dash hygiene."""
     errors: List[str] = []
     for p in sorted(exp_root.rglob("*")):
         if not p.is_file() or "__pycache__" in p.parts:
             continue
-        if p.suffix not in (".md", ".py", ".json", ".txt", ".log", ".tex"):
+        if p.suffix not in (".md", ".py", ".json", ".txt", ".log", ".tex", ".ipynb"):
             continue
         rel = str(p.relative_to(exp_root))
         txt = p.read_text(encoding="utf-8", errors="replace")
@@ -261,7 +261,7 @@ def verify_all_repo_files(exp_root: Path) -> List[str]:
                 errors.append(f"{rel}: contains forbidden private token '{tok}'")
         if SECRET_RE.search(txt):
             errors.append(f"{rel}: contains secret token pattern")
-        if (p.suffix in (".md", ".tex") or "stage2b_dec2026_frontier" in p.parts) and "\u2014" in txt:
+        if (p.suffix in (".md", ".tex", ".ipynb") or "stage2b_dec2026_frontier" in p.parts) and "\u2014" in txt:
             errors.append(f"{rel}: contains forbidden U+2014 em dash")
     return errors
 
