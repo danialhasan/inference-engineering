@@ -1906,7 +1906,7 @@ print("OK", sn)
 
     gate_20a_passed = bool(gold_fr == 0 and n_gold >= 12)
     gate_20c_passed = bool(
-        len(s7_winner_records) >= 10
+        len(s7_winner_records) >= 12
         and all(r.get("pre_run_ok") for r in s7_winner_records)
         and all(
             isinstance(r.get(tool), dict) and r[tool].get("available") and r[tool].get("clean")
@@ -1914,9 +1914,16 @@ print("OK", sn)
             for tool in ("memcheck", "racecheck", "synccheck", "initcheck")
         )
     )
+    g20d_scored = [r for r in gate_20d_records if not r.get("error")]
     gate_20d_passed = bool(
         len(gate_20d_records) >= 20
-        and all(not r.get("oracle_error") for r in gate_20d_records)
+        and len(g20d_scored) >= 20
+        and all(
+            (not r.get("oracle_error"))
+            and str(r.get("out_reason") or "").lower() != "reference_contains_nan"
+            and str(r.get("lse_reason") or "").lower() != "reference_contains_nan"
+            for r in gate_20d_records
+        )
     )
     gate_20_all_passed = bool(
         gate_20a_passed
@@ -2026,6 +2033,8 @@ print("OK", sn)
         f"Verdicts: {soundness_verdict} & {perf_verdict}",
         flush=True,
     )
+    if soundness_verdict == "BLOCKED_GATE_2_0" or perf_verdict == "BLOCKED_GATE_2_0":
+        sys.exit(2)
 
 
 if __name__ == "__main__":

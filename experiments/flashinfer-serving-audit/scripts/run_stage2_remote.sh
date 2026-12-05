@@ -34,5 +34,18 @@ PYTHONPATH="$REPO_DIR:$REPO_DIR/scripts" python3 -u "$REPO_DIR/scripts/stage2b_e
   --trace-root "$TRACE_ROOT" \
   --out-json "$OUT_DIR/stage2b_dec2026_frontier_receipt.json"
 
+python3 - "$OUT_DIR/stage2_silicon_gate_receipt.json" <<'PY'
+import json, sys
+rec = json.load(open(sys.argv[1]))
+core = rec["stage2_core_summary"]
+if (
+    not core.get("gate_2_0_all_passed")
+    or core.get("stage2_soundness_verdict") == "BLOCKED_GATE_2_0"
+    or core.get("stage2_perf_verdict") == "BLOCKED_GATE_2_0"
+):
+    print("FAIL-CLOSED: Stage 2 blocked by Gate 2.0", file=sys.stderr)
+    sys.exit(2)
+PY
+
 echo "ALL_OK $(date -u +%Y-%m-%dT%H:%M:%SZ)" > "$OUT_DIR/DONE_STATUS"
 echo "=== RT-07 Stage 2A + 2B Live Silicon Run FINISHED: $(date -u +%Y-%m-%dT%H:%M:%SZ) ==="

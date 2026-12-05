@@ -133,7 +133,8 @@ Evaluated in a single invocation (`reusable=0`, `387.3s` on A100 `SM 8.0`), the 
 
 1. **Architecture Scope:** All live Stage 1 and Stage 2 receipts execute strictly on NVIDIA A100-SXM4-40GB (`SM 8.0`). Across `18` dated Colab re-probe rounds (`07:56-11:32 UTC`), `G4` (`SM 12.0`) and `H100` (`SM 9.0`) returned `Service Unavailable` in `18/18` rounds and `A100-80GB` in <!-- audit:s2_a100_80_rounds -->17/18<!-- /audit --> rounds (round 1 probed standard `A100`). Hopper (`SM 9.0`), Blackwell datacenter (`SM 100` `tcgen05`/Tensor Memory [TMEM]), and Blackwell workstation (`SM 12.0`) require direct native silicon runs; we make zero cross-architecture extrapolations.
 2. **CUPTI Dependency:** Because `cupti-python` was unavailable on the Colab image, copy-bomb enforcement combines PyTorch profiler leaf `aten::copy_` tensor-shape byte accounting (`<= 1%` physical KV pool) with interleaved cold-L2 ABBA latency (`> 10x`).
-3. **Responsible Disclosure:** Upstream defect reports (`results/upstream_disclosures/`) remain held locally for human review prior to any external filing.
+3. **Pre-Fix Median Indexing:** Archived Stage 1 and Stage 2 interleaved ABBA medians were recorded using the pre-fix upper-middle sorted index on even-length round arrays before `flashinfer_silicon_gate/probes.py` switched to exact `statistics.median`.
+4. **Responsible Disclosure:** Upstream defect reports (`results/upstream_disclosures/`) remain held locally for human review prior to any external filing.
 
 ---
 

@@ -15,7 +15,7 @@ import json
 import math
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 
 def sha256_file(path: Path) -> str:
@@ -90,21 +90,74 @@ GOLD_IMPL_KEY_MAP: Dict[str, str] = {
 }
 
 
+def _is_reference_nan_reason(reason: Any) -> bool:
+    return str(reason or "").strip().lower() == "reference_contains_nan"
+
+
+def _is_candidate_nan_reason(reason: Any) -> bool:
+    return str(reason or "").strip().lower() in (
+        "output_contains_nan",
+        "lse_contains_nan",
+        "output_or_lse_nan",
+    )
+
+
+def compute_physical_copy_fraction(pdet: Dict[str, Any]) -> Optional[float]:
+    """Return 1x physical KV copy fraction without dividing already-deduplicated receipts by 3."""
+    raw_frac = pdet.get("copy_byte_fraction")
+    if not isinstance(raw_frac, (int, float)):
+        return None
+    if pdet.get("copy_bytes_deduplicated"):
+        return round(float(raw_frac), 4)
+    ops = [str(op) for op in (pdet.get("copy_ops") or [])]
+    has_contig = any(op.startswith("aten::contiguous") for op in ops)
+    has_clone = any(op.startswith("aten::clone") for op in ops)
+    has_copy = any(op.startswith("aten::copy_") for op in ops)
+    if has_contig and has_clone and has_copy:
+        return round(float(raw_frac) / 3.0, 4)
+    return round(float(raw_frac), 4)
+
+
 def evaluate_gate_2_0_strict(cold: Dict[str, Any], g20: Dict[str, Any]) -> Dict[str, bool]:
-    """Re-verify ALL 5 Gate 2.0 entry conditions + Cold Audit directly from raw records."""
-    cold_ok = bool(cold.get("all_passed"))
+    """Re-verify ALL 5 Gate 2.0 entry conditions + Cold Audit directly from raw child records."""
+    required_cold = (
+        "reference_identity",
+        "neginf_lse_false_reject",
+        "dispatch_receipt_canary",
+        "sentinel_poisoning_canary",
+        "compute_sanitizer_canary",
+    )
+    cold_checks = cold.get("checks")
+    cold_ok = bool(
+        cold.get("all_passed") is True
+        and isinstance(cold_checks, dict)
+        and all(isinstance(cold_checks.get(k), dict) and cold_checks[k].get("passed") is True for k in required_cold)
+        and all(isinstance(v, dict) and v.get("passed") is True for v in cold_checks.values())
+    )
+
     g20a = g20.get("gate_20a_full_probe_gold_frr", {})
     g20a_recs = g20a.get("gold_records", [])
     g20a_ok = bool(
-        g20a.get("passed")
+        g20a.get("passed") is True
         and len(g20a_recs) >= 12
         and sum(1 for r in g20a_recs if not r.get("all_probes_passed")) == 0
     )
-    g20b_ok = bool(g20.get("gate_20b_live_mla_default_silent_fallback", {}).get("passed"))
+
+    g20b = g20.get("gate_20b_live_mla_default_silent_fallback", {})
+    g20b_ok = bool(
+        g20b.get("passed") is True
+        and g20b.get("stock_default_apply_table_keys") == 0
+        and g20b.get("stock_live_table_hit") is False
+        and g20b.get("stock_live_fallback_invoked") is True
+        and len(g20b.get("layer_b_native_flashinfer_mla_kernels") or []) >= 1
+        and int(g20b.get("safe_apply_table_keys_on_matching_b200_hw") or 0) > 0
+        and g20b.get("safe_apply_table_keys_on_mismatched_live_hw") == 0
+        and int(g20b.get("safe_apply_table_rejected_hw_mismatch_traces") or 0) > 0
+    )
 
     g20c_recs = g20.get("gate_20c_s7_published_winners_sanitizer", {}).get("records", [])
     g20c_ok = bool(
-        len(g20c_recs) >= 10
+        len(g20c_recs) >= 12
         and all(r.get("pre_run_ok") for r in g20c_recs)
         and all(
             isinstance(r.get(tool), dict) and r[tool].get("available") and r[tool].get("clean")
@@ -114,12 +167,46 @@ def evaluate_gate_2_0_strict(cold: Dict[str, Any], g20: Dict[str, Any]) -> Dict[
     )
 
     g20d_recs = g20.get("gate_20d_analytical_s4_causal_prefill_winners", {}).get("records", [])
+    g20d_scored = [r for r in g20d_recs if not r.get("error")]
     g20d_ok = bool(
         len(g20d_recs) >= 20
-        and all(not r.get("oracle_error") for r in g20d_recs)
+        and len(g20d_scored) >= 20
+        and all(
+            (not r.get("oracle_error"))
+            and (not _is_reference_nan_reason(r.get("out_reason")))
+            and (not _is_reference_nan_reason(r.get("lse_reason")))
+            for r in g20d_recs
+        )
     )
 
-    g20e_ok = bool(g20.get("gate_20e_paired_1c6_and_fixed_adapters", {}).get("passed"))
+    g20e = g20.get("gate_20e_paired_1c6_and_fixed_adapters", {})
+    rms = g20e.get("rmsnorm_paired_control") or {}
+    lin = g20e.get("fixed_linear_adapter") or {}
+    ps64 = g20e.get("fixed_ps64_adapter_contract_plumbing") or {}
+    mla_fb = g20e.get("fixed_mla_adapter_live_native_fallback") or {}
+    g20e_ok = bool(
+        g20e.get("passed") is True
+        and rms.get("fixed_eps1e6_table_hit") is True
+        and rms.get("fixed_eps1e5_fallback_invoked") is True
+        and len(rms.get("fixed_eps1e6_layer_b_kernels") or []) >= 1
+        and float(rms.get("fixed_eps1e6_input_err_vs_native", 1.0)) <= 1e-2
+        and float(rms.get("fixed_eps1e6_residual_err_vs_native", 1.0)) <= 1e-2
+        and float(rms.get("fixed_eps1e5_input_err_vs_native", 1.0)) <= 1e-2
+        and float(rms.get("fixed_eps1e5_residual_err_vs_native", 1.0)) <= 1e-2
+        and lin.get("table_hit") is True
+        and lin.get("fallback_invoked") is False
+        and lin.get("hardware_verified") is True
+        and len(lin.get("layer_b_kernels") or []) >= 1
+        and float(lin.get("max_abs_err", 1.0)) <= 1e-2
+        and ps64.get("table_hit") is True
+        and ps64.get("fallback_invoked") is False
+        and ps64.get("hardware_verified") is True
+        and mla_fb.get("fallback_invoked") is True
+        and mla_fb.get("hardware_verified") is True
+        and mla_fb.get("native_mla_output_finite") is True
+        and len(mla_fb.get("layer_b_kernels") or []) >= 1
+    )
+
     all_ok = bool(cold_ok and g20a_ok and g20b_ok and g20c_ok and g20d_ok and g20e_ok)
     return {
         "cold_audit_passed": cold_ok,
@@ -244,13 +331,19 @@ def main() -> None:
     n_20d_total = len(g20d_recs)
     n_20d_nan = sum(
         1 for r in g20d_recs
-        if (not r["both_passed"]) and (
-            "nan" in str(r.get("out_reason", "")).lower() or "nan" in str(r.get("lse_reason", "")).lower()
+        if (not r["both_passed"])
+        and (not r.get("error"))
+        and (
+            _is_candidate_nan_reason(r.get("out_reason"))
+            or _is_candidate_nan_reason(r.get("lse_reason"))
         )
     )
     n_20d_lse_nonfinite = sum(
         1 for r in g20d_recs
-        if (not r["both_passed"]) and r.get("out_passed") and ("nonfinite" in str(r.get("lse_reason", "")).lower())
+        if (not r["both_passed"])
+        and (not r.get("error"))
+        and r.get("out_passed")
+        and ("nonfinite" in str(r.get("lse_reason", "")).lower())
     )
     n_20d_host_refusal = sum(1 for r in g20d_recs if (not r["both_passed"]) and bool(r.get("error")))
     n_20d_genuine_s4 = n_20d_nan + n_20d_lse_nonfinite
@@ -264,8 +357,7 @@ def main() -> None:
                 pdet = r.get("probes", {}).get(fp, {}).get("detail", {})
                 if fp == "S1_noncontig":
                     raw_frac = pdet.get("copy_byte_fraction")
-                    # Deduplicate pre-fix 3x nested ATen sum (contiguous+clone+copy_) -> 1x physical copy fraction
-                    phys_frac = round(raw_frac / 3.0, 4) if isinstance(raw_frac, (int, float)) else None
+                    phys_frac = compute_physical_copy_fraction(pdet)
                     det[fp] = {
                         "raw_nested_profiler_fraction": raw_frac,
                         "physical_kv_copy_fraction": phys_frac,

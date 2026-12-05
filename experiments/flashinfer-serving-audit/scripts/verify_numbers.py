@@ -129,16 +129,28 @@ def load_claims_from_receipts(exp_root: Path) -> Dict[str, str]:
 
         # Recompute Gate 2.0d (raw + stratified genuine S4) & Gate 2.0c-S7 directly from raw records
         g20d_recs = raw_s2["gate_2_0_closure"]["gate_20d_analytical_s4_causal_prefill_winners"]["records"]
+        _cand_nan_reasons = ("output_contains_nan", "lse_contains_nan", "output_or_lse_nan")
+        assert all(
+            str(r.get("out_reason") or "").strip().lower() != "reference_contains_nan"
+            and str(r.get("lse_reason") or "").strip().lower() != "reference_contains_nan"
+            for r in g20d_recs
+        ), "Gate 2.0d contains reference_contains_nan oracle failure!"
         g20d_fail = sum(1 for r in g20d_recs if not r["both_passed"])
         g20d_nan = sum(
             1 for r in g20d_recs
-            if (not r["both_passed"]) and (
-                "nan" in str(r.get("out_reason", "")).lower() or "nan" in str(r.get("lse_reason", "")).lower()
+            if (not r["both_passed"])
+            and (not r.get("error"))
+            and (
+                str(r.get("out_reason") or "").strip().lower() in _cand_nan_reasons
+                or str(r.get("lse_reason") or "").strip().lower() in _cand_nan_reasons
             )
         )
         g20d_lse_nf = sum(
             1 for r in g20d_recs
-            if (not r["both_passed"]) and r.get("out_passed") and ("nonfinite" in str(r.get("lse_reason", "")).lower())
+            if (not r["both_passed"])
+            and (not r.get("error"))
+            and r.get("out_passed")
+            and ("nonfinite" in str(r.get("lse_reason", "")).lower())
         )
         g20d_err = sum(1 for r in g20d_recs if (not r["both_passed"]) and bool(r.get("error")))
         g20d_genuine = g20d_nan + g20d_lse_nf

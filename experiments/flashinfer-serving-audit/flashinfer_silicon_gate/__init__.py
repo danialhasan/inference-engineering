@@ -4,7 +4,7 @@ Bridges the FlashInfer-Bench validator-to-serving contract gap with:
   - Fast CI probes (< 1.0s median): non-contiguous KV views (5D/HND), empty-KV poisoned
     allocators, exact analytical all-masked causal oracle, misaligned contiguous slices,
     prime non-tile-multiple shapes, and CUDA Graph capture checks.
-  - Full offline promotion gate (<= 45s median): reusable >= 4.005 GiB int32-overflow probe,
+  - Full offline promotion gate (<= 45s median): reusable > 4.0 GiB (> 2^31 elements) int32-overflow probe,
     interleaved ABBA cold-L2 copy-bomb and % of empirical roofline benchmarking, and optional
     compute-sanitizer (memcheck with PYTORCH_NO_CUDA_MEMORY_CACHING=1, racecheck, synccheck).
   - SafeApplyTable / SafeApplyRouter + patched FlashInfer adapters + 3-layer dispatch receipts.

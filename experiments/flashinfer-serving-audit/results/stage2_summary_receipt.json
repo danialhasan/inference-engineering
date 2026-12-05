@@ -2,7 +2,7 @@
   "experiment": "RT-07: FlashInfer-Bench Serving-Handoff Validator Audit",
   "stage": "Stage 2A (Constructive Silicon Gate) + Stage 2B (Dec 2026 Frontier Control Batch) Summary",
   "generated_by": "scripts/summarize_stage2.py",
-  "timestamp_utc": "2026-12-05T17:27:00.649776+00:00",
+  "timestamp_utc": "2026-12-05T18:54:29.614007+00:00",
   "hardware": {
     "timestamp_utc": "2026-12-05T11:37:32.193323+00:00",
     "hostname": "72cf6b16d5ec",

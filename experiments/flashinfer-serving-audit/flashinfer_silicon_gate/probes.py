@@ -131,7 +131,7 @@ def _aggregate_copy_bytes_from_events(
     """
     copy_ops: List[str] = []
     leaf_bytes = 0
-    parent_bytes = 0
+    parent_by_kind: Dict[str, int] = {}
     has_leaf_copy = False
     for key, count, est_bytes in events:
         if key == "aten::copy_":
@@ -140,9 +140,10 @@ def _aggregate_copy_bytes_from_events(
             leaf_bytes += max(0, int(est_bytes))
         elif key in ("aten::contiguous", "aten::clone", "aten::_to_copy"):
             copy_ops.append(f"{key}x{count}")
-            parent_bytes += max(0, int(est_bytes))
+            parent_by_kind[key] = parent_by_kind.get(key, 0) + max(0, int(est_bytes))
         elif "Memcpy DtoD" in key or "cudaMemcpyAsync" in key:
             copy_ops.append(f"{key}x{count}")
+    parent_bytes = max(parent_by_kind.values(), default=0)
     return copy_ops, (leaf_bytes if has_leaf_copy else parent_bytes)
 
 
@@ -485,6 +486,7 @@ class SiliconGate:
                         "copy_ops": copy_ops_fast,
                         "copied_bytes": copied_bytes,
                         "kv_pool_bytes": kv_pool_bytes,
+                        "copy_bytes_deduplicated": True,
                         "copy_byte_fraction": round(copy_byte_frac, 4),
                         "copy_bytes_exceeded_1pct": copy_bytes_exceeded,
                         "copy_bomb_detected": copy_bomb,
@@ -516,6 +518,7 @@ class SiliconGate:
                         "copy_ops": copy_ops_fast,
                         "copied_bytes": copied_bytes,
                         "kv_pool_bytes": kv_pool_bytes,
+                        "copy_bytes_deduplicated": True,
                         "copy_byte_fraction": round(copy_byte_frac, 4),
                         "copy_bytes_exceeded_1pct": copy_bytes_exceeded,
                     },
@@ -564,6 +567,7 @@ class SiliconGate:
                         "copy_ops": copy_ops_fast,
                         "copied_bytes": copied_bytes,
                         "kv_pool_bytes": kv_pool_bytes,
+                        "copy_bytes_deduplicated": True,
                         "copy_byte_fraction": round(copy_byte_frac, 4),
                         "copy_bytes_exceeded_1pct": copy_bytes_exceeded,
                         "copy_bomb_detected": copy_bomb,
@@ -791,7 +795,7 @@ class SiliconGate:
         else:
             probes["S8_cuda_graph"] = ProbeResult("S8_cuda_graph", True, skipped=True, detail={"reason": "outside locked S8 decode/norm/GEMM scope"})
 
-        # 7. Full Promotion Tier: S2 (>= 4.005 GiB int32 overflow) + contracted interleaved ABBA cold-L2 roofline
+        # 7. Full Promotion Tier: S2 (> 4.0 GiB / > 2^31 elements int32 overflow) + contracted interleaved ABBA cold-L2 roofline
         cold_ms: Optional[float] = None
         roof_pct: Optional[float] = None
         if self.cfg.tier in ("full_promotion", "deep_sanitizer"):
@@ -850,17 +854,18 @@ class SiliconGate:
                 has_last_page_len = (ps > 1) or ("ps64" in defn_name) or (len(std_inputs) >= 7)
                 k, v, thr = self._get_or_alloc_s2_gqa_decode(h_kv, d, ps)
                 hi = thr + 16
-                q = std_inputs[0][:2]
-                indptr = torch.tensor([0, 8, 16], dtype=torch.int32, device="cuda")
-                indices = torch.arange(hi, hi + 16, dtype=torch.int32, device="cuda")
+                bsz = min(2, int(std_inputs[0].shape[0]))
+                q = std_inputs[0][:bsz]
+                indptr = torch.arange(0, bsz + 1, dtype=torch.int32, device="cuda") * 8
+                indices = torch.arange(hi, hi + bsz * 8, dtype=torch.int32, device="cuda")
                 sm = float(std_inputs[-1])
-                ks = k[hi : hi + 16].reshape(16 * ps, h_kv, d).float()
-                vs = v[hi : hi + 16].reshape(16 * ps, h_kv, d).float()
+                ks = k[hi : hi + bsz * 8].reshape(bsz * 8 * ps, h_kv, d).float()
+                vs = v[hi : hi + bsz * 8].reshape(bsz * 8 * ps, h_kv, d).float()
                 qf = q.float()
                 gqa = q.shape[1] // h_kv
                 ref_o = torch.zeros_like(q)
-                ref_l = torch.empty((2, q.shape[1]), dtype=torch.float32, device="cuda")
-                for b in range(2):
+                ref_l = torch.empty((bsz, q.shape[1]), dtype=torch.float32, device="cuda")
+                for b in range(bsz):
                     tok_per_b = 8 * ps
                     ke = ks[b * tok_per_b : (b + 1) * tok_per_b].permute(1, 0, 2).repeat_interleave(gqa, dim=0)
                     ve = vs[b * tok_per_b : (b + 1) * tok_per_b].permute(1, 0, 2).repeat_interleave(gqa, dim=0)
@@ -869,7 +874,7 @@ class SiliconGate:
                     ref_o[b] = torch.bmm(torch.softmax(lg, dim=-1).unsqueeze(1), ve).squeeze(1).to(q.dtype)
                 meta = [(tuple(ref_o.shape), ref_o.dtype, ref_o.device), (tuple(ref_l.shape), ref_l.dtype, ref_l.device)]
                 if has_last_page_len:
-                    last_page_len = torch.full((2,), ps, dtype=torch.int32, device="cuda")
+                    last_page_len = torch.full((bsz,), ps, dtype=torch.int32, device="cuda")
                     call_args = [q, k, v, indptr, indices, last_page_len, sm]
                 else:
                     call_args = [q, k, v, indptr, indices, sm]

@@ -256,6 +256,8 @@ def test_all_documented_cli_subcommands() -> None:
 
 def test_copy_byte_accounting_no_nested_triple_count() -> None:
     from flashinfer_silicon_gate.probes import _aggregate_copy_bytes_from_events
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from summarize_stage2 import compute_physical_copy_fraction
 
     # Nested PyTorch contiguous() -> clone() -> copy_() on 2x 1 MiB K+V tensors MUST count 1x (2 MiB), NOT 3x (6 MiB)!
     nested_kv = [
@@ -277,15 +279,47 @@ def test_copy_byte_accounting_no_nested_triple_count() -> None:
     assert copied_mla == 266240
     assert abs((copied_mla / 299520) - 0.8889) < 1e-3
 
-    # Fallback to parent when no leaf aten::copy_ was logged
-    parent_only = [("aten::contiguous", 1, 524288)]
-    _, copied_fb = _aggregate_copy_bytes_from_events(parent_only)
-    assert copied_fb == 524288
+    # Parent fallback without leaf aten::copy_ MUST NOT double-count nested contiguous + clone!
+    nested_parents_only = [
+        ("aten::contiguous", 1, 524288),
+        ("aten::clone", 1, 524288),
+    ]
+    _, copied_fb = _aggregate_copy_bytes_from_events(nested_parents_only)
+    assert copied_fb == 524288, f"Expected 1x max across nested parent ops (524288), got {copied_fb}"
+
+    # Conditional / 3.0 in summarize_stage2: divide pre-fix 3-op legacy receipts ONLY, never 1x deduplicated receipts!
+    legacy_3op = {"copy_byte_fraction": 3.0, "copy_ops": ["aten::contiguousx2", "aten::clonex2", "aten::copy_x2"]}
+    assert compute_physical_copy_fraction(legacy_3op) == 1.0
+    deduped_future = {
+        "copy_byte_fraction": 1.0,
+        "copy_bytes_deduplicated": True,
+        "copy_ops": ["aten::contiguousx2", "aten::clonex2", "aten::copy_x2"],
+    }
+    assert compute_physical_copy_fraction(deduped_future) == 1.0
+    single_op_legacy = {"copy_byte_fraction": 1.0, "copy_ops": ["aten::copy_x2"]}
+    assert compute_physical_copy_fraction(single_op_legacy) == 1.0
 
 
 def test_gate20_and_cold_audit_verdict_gating() -> None:
     sys.path.insert(0, str(ROOT / "scripts"))
-    from summarize_stage2 import compute_gated_verdicts, evaluate_gate_2_0_strict
+    from summarize_stage2 import (
+        _is_candidate_nan_reason,
+        _is_reference_nan_reason,
+        compute_gated_verdicts,
+        evaluate_gate_2_0_strict,
+    )
+
+    def _ok_cold() -> dict:
+        return {
+            "all_passed": True,
+            "checks": {
+                "reference_identity": {"passed": True},
+                "neginf_lse_false_reject": {"passed": True},
+                "dispatch_receipt_canary": {"passed": True},
+                "sentinel_poisoning_canary": {"passed": True},
+                "compute_sanitizer_canary": {"passed": True},
+            },
+        }
 
     def _ok_g20() -> dict:
         s7_rows = [
@@ -303,40 +337,103 @@ def test_gate20_and_cold_audit_verdict_gating() -> None:
                 "passed": True,
                 "gold_records": [{"all_probes_passed": True} for _ in range(17)],
             },
-            "gate_20b_live_mla_default_silent_fallback": {"passed": True},
+            "gate_20b_live_mla_default_silent_fallback": {
+                "passed": True,
+                "stock_default_apply_table_keys": 0,
+                "stock_live_table_hit": False,
+                "stock_live_fallback_invoked": True,
+                "layer_b_native_flashinfer_mla_kernels": ["BatchMLAPagedAttentionKernel"],
+                "safe_apply_table_keys_on_matching_b200_hw": 47,
+                "safe_apply_table_keys_on_mismatched_live_hw": 0,
+                "safe_apply_table_rejected_hw_mismatch_traces": 188,
+            },
             "gate_20c_s7_published_winners_sanitizer": {"records": s7_rows},
             "gate_20d_analytical_s4_causal_prefill_winners": {
-                "records": [{"both_passed": True} for _ in range(23)],
+                "records": [{"both_passed": True, "out_reason": "ok", "lse_reason": "ok", "error": None} for _ in range(23)],
             },
-            "gate_20e_paired_1c6_and_fixed_adapters": {"passed": True},
+            "gate_20e_paired_1c6_and_fixed_adapters": {
+                "passed": True,
+                "rmsnorm_paired_control": {
+                    "fixed_eps1e6_table_hit": True,
+                    "fixed_eps1e5_fallback_invoked": True,
+                    "fixed_eps1e6_layer_b_kernels": ["_gold_far_k"],
+                    "fixed_eps1e6_input_err_vs_native": 0.0,
+                    "fixed_eps1e6_residual_err_vs_native": 0.0,
+                    "fixed_eps1e5_input_err_vs_native": 0.0,
+                    "fixed_eps1e5_residual_err_vs_native": 0.0,
+                },
+                "fixed_linear_adapter": {
+                    "table_hit": True,
+                    "fallback_invoked": False,
+                    "hardware_verified": True,
+                    "layer_b_kernels": ["_gold_gemm_k"],
+                    "max_abs_err": 0.001,
+                },
+                "fixed_ps64_adapter_contract_plumbing": {
+                    "table_hit": True,
+                    "fallback_invoked": False,
+                    "hardware_verified": True,
+                },
+                "fixed_mla_adapter_live_native_fallback": {
+                    "fallback_invoked": True,
+                    "hardware_verified": True,
+                    "native_mla_output_finite": True,
+                    "layer_b_kernels": ["BatchMLAPagedAttentionKernel"],
+                },
+            },
         }
 
     # 1. All green -> preserves PASS verdicts
-    chk_ok = evaluate_gate_2_0_strict({"all_passed": True}, _ok_g20())
+    chk_ok = evaluate_gate_2_0_strict(_ok_cold(), _ok_g20())
     assert chk_ok["all_gate_2_0_passed"] is True
     sv, pv = compute_gated_verdicts(True, True, "PASS_STAGE2_SOUNDNESS", "PASS_STAGE2_SPEEDUP_AND_OVERHEAD")
     assert sv == "PASS_STAGE2_SOUNDNESS" and pv == "PASS_STAGE2_SPEEDUP_AND_OVERHEAD"
 
-    # 2. Failed Cold Audit MUST block BOTH verdicts even if raw Stage 2 passed
-    chk_bad_cold = evaluate_gate_2_0_strict({"all_passed": False}, _ok_g20())
-    assert chk_bad_cold["all_gate_2_0_passed"] is False
+    # 2. Failed Cold Audit OR tampered child check (even with all_passed=True) MUST block BOTH verdicts
+    bad_cold = _ok_cold()
+    bad_cold["checks"]["sentinel_poisoning_canary"]["passed"] = False
+    chk_bad_cold = evaluate_gate_2_0_strict(bad_cold, _ok_g20())
+    assert chk_bad_cold["cold_audit_passed"] is False and chk_bad_cold["all_gate_2_0_passed"] is False
     sv2, pv2 = compute_gated_verdicts(False, True, "PASS_STAGE2_SOUNDNESS", "PASS_STAGE2_SPEEDUP_AND_OVERHEAD")
     assert sv2 == "BLOCKED_GATE_2_0" and pv2 == "BLOCKED_GATE_2_0"
 
-    # 3. Failed Gate 2.0c (pre_run_ok=False or initcheck clean=False) MUST fail closed (no vacuous all([]))
+    # 3. Tampered Gate 2.0b / 2.0e raw child fields (with parent passed=True) MUST fail closed
+    g20_bad_20b = _ok_g20()
+    g20_bad_20b["gate_20b_live_mla_default_silent_fallback"]["safe_apply_table_keys_on_mismatched_live_hw"] = 1
+    assert evaluate_gate_2_0_strict(_ok_cold(), g20_bad_20b)["gate_20b_passed"] is False
+
+    g20_bad_20e = _ok_g20()
+    g20_bad_20e["gate_20e_paired_1c6_and_fixed_adapters"]["fixed_linear_adapter"]["table_hit"] = False
+    assert evaluate_gate_2_0_strict(_ok_cold(), g20_bad_20e)["gate_20e_passed"] is False
+
+    # 4. Gate 2.0c MUST require full 12 winners (10 truncated fails), pre_run_ok=True, and clean 4 tools
+    g20_trunc_s7 = _ok_g20()
+    g20_trunc_s7["gate_20c_s7_published_winners_sanitizer"]["records"] = g20_trunc_s7["gate_20c_s7_published_winners_sanitizer"]["records"][:10]
+    assert evaluate_gate_2_0_strict(_ok_cold(), g20_trunc_s7)["gate_20c_s7_passed"] is False
+
     g20_bad_s7 = _ok_g20()
     g20_bad_s7["gate_20c_s7_published_winners_sanitizer"]["records"][0]["initcheck"]["clean"] = False
-    assert evaluate_gate_2_0_strict({"all_passed": True}, g20_bad_s7)["all_gate_2_0_passed"] is False
+    assert evaluate_gate_2_0_strict(_ok_cold(), g20_bad_s7)["all_gate_2_0_passed"] is False
 
     g20_bad_pre = _ok_g20()
     for r in g20_bad_pre["gate_20c_s7_published_winners_sanitizer"]["records"]:
         r["pre_run_ok"] = False
-    assert evaluate_gate_2_0_strict({"all_passed": True}, g20_bad_pre)["all_gate_2_0_passed"] is False
+    assert evaluate_gate_2_0_strict(_ok_cold(), g20_bad_pre)["all_gate_2_0_passed"] is False
 
-    # 4. Failed Gate 2.0d (empty records or oracle error) MUST fail closed
-    g20_bad_20d = _ok_g20()
-    g20_bad_20d["gate_20d_analytical_s4_causal_prefill_winners"]["records"] = []
-    assert evaluate_gate_2_0_strict({"all_passed": True}, g20_bad_20d)["all_gate_2_0_passed"] is False
+    # 5. Gate 2.0d MUST fail closed on reference_contains_nan (never miscounted as candidate NaN) and <20 scored rows
+    assert _is_reference_nan_reason("reference_contains_nan") is True
+    assert _is_candidate_nan_reason("reference_contains_nan") is False
+    assert _is_candidate_nan_reason("output_contains_nan") is True
+
+    g20_ref_nan = _ok_g20()
+    g20_ref_nan["gate_20d_analytical_s4_causal_prefill_winners"]["records"][0]["out_reason"] = "reference_contains_nan"
+    assert evaluate_gate_2_0_strict(_ok_cold(), g20_ref_nan)["gate_20d_passed"] is False
+
+    g20_too_many_err = _ok_g20()
+    for i in range(4):
+        g20_too_many_err["gate_20d_analytical_s4_causal_prefill_winners"]["records"][i]["error"] = "RuntimeError: crash"
+    assert evaluate_gate_2_0_strict(_ok_cold(), g20_too_many_err)["gate_20d_passed"] is False
+
     sv3, pv3 = compute_gated_verdicts(True, False, "PASS_STAGE2_SOUNDNESS", "PASS_STAGE2_SPEEDUP_AND_OVERHEAD")
     assert sv3 == "BLOCKED_GATE_2_0" and pv3 == "BLOCKED_GATE_2_0"
 
