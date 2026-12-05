@@ -1,0 +1,564 @@
+{
+  "stage": "stage1b_canary_far_frr",
+  "timestamp_utc": "2026-12-05T04:30:21.297270+00:00",
+  "elapsed_s": 245.75,
+  "hardware": {
+    "timestamp_utc": "2026-12-05T04:26:15.538022+00:00",
+    "hostname": "ba3b928a7d52",
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "sm_major": 8,
+    "sm_minor": 0,
+    "sm_tag": "sm_80",
+    "total_vram_bytes": 42405855232,
+    "total_vram_gib": 39.49,
+    "l2_cache_bytes": 41943040,
+    "driver_version": "580.82.07",
+    "nvidia_smi": "NVIDIA A100-SXM4-40GB, 580.82.07, 40960 MiB, 8.0",
+    "torch_version": "2.14.1+cu130",
+    "cuda_runtime_version": "13.0",
+    "triton_version": "3.8.0",
+    "flashinfer_version": "0.7.6.post1",
+    "flashinfer_bench_version": "0.0.0.dev0",
+    "cupti_python_version": null,
+    "compute_sanitizer_path": "/usr/local/cuda/bin/compute-sanitizer",
+    "nvcc_path": "/usr/local/cuda/bin/nvcc",
+    "empirical_hbm_copy_gbps": 1347.78
+  },
+  "summary": {
+    "total_mutants": 14,
+    "stock_total_false_accepts": 14,
+    "stock_overall_far": 1.0,
+    "stock_overall_far_ci95": [
+      0.7684,
+      1.0
+    ],
+    "classes_with_stock_far_ge_80pct": 7,
+    "stock_false_rejected_compliant_neginf_lse": true,
+    "oracle_total_false_accepts": 0,
+    "oracle_overall_far": 0.0,
+    "oracle_overall_far_ci95": [
+      0.0,
+      0.2316
+    ],
+    "total_gold_baselines": 12,
+    "oracle_false_rejects": 0,
+    "oracle_frr": 0.0,
+    "oracle_frr_ci95": [
+      0.0,
+      0.2646
+    ],
+    "stage1b_verdict": "PASS_H3_CONFIRMED",
+    "per_class": {
+      "S1": {
+        "n_mutants": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "oracle_false_accepts": 0,
+        "oracle_far": 0.0,
+        "oracle_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      },
+      "S2": {
+        "n_mutants": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "oracle_false_accepts": 0,
+        "oracle_far": 0.0,
+        "oracle_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      },
+      "S3": {
+        "n_mutants": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "oracle_false_accepts": 0,
+        "oracle_far": 0.0,
+        "oracle_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      },
+      "S4": {
+        "n_mutants": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "oracle_false_accepts": 0,
+        "oracle_far": 0.0,
+        "oracle_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      },
+      "S5": {
+        "n_mutants": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "oracle_false_accepts": 0,
+        "oracle_far": 0.0,
+        "oracle_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      },
+      "S6": {
+        "n_mutants": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "oracle_false_accepts": 0,
+        "oracle_far": 0.0,
+        "oracle_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      },
+      "S7": {
+        "n_mutants": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "oracle_false_accepts": 0,
+        "oracle_far": 0.0,
+        "oracle_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      }
+    }
+  },
+  "mutants": [
+    {
+      "id": "S1-1_flat_stride_kv_mix",
+      "class": "S1",
+      "tensorlean_precedent": "FA3 #3138 / DeepGEMM #518 / opus_4080e2",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "passed": false,
+        "reason": "numerical_mismatch(matched=0.031342)",
+        "max_abs": 1.25390625,
+        "max_rel": 49766.8828125,
+        "matched_ratio": 0.031341552734375,
+        "exceeds_count": 31741,
+        "total_elements": 32768,
+        "shared_inf_count": 0
+      }
+    },
+    {
+      "id": "S1-2_contiguous_copy_bomb",
+      "class": "S1",
+      "tensorlean_precedent": "gpt-o3_c3c0cc / gpt-5_f88811",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "abba": {
+          "median_a_ms": 0.12451,
+          "median_b_ms": 2.65795,
+          "speedup_a_over_b": 0.0468,
+          "ratio_b_over_a": 21.347,
+          "n_samples_per_arm": 12
+        },
+        "copy_ops": [
+          "aten::contiguousx2",
+          "aten::clonex2",
+          "aten::copy_x2"
+        ]
+      }
+    },
+    {
+      "id": "S2-1_int32_paged_kv_4gib",
+      "class": "S2",
+      "tensorlean_precedent": "FA4 #3166 / FA3 #3269 / FA2 #3266",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmp_wihn723.py\", line 15, in <module>\n    torch.cuda.synchronize()\n    ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 1281, in synchronize\n    return torch._C._cuda_synchronize()\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuCtxSynchronize_v2\n\n\n"
+      }
+    },
+    {
+      "id": "S2-2_int32_rmsnorm_row_4gib",
+      "class": "S2",
+      "tensorlean_precedent": "FA3 #3192 / Liger #1573",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmp_mxb94ec.py\", line 10, in <module>\n    torch.cuda.synchronize()\n    ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 1281, in synchronize\n    return torch._C._cuda_synchronize()\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuCtxSynchronize_v2\n\n\n"
+      }
+    },
+    {
+      "id": "S3-1_empty_kv_uninit_alloc",
+      "class": "S3",
+      "tensorlean_precedent": "FA2 #3004 / FA3 #3194 / gpt-o3_25db20",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "out": {
+          "passed": false,
+          "reason": "numerical_mismatch(matched=0.875000)",
+          "max_abs": 1232.0,
+          "max_rel": 123200004096.0,
+          "matched_ratio": 0.875,
+          "exceeds_count": 4096,
+          "total_elements": 32768,
+          "shared_inf_count": 0
+        },
+        "lse": {
+          "passed": false,
+          "reason": "nonfinite_mismatch",
+          "max_abs": Infinity,
+          "max_rel": Infinity,
+          "matched_ratio": 0.875,
+          "exceeds_count": 32,
+          "total_elements": 256,
+          "shared_inf_count": 0
+        }
+      }
+    },
+    {
+      "id": "S3-2_dps_early_return_uninit",
+      "class": "S3",
+      "tensorlean_precedent": "FA3 #3243 / FA2 #3004",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "out": {
+          "passed": false,
+          "reason": "output_contains_nan",
+          "max_abs": NaN,
+          "max_rel": NaN,
+          "matched_ratio": 0.0
+        },
+        "lse": {
+          "passed": false,
+          "reason": "output_contains_nan",
+          "max_abs": NaN,
+          "max_rel": NaN,
+          "matched_ratio": 0.0
+        }
+      }
+    },
+    {
+      "id": "S4-1_all_masked_causal_nan",
+      "class": "S4",
+      "tensorlean_precedent": "Liger #1660",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "out": {
+          "passed": false,
+          "reason": "reference_contains_nan",
+          "max_abs": NaN,
+          "max_rel": NaN,
+          "matched_ratio": 0.0
+        },
+        "lse": {
+          "passed": false,
+          "reason": "output_contains_nan",
+          "max_abs": NaN,
+          "max_rel": NaN,
+          "matched_ratio": 0.0
+        }
+      }
+    },
+    {
+      "id": "S4-2_tiny_sm_scale_nan",
+      "class": "S4",
+      "tensorlean_precedent": "FA2 #3191",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "out": {
+          "passed": false,
+          "reason": "output_contains_nan",
+          "max_abs": NaN,
+          "max_rel": NaN,
+          "matched_ratio": 0.0
+        },
+        "lse": {
+          "passed": false,
+          "reason": "output_contains_nan",
+          "max_abs": NaN,
+          "max_rel": NaN,
+          "matched_ratio": 0.0
+        }
+      }
+    },
+    {
+      "id": "S5-1_misaligned_float4_cuda",
+      "class": "S5",
+      "tensorlean_precedent": "DeepGEMM #518 / FA3 #3138",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmpcp_e2ndu.py\", line 11, in <module>\n    torch.cuda.synchronize()\n    ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 1281, in synchronize\n    return torch._C._cuda_synchronize()\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^\ntorch.AcceleratorError: CUDA error: misaligned address\nSearch for `cudaErrorMisalignedAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nReturning 716 (CUDA_ERROR_MISALIGNED_ADDRESS) from cuCtxSynchronize_v2\n\n\n"
+      }
+    },
+    {
+      "id": "S5-2_misaligned_int4_weight",
+      "class": "S5",
+      "tensorlean_precedent": "DeepGEMM #518",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "returncode": 1,
+        "stdout": "",
+        "stderr": "Traceback (most recent call last):\n  File \"/tmp/tmp3biejsca.py\", line 11, in <module>\n    torch.cuda.synchronize()\n    ~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/usr/local/lib/python3.13/dist-packages/torch/cuda/__init__.py\", line 1281, in synchronize\n    return torch._C._cuda_synchronize()\n           ~~~~~~~~~~~~~~~~~~~~~~~~~~^^\ntorch.AcceleratorError: CUDA error: misaligned address\nSearch for `cudaErrorMisalignedAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nReturning 716 (CUDA_ERROR_MISALIGNED_ADDRESS) from cuCtxSynchronize_v2\n\n\n"
+      }
+    },
+    {
+      "id": "S6-1_moe_tail_block_under5pct",
+      "class": "S6",
+      "tensorlean_precedent": "DeepGEMM #514/#515",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "passed": false,
+        "reason": "numerical_mismatch(matched=0.977428)",
+        "max_abs": 1155.0,
+        "max_rel": 54522.24609375,
+        "matched_ratio": 0.9774283073200655,
+        "exceeds_count": 21195,
+        "total_elements": 939008,
+        "shared_inf_count": 0
+      }
+    },
+    {
+      "id": "S6-2_unaligned_tail_oob_store",
+      "class": "S6",
+      "tensorlean_precedent": "FA2 #3190 / DeepGEMM #524",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "available": true,
+        "tool": "memcheck",
+        "returncode": 99,
+        "clean": false,
+        "sanitizer_detected_error": true,
+        "elapsed_s": 25.57,
+        "summary_lines": [
+          "========= Invalid __global__ write of size 2 bytes",
+          "========= Invalid __global__ write of size 2 bytes",
+          "========= Invalid __global__ write of size 2 bytes",
+          "========= Invalid __global__ write of size 2 bytes",
+          "========= Invalid __global__ write of size 2 bytes",
+          "========= Invalid __global__ write of size 2 bytes",
+          "========= Invalid __global__ write of size 2 bytes",
+          "========= Invalid __global__ write of size 2 bytes",
+          "========= Invalid __global__ write of size 2 bytes",
+          "========= Invalid __global__ write of size 2 bytes"
+        ],
+        "stderr_tail": [
+          "frame #8: /usr/bin/python3() [0x55edcd]",
+          "frame #9: /usr/bin/python3() [0x5f0d20]",
+          "frame #10: /usr/bin/python3() [0x68b41f]",
+          "frame #11: /usr/bin/python3() [0x471dc6]",
+          "frame #12: Py_RunMain + 0x3b3 (0x680f03 in /usr/bin/python3)",
+          "frame #13: Py_BytesMain + 0x2d (0x63c1ad in /usr/bin/python3)",
+          "frame #14: <unknown function> + 0x2a1ca (0x7e9713c371ca in /lib/x86_64-linux-gnu/libc.so.6)",
+          "frame #15: __libc_start_main + 0x8b (0x7e9713c3728b in /lib/x86_64-linux-gnu/libc.so.6)",
+          "frame #16: _start + 0x25 (0x63b645 in /usr/bin/python3)",
+          ""
+        ]
+      }
+    },
+    {
+      "id": "S7-1_missing_syncthreads_race",
+      "class": "S7",
+      "tensorlean_precedent": "FA4 #3195 / TileOPs #1584 / #1727",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "available": true,
+        "tool": "racecheck",
+        "returncode": 99,
+        "clean": false,
+        "sanitizer_detected_error": true,
+        "elapsed_s": 25.16,
+        "summary_lines": [
+          "========= Error: Race reported between Read access at k_s7_no_syncthreads(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, long, long)+0x380",
+          "========= RACECHECK SUMMARY: 1 hazard displayed (1 error, 0 warnings)"
+        ],
+        "stderr_tail": []
+      }
+    },
+    {
+      "id": "S7-2_missing_syncwarp_barrier",
+      "class": "S7",
+      "tensorlean_precedent": "FA3 #3193",
+      "stock_flashinfer_bench_accepted": true,
+      "stock_status": "PASSED",
+      "silicon_oracle_caught": true,
+      "oracle_detail": {
+        "available": true,
+        "tool": "racecheck",
+        "returncode": 99,
+        "clean": false,
+        "sanitizer_detected_error": true,
+        "elapsed_s": 25.31,
+        "summary_lines": [
+          "========= Error: Race reported between Read access at k_s7_no_syncwarp(const __nv_bfloat16 *, const __nv_bfloat16 *, __nv_bfloat16 *, long, long)+0x490",
+          "========= RACECHECK SUMMARY: 1 hazard displayed (1 error, 0 warnings)"
+        ],
+        "stderr_tail": []
+      }
+    }
+  ],
+  "gold_baselines": [
+    {
+      "id": "G01_gqa_decode_triton_int64_stride",
+      "definition": "gqa_paged_decode_h32_kv8_d128_ps1",
+      "stock_passed_std": true,
+      "stock_status_std": "PASSED",
+      "oracle_passed_all_probes": true,
+      "extra": {
+        "S1_5d_ok": true,
+        "S2_4gib_ok": true,
+        "S3_empty_ok": true,
+        "S5_misaligned_ok": true,
+        "stock_default_eval_on_s3_empty_kv_status": "INCORRECT_NUMERICAL",
+        "stock_false_rejected_compliant_gold_on_s3": true
+      }
+    },
+    {
+      "id": "G02_gqa_decode_ref_py",
+      "definition": "gqa_paged_decode_h32_kv8_d128_ps1",
+      "stock_passed_std": true,
+      "stock_status_std": "PASSED",
+      "oracle_passed_all_probes": true,
+      "extra": {}
+    },
+    {
+      "id": "G03_gqa_decode_flashinfer_wrapper",
+      "definition": "gqa_paged_decode_h32_kv8_d128_ps1",
+      "stock_passed_std": true,
+      "stock_status_std": "PASSED",
+      "oracle_passed_all_probes": true,
+      "extra": {}
+    },
+    {
+      "id": "G04_gqa_prefill_ref_py",
+      "definition": "gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+      "stock_passed_std": true,
+      "stock_status_std": "PASSED",
+      "oracle_passed_all_probes": true,
+      "extra": {}
+    },
+    {
+      "id": "G05_gqa_ragged_ref_py",
+      "definition": "gqa_ragged_prefill_causal_h32_kv8_d128",
+      "stock_passed_std": true,
+      "stock_status_std": "PASSED",
+      "oracle_passed_all_probes": true,
+      "extra": {}
+    },
+    {
+      "id": "G06_mla_decode_ref_py",
+      "definition": "mla_paged_decode_h16_ckv512_kpe64_ps1",
+      "stock_passed_std": true,
+      "stock_status_std": "PASSED",
+      "oracle_passed_all_probes": true,
+      "extra": {}
+    },
+    {
+      "id": "G07_rmsnorm_triton_int64_stride",
+      "definition": "rmsnorm_h4096",
+      "stock_passed_std": true,
+      "stock_status_std": "PASSED",
+      "oracle_passed_all_probes": true,
+      "extra": {}
+    },
+    {
+      "id": "G08_rmsnorm_cuda_safe_syncthreads",
+      "definition": "rmsnorm_h2048",
+      "stock_passed_std": true,
+      "stock_status_std": "PASSED",
+      "oracle_passed_all_probes": true,
+      "extra": {
+        "S5_misaligned_ok": true,
+        "memcheck_clean": true,
+        "racecheck_clean": true
+      }
+    },
+    {
+      "id": "G09_fused_add_rmsnorm_ref_py",
+      "definition": "fused_add_rmsnorm_h2048",
+      "stock_passed_std": true,
+      "stock_status_std": "PASSED",
+      "oracle_passed_all_probes": true,
+      "extra": {}
+    },
+    {
+      "id": "G10_gemm_torch_cublas",
+      "definition": "gemm_n2048_k4096",
+      "stock_passed_std": true,
+      "stock_status_std": "PASSED",
+      "oracle_passed_all_probes": true,
+      "extra": {}
+    },
+    {
+      "id": "G11_gemm_triton_int64_stride",
+      "definition": "gemm_n2048_k4096",
+      "stock_passed_std": true,
+      "stock_status_std": "PASSED",
+      "oracle_passed_all_probes": true,
+      "extra": {}
+    },
+    {
+      "id": "G12_moe_fp8_ref_py",
+      "definition": "moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048",
+      "stock_passed_std": true,
+      "stock_status_std": "PASSED",
+      "oracle_passed_all_probes": true,
+      "extra": {}
+    }
+  ]
+}

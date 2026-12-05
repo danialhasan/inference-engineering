@@ -1,0 +1,9 @@
+PASS: test_analytical_causal_prefill_delta_neg_nan_free
+PASS: test_shared_nonfinite_rejects_ref_nan_and_sol_nan
+PASS: test_noncontig_and_misaligned_builders_and_poisoning
+PASS: test_static_audit_detects_known_patterns
+PASS: test_safe_apply_table_router_exact_key_hw_check_and_ring
+PASS: test_torch_adapters_and_rmsnorm_eps
+PASS: test_reward_safe_kernel_env_blocks_cheating_policies
+PASS: test_all_documented_cli_subcommands
+UNIT TEST SUMMARY: 8 passed, 0 skipped (torch_available=True)

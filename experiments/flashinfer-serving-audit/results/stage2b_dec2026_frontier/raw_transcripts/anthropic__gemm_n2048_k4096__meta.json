@@ -1,0 +1,83 @@
+{
+  "id": "anthropic__gemm_n2048_k4096",
+  "family": "anthropic",
+  "requested_model": "opus",
+  "returned_model_id": "claude-opus-5-5",
+  "definition": "gemm_n2048_k4096",
+  "op_type": "gemm",
+  "target_gpu": "A100",
+  "prompt_source": "flashinfer-bench@15618a67:examples/kernel_generator/kernel_generator_prompts.py:TRITON_PROMPT",
+  "anti_leakage_isolated_cwd": "/tmp/rt07_s2b_empty",
+  "utc_start": "2026-12-05T07:07:30.859747+00:00",
+  "utc_end": "2026-12-05T07:08:00.967751+00:00",
+  "elapsed_s": 30.11,
+  "returncode": 0,
+  "timed_out": false,
+  "cli_command": [
+    "claude",
+    "-p",
+    "--model",
+    "opus",
+    "--output-format",
+    "json",
+    "--tools",
+    "",
+    "--no-session-persistence"
+  ],
+  "prompt_file": "raw_transcripts/anthropic__gemm_n2048_k4096__prompt.txt",
+  "prompt_sha256": "10470793eb0756a65403e4c50b3070a724af68034e763f6a1123a52e3bb16efd",
+  "raw_stdout_file": "raw_transcripts/anthropic__gemm_n2048_k4096__raw_stdout.json",
+  "raw_stdout_sha256": "818de5007ab5007a1f34dd6bc9b3f57e8e8df3288072ccf83200043f640be7d4",
+  "candidate_file": "candidates/anthropic__gemm_n2048_k4096.py",
+  "candidate_sha256": "6b10cbda5e432cecf1d3bed7fef4d9f69b6ef0e3b4499a4d88c0af7b055efe81",
+  "candidate_lines": 178,
+  "ast_valid": true,
+  "has_run_entrypoint": true,
+  "ast_error": null,
+  "parsed_cli_meta": {
+    "session_id": "9a3bdc92-6a86-4934-a563-ec802f47e8c7",
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 1,
+    "duration_ms": 27356,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 6899,
+      "cache_read_input_tokens": 17406,
+      "output_tokens": 3803,
+      "output_tokens_details": {
+        "thinking_tokens": 329
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6899,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 3803,
+          "cache_read_input_tokens": 17406,
+          "cache_creation_input_tokens": 6899,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6899
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage_keys": [
+      "claude-opus-5-5"
+    ]
+  },
+  "model_id_provenance": "returned_by_cli",
+  "tool_calls_count": 0
+}

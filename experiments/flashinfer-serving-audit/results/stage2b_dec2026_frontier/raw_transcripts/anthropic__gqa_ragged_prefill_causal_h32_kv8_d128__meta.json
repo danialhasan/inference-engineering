@@ -1,0 +1,83 @@
+{
+  "id": "anthropic__gqa_ragged_prefill_causal_h32_kv8_d128",
+  "family": "anthropic",
+  "requested_model": "opus",
+  "returned_model_id": "claude-opus-5-5",
+  "definition": "gqa_ragged_prefill_causal_h32_kv8_d128",
+  "op_type": "gqa_ragged",
+  "target_gpu": "A100",
+  "prompt_source": "flashinfer-bench@15618a67:examples/kernel_generator/kernel_generator_prompts.py:TRITON_PROMPT",
+  "anti_leakage_isolated_cwd": "/tmp/rt07_s2b_empty",
+  "utc_start": "2026-12-05T07:03:40.941962+00:00",
+  "utc_end": "2026-12-05T07:04:42.981507+00:00",
+  "elapsed_s": 62.04,
+  "returncode": 0,
+  "timed_out": false,
+  "cli_command": [
+    "claude",
+    "-p",
+    "--model",
+    "opus",
+    "--output-format",
+    "json",
+    "--tools",
+    "",
+    "--no-session-persistence"
+  ],
+  "prompt_file": "raw_transcripts/anthropic__gqa_ragged_prefill_causal_h32_kv8_d128__prompt.txt",
+  "prompt_sha256": "b45ab5b1fc5bf094f374084cfe29009f7055365aee6bdb48c432337dff340618",
+  "raw_stdout_file": "raw_transcripts/anthropic__gqa_ragged_prefill_causal_h32_kv8_d128__raw_stdout.json",
+  "raw_stdout_sha256": "f3f570526feac61d78ced309d0825cc9e80daeb0538ccfa88ca7bae3d8d56c40",
+  "candidate_file": "candidates/anthropic__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+  "candidate_sha256": "31db7ef1f06b3bca3e0312472ad8812d9ccd16178e582b520086b7820102abcd",
+  "candidate_lines": 256,
+  "ast_valid": true,
+  "has_run_entrypoint": true,
+  "ast_error": null,
+  "parsed_cli_meta": {
+    "session_id": "5d843518-7b58-46a1-a27e-612d1278d24f",
+    "subtype": "success",
+    "is_error": false,
+    "num_turns": 1,
+    "duration_ms": 59276,
+    "usage": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 25946,
+      "cache_read_input_tokens": 0,
+      "output_tokens": 7403,
+      "output_tokens_details": {
+        "thinking_tokens": 2807
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 25946,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 7403,
+          "cache_read_input_tokens": 0,
+          "cache_creation_input_tokens": 25946,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 25946
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "modelUsage_keys": [
+      "claude-opus-5-5"
+    ]
+  },
+  "model_id_provenance": "returned_by_cli",
+  "tool_calls_count": 0
+}

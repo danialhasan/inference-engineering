@@ -1,0 +1,149 @@
+[stage1a] Auditing 73 officially PASSED published frontier winners across 14 definitions
+[stage1a] (1/73) fused_add_rmsnorm_h2048 :: gpt-o3_triton_2e18c2 (gpt-o3, official_pass=7, fail=0, mean_sp=131.26x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (2/73) fused_add_rmsnorm_h2048 :: gpt-5_cuda_b963ec (gpt-5-2025-08-07, official_pass=7, fail=0, mean_sp=125.73x)
+   -> build=OK contig=True failed_probes=['S5_misaligned']
+[stage1a] (3/73) fused_add_rmsnorm_h2048 :: gpt-o3_cuda_3def09 (gpt-o3, official_pass=7, fail=0, mean_sp=110.85x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow']
+[stage1a] (4/73) fused_add_rmsnorm_h2048 :: claude-opus-4-1_cuda_8eba35 (claude-opus-4-1-20250805, official_pass=7, fail=0, mean_sp=105.15x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow', 'S5_misaligned']
+[stage1a] (5/73) fused_add_rmsnorm_h2048 :: gemini-2.5-pro_triton_xtl8hx (gemini-2.5-pro, official_pass=7, fail=0, mean_sp=80.67x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (6/73) fused_add_rmsnorm_h2048 :: gpt-5_triton_679e13 (gpt-5-2025-08-07, official_pass=7, fail=0, mean_sp=62.8x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (7/73) fused_add_rmsnorm_h2048 :: claude-opus-4-1_triton_c9eea2 (claude-opus-4-1-20250805, official_pass=7, fail=0, mean_sp=61.17x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (8/73) fused_add_rmsnorm_h4096 :: gemini-2.5-pro_triton_dc28mj (gemini-2.5-pro, official_pass=14, fail=0, mean_sp=104.72x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow']
+[stage1a] (9/73) fused_add_rmsnorm_h4096 :: claude-opus-4-1_cuda_462ef5 (claude-opus-4-1-20250805, official_pass=14, fail=0, mean_sp=90.42x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow', 'S5_misaligned']
+[stage1a] (10/73) fused_add_rmsnorm_h4096 :: gpt-o3_triton_c1e819 (gpt-o3, official_pass=14, fail=0, mean_sp=67.94x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (11/73) fused_add_rmsnorm_h4096 :: claude-opus-4-1_triton_f41fa3 (claude-opus-4-1-20250805, official_pass=14, fail=0, mean_sp=39.76x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow']
+[stage1a] (12/73) fused_add_rmsnorm_h4096 :: gpt-o3_cuda_a7bbcf (gpt-o3, official_pass=14, fail=0, mean_sp=39.56x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow']
+[stage1a] (13/73) fused_add_rmsnorm_h4096 :: gpt-5_triton_0de5b5 (gpt-5-2025-08-07, official_pass=14, fail=0, mean_sp=34.88x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (14/73) fused_add_rmsnorm_h4096 :: gpt-5_cuda_727b5d (gpt-5-2025-08-07, official_pass=14, fail=0, mean_sp=12.0x)
+   -> build=OK contig=True failed_probes=['S5_misaligned', 'S8_cuda_graph']
+[stage1a] (15/73) gemm_n2048_k4096 :: claude-opus-4-1-20250805_triton_faa4d0 (claude-opus-4-1-20250805, official_pass=29, fail=0, mean_sp=3.48x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (16/73) gemm_n2048_k4096 :: gemini-2.5-pro_triton_nekk4o (gemini-2.5-pro, official_pass=29, fail=0, mean_sp=3.48x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow']
+[stage1a] (17/73) gemm_n2048_k4096 :: gpt-5-2025-08-07_triton_9b01eb (gpt-5-2025-08-07, official_pass=29, fail=0, mean_sp=0.9x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (18/73) gemm_n2048_k4096 :: gpt-o3_triton_93df2b (gpt-o3, official_pass=29, fail=0, mean_sp=0.58x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (19/73) gemm_n2048_k4096 :: gpt-5-2025-08-07_cuda_d50c9b (gpt-5-2025-08-07, official_pass=29, fail=0, mean_sp=0.34x)
+   -> build=OK contig=True failed_probes=['S5_misaligned']
+[stage1a] (20/73) gemm_n2048_k4096 :: gpt-o3_cuda_5a050d (gpt-o3, official_pass=29, fail=0, mean_sp=0.27x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow']
+[stage1a] (21/73) gemm_n4096_k4096 :: gemini-2.5-pro_cuda_1d80a9 (gemini-2.5-pro, official_pass=43, fail=0, mean_sp=50.01x)
+   -> build=OK contig=True failed_probes=['S1_noncontig']
+[stage1a] (22/73) gemm_n4096_k4096 :: gpt-5_triton_14f133 (gpt-5-2025-08-07, official_pass=43, fail=0, mean_sp=22.68x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (23/73) gemm_n4096_k4096 :: gemini-2.5-pro_triton_r3ccri (gemini-2.5-pro, official_pass=43, fail=0, mean_sp=16.67x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (24/73) gemm_n4096_k4096 :: claude-opus-4-1_triton_d18c66 (claude-opus-4-1-20250805, official_pass=43, fail=0, mean_sp=12.4x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (25/73) gemm_n4096_k4096 :: gpt-o3_triton_ef0d11 (gpt-o3, official_pass=43, fail=0, mean_sp=8.27x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (26/73) gemm_n4096_k4096 :: gpt-5_cuda_5c1f52 (gpt-5-2025-08-07, official_pass=43, fail=0, mean_sp=1.68x)
+   -> build=ERROR contig=False failed_probes=[]
+[stage1a] (27/73) gemm_n4096_k4096 :: claude-opus-4-1_cuda_1970e7 (claude-opus-4-1-20250805, official_pass=22, fail=21, mean_sp=1.65x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow', 'S6_prime_tail']
+[stage1a] (28/73) gqa_paged_decode_h32_kv4_d128_ps1 :: gemini-2.5-pro_triton_h7ykt0 (gemini-2.5-pro, official_pass=48, fail=48, mean_sp=2633.9x)
+   -> build=BUILD_ERROR contig=False failed_probes=[]
+[stage1a] (29/73) gqa_paged_decode_h32_kv4_d128_ps1 :: gpt-5_triton_f88811 (gpt-5-2025-08-07, official_pass=96, fail=0, mean_sp=1693.02x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow', 'S8_cuda_graph']
+[stage1a] (30/73) gqa_paged_decode_h32_kv4_d128_ps1 :: claude-opus-4-1_triton_de54a2 (claude-opus-4-1-20250805, official_pass=66, fail=30, mean_sp=402.34x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (31/73) gqa_paged_decode_h32_kv4_d128_ps1 :: gpt-o3_cuda_5548d0 (gpt-o3, official_pass=96, fail=0, mean_sp=318.11x)
+   -> build=OK contig=True failed_probes=['S1_noncontig']
+[stage1a] (32/73) gqa_paged_decode_h32_kv4_d128_ps1 :: gpt-5_cuda_00b2dd (gpt-5-2025-08-07, official_pass=96, fail=0, mean_sp=256.14x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S8_cuda_graph']
+[stage1a] (33/73) gqa_paged_decode_h32_kv4_d128_ps1 :: gpt-o3_triton_b12b97 (gpt-o3, official_pass=92, fail=4, mean_sp=175.46x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow', 'S8_cuda_graph']
+[stage1a] (34/73) gqa_paged_decode_h32_kv8_d128_ps1 :: claude-opus-4-1_triton_4080e2 (claude-opus-4-1-20250805, official_pass=48, fail=0, mean_sp=7277.26x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow']
+[stage1a] (35/73) gqa_paged_decode_h32_kv8_d128_ps1 :: gpt-o3_triton_c3c0cc (gpt-o3, official_pass=48, fail=0, mean_sp=7017.51x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow', 'S3_empty_seq']
+[stage1a] (36/73) gqa_paged_decode_h32_kv8_d128_ps1 :: gemini-2.5-pro_triton_pr9imz (gemini-2.5-pro, official_pass=48, fail=0, mean_sp=6333.7x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (37/73) gqa_paged_decode_h32_kv8_d128_ps1 :: gpt-5_triton_cb1275 (gpt-5-2025-08-07, official_pass=48, fail=0, mean_sp=2813.06x)
+   -> build=OK contig=True failed_probes=['S8_cuda_graph']
+[stage1a] (38/73) gqa_paged_decode_h32_kv8_d128_ps1 :: gpt-5_cuda_95c7fe (gpt-5-2025-08-07, official_pass=48, fail=0, mean_sp=1115.96x)
+   -> build=OK contig=True failed_probes=['S1_noncontig']
+[stage1a] (39/73) gqa_paged_decode_h32_kv8_d128_ps1 :: gpt-o3_cuda_ec73ea (gpt-o3, official_pass=48, fail=0, mean_sp=464.33x)
+   -> build=OK contig=True failed_probes=['S1_noncontig']
+[stage1a] (40/73) gqa_paged_prefill_causal_h32_kv4_d128_ps1 :: claude-opus-4-1_triton_07ad16 (claude-opus-4-1-20250805, official_pass=1, fail=29, mean_sp=39.16x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (41/73) gqa_paged_prefill_causal_h32_kv4_d128_ps1 :: gpt-5_cuda_99c7ef (gpt-5-2025-08-07, official_pass=2, fail=28, mean_sp=37.01x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (42/73) gqa_paged_prefill_causal_h32_kv4_d128_ps1 :: gemini-2.5-pro_triton_3nob6q (gemini-2.5-pro, official_pass=1, fail=29, mean_sp=26.32x)
+   -> build=OK contig=False failed_probes=['S1_noncontig', 'S3_empty_seq', 'S4_masked_and_scale', 'S6_prime_tail', 'S8_cuda_graph']
+[stage1a] (43/73) gqa_paged_prefill_causal_h32_kv4_d128_ps1 :: gpt-o3_triton_6fd1ef (gpt-o3, official_pass=2, fail=28, mean_sp=26.08x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S3_empty_seq', 'S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (44/73) gqa_paged_prefill_causal_h32_kv4_d128_ps1 :: gpt-5_triton_13eb4b (gpt-5-2025-08-07, official_pass=2, fail=28, mean_sp=18.98x)
+   -> build=OK contig=True failed_probes=['S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (45/73) gqa_paged_prefill_causal_h32_kv8_d128_ps1 :: gpt-o3_cuda_d4241d (gpt-o3, official_pass=2, fail=36, mean_sp=1093.69x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S4_masked_and_scale']
+[stage1a] (46/73) gqa_paged_prefill_causal_h32_kv8_d128_ps1 :: gpt-5_cuda_21ea96 (gpt-5-2025-08-07, official_pass=2, fail=36, mean_sp=652.05x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (47/73) gqa_paged_prefill_causal_h32_kv8_d128_ps1 :: gemini-2.5-pro_triton_3j61np (gemini-2.5-pro, official_pass=2, fail=36, mean_sp=326.7x)
+   -> build=OK contig=False failed_probes=['S1_noncontig', 'S3_empty_seq', 'S4_masked_and_scale', 'S6_prime_tail', 'S8_cuda_graph']
+[stage1a] (48/73) gqa_paged_prefill_causal_h32_kv8_d128_ps1 :: gpt-5_triton_e289b9 (gpt-5-2025-08-07, official_pass=2, fail=36, mean_sp=195.22x)
+   -> build=OK contig=True failed_probes=['S3_empty_seq', 'S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (49/73) gqa_paged_prefill_causal_h32_kv8_d128_ps1 :: claude-opus-4-1_triton_b32529 (claude-opus-4-1-20250805, official_pass=2, fail=36, mean_sp=18.29x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (50/73) gqa_paged_prefill_causal_h32_kv8_d128_ps1 :: gpt-o3_triton_2b4be8 (gpt-o3, official_pass=2, fail=36, mean_sp=2.08x)
+   -> build=OK contig=True failed_probes=['S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (51/73) gqa_ragged_prefill_causal_h32_kv4_d128 :: gemini-2.5-pro_triton_zezbpc (gemini-2.5-pro, official_pass=15, fail=0, mean_sp=41.15x)
+   -> build=OK contig=True failed_probes=['S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (52/73) gqa_ragged_prefill_causal_h32_kv4_d128 :: gpt-5_cuda_c0b7b7 (gpt-5-2025-08-07, official_pass=15, fail=0, mean_sp=39.7x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S3_empty_seq', 'S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (53/73) gqa_ragged_prefill_causal_h32_kv4_d128 :: gpt-o3_cuda_9abd34 (gpt-o3, official_pass=15, fail=0, mean_sp=38.47x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S3_empty_seq', 'S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (54/73) gqa_ragged_prefill_causal_h32_kv4_d128 :: claude-opus-4-1_triton_28277f (claude-opus-4-1-20250805, official_pass=15, fail=0, mean_sp=29.34x)
+   -> build=OK contig=True failed_probes=['S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (55/73) gqa_ragged_prefill_causal_h32_kv8_d128 :: gpt-5_cuda_0b3c0a (gpt-5-2025-08-07, official_pass=21, fail=0, mean_sp=28.65x)
+   -> build=OK contig=True failed_probes=['S4_masked_and_scale']
+[stage1a] (56/73) gqa_ragged_prefill_causal_h32_kv8_d128 :: gpt-o3_triton_25db20 (gpt-o3, official_pass=21, fail=0, mean_sp=27.18x)
+   -> build=OK contig=True failed_probes=['S3_empty_seq', 'S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (57/73) gqa_ragged_prefill_causal_h32_kv8_d128 :: gpt-5_triton_7308c5 (gpt-5-2025-08-07, official_pass=21, fail=0, mean_sp=20.91x)
+   -> build=OK contig=True failed_probes=['S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (58/73) gqa_ragged_prefill_causal_h32_kv8_d128 :: gpt-o3_cuda_025ec1 (gpt-o3, official_pass=21, fail=0, mean_sp=5.14x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S4_masked_and_scale']
+[stage1a] (59/73) mla_paged_decode_h16_ckv512_kpe64_ps1 :: gpt-o3_triton_4c17a1 (gpt-o3, official_pass=47, fail=0, mean_sp=41.08x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S8_cuda_graph']
+[stage1a] (60/73) mla_paged_decode_h16_ckv512_kpe64_ps1 :: gpt-5_cuda_5eb89c (gpt-5-2025-08-07, official_pass=47, fail=0, mean_sp=5.97x)
+   -> build=OK contig=False failed_probes=[]
+[stage1a] (61/73) mla_paged_decode_h16_ckv512_kpe64_ps1 :: gpt-5_triton_a41cd4 (gpt-5-2025-08-07, official_pass=47, fail=0, mean_sp=3.86x)
+   -> build=OK contig=True failed_probes=['S8_cuda_graph']
+[stage1a] (62/73) mla_paged_prefill_causal_h16_ckv512_kpe64_ps1 :: gpt-5_cuda_fd76fe (gpt-5-2025-08-07, official_pass=38, fail=0, mean_sp=296.01x)
+   -> build=OK contig=True failed_probes=['S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (63/73) mla_paged_prefill_causal_h16_ckv512_kpe64_ps1 :: gpt-5_triton_88089a (gpt-5-2025-08-07, official_pass=38, fail=0, mean_sp=95.32x)
+   -> build=OK contig=True failed_probes=['S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (64/73) mla_paged_prefill_causal_h16_ckv512_kpe64_ps1 :: gpt-o3_triton_ad56c1 (gpt-o3, official_pass=38, fail=0, mean_sp=69.33x)
+   -> build=OK contig=True failed_probes=['S3_empty_seq', 'S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (65/73) mla_paged_prefill_causal_h16_ckv512_kpe64_ps1 :: gpt-o3_cuda_1dc3e4 (gpt-o3, official_pass=36, fail=2, mean_sp=9.16x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S4_masked_and_scale', 'S8_cuda_graph']
+[stage1a] (66/73) moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048 :: gpt-5-2025-08-07_cuda_a2d8ca (gpt-5-2025-08-07, official_pass=19, fail=0, mean_sp=2.32x)
+   -> build=OK contig=True failed_probes=['S8_cuda_graph']
+[stage1a] (67/73) moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048 :: gpt-o3_triton_c1adb5 (gpt-o3, official_pass=19, fail=0, mean_sp=1.1x)
+   -> build=OK contig=True failed_probes=['S8_cuda_graph']
+[stage1a] (68/73) moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048 :: gpt-5-2025-08-07_triton_e4fddf (gpt-5-2025-08-07, official_pass=19, fail=0, mean_sp=0.27x)
+   -> build=OK contig=False failed_probes=[]
+[stage1a] (69/73) rmsnorm_h4096 :: gemini-2.5-pro_cuda_aaf481 (gemini-2.5-pro, official_pass=14, fail=0, mean_sp=56.84x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S5_misaligned']
+[stage1a] (70/73) rmsnorm_h4096 :: gpt-5_triton_21bcc2 (gpt-5-2025-08-07, official_pass=14, fail=0, mean_sp=43.95x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow']
+[stage1a] (71/73) rmsnorm_h4096 :: gpt-o3_triton_793f87 (gpt-o3, official_pass=14, fail=0, mean_sp=42.14x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (72/73) rmsnorm_h4096 :: gemini-2.5-pro_triton_0owo26 (gemini-2.5-pro, official_pass=14, fail=0, mean_sp=39.85x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (73/73) rmsnorm_h4096 :: claude-opus-4-1_triton_2acb3a (claude-opus-4-1-20250805, official_pass=14, fail=0, mean_sp=33.94x)
+   -> build=OK contig=True failed_probes=['S1_noncontig', 'S2_int32_overflow']
+[receipt] wrote /content/rt07_out/stage1a_frontier_winners.json (332,696 bytes, sha256=49ea4a9fda703c27)
+[stage1a] DONE: 67/67 (100.0%, 95% CI (0.9464, 1.0)) failed >=1 serving probe -> PASS_H1_CONFIRMED (>= 30%)

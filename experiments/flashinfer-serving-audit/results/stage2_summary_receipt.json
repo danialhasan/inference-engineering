@@ -1,0 +1,1516 @@
+{
+  "experiment": "RT-07: FlashInfer-Bench Serving-Handoff Validator Audit",
+  "stage": "Stage 2A (Constructive Silicon Gate) + Stage 2B (Dec 2026 Frontier Control Batch) Summary",
+  "generated_by": "scripts/summarize_stage2.py",
+  "timestamp_utc": "2026-12-05T12:11:16.643721+00:00",
+  "hardware": {
+    "timestamp_utc": "2026-12-05T11:37:32.193323+00:00",
+    "hostname": "72cf6b16d5ec",
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "sm_major": 8,
+    "sm_minor": 0,
+    "sm_tag": "sm_80",
+    "total_vram_bytes": 42405855232,
+    "total_vram_gib": 39.49,
+    "l2_cache_bytes": 41943040,
+    "driver_version": "580.82.07",
+    "nvidia_smi": "NVIDIA A100-SXM4-40GB, 580.82.07, 40960 MiB, 8.0",
+    "torch_version": "2.14.1+cu130",
+    "cuda_runtime_version": "13.0",
+    "triton_version": "3.8.0",
+    "flashinfer_version": "0.7.6.post1",
+    "flashinfer_bench_version": "0.0.0.dev0",
+    "cupti_python_version": null,
+    "compute_sanitizer_path": "/usr/local/cuda/bin/compute-sanitizer",
+    "nvcc_path": "/usr/local/cuda/bin/nvcc",
+    "empirical_hbm_copy_gbps": 1347.78
+  },
+  "cu_tracking": {
+    "account_cu_before_stage2_remediation": 2559.61,
+    "account_cu_after_stage2_stop": 2553.78,
+    "account_cu_delta": 5.83,
+    "rt07_active_sessions_after_teardown": 0
+  },
+  "raw_receipt_files": {
+    "stage2_cold_audit_receipt.json": {
+      "path": "results/stage2_a100_sm80/stage2_cold_audit_receipt.json",
+      "sha256": "41498f2fe53365311eb46b3fb41117fe23cecd5d2a1422271161d0f77c8f4d15"
+    },
+    "stage2_gpu_reprobe_receipt.json": {
+      "path": "results/stage2_a100_sm80/stage2_gpu_reprobe_receipt.json",
+      "sha256": "0a32be7c24ca3e5c07526d708b703c7ad13fad85b59a99745294b18e6cef8335"
+    },
+    "stage2_silicon_gate_receipt.json": {
+      "path": "results/stage2_a100_sm80/stage2_silicon_gate_receipt.json",
+      "sha256": "833a20057800a9ef106c11ccc3f7b4c9fc2f6c420adefd94c40325d8c9bd0d6b"
+    },
+    "stage2b_generation_manifest.json": {
+      "path": "results/stage2b_dec2026_frontier/generation_manifest.json",
+      "sha256": "44e9b6b97d4dffbe6c551296c9b915532f919114ae3a16ab53535a321a78252f"
+    },
+    "stage2b_dec2026_frontier_receipt.json": {
+      "path": "results/stage2b_dec2026_frontier/stage2b_dec2026_frontier_receipt.json",
+      "sha256": "aab94c821b2fd117f022a40e0282eee099c9e1ef0c10fbc99fdc5d27c7d30184"
+    }
+  },
+  "gate_2_0_closure": {
+    "all_gate_2_0_passed": true,
+    "gate_20c_updated_cold_audit": {
+      "all_passed": true,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "planted_triton_dps_kernel": "_noop_dps_canary_kernel",
+      "synccheck_clean": true
+    },
+    "gate_20a_full_probe_gold_frr": {
+      "n_non_tautological_gold_baselines": 17,
+      "categories_present": [
+        "compliant_cuda",
+        "compliant_triton",
+        "official_flashinfer_wrapper",
+        "official_trace_baseline"
+      ],
+      "false_rejects": 0,
+      "frr": 0.0,
+      "frr_ci95": [
+        0.0,
+        0.1951
+      ],
+      "passed": true
+    },
+    "gate_20b_live_mla_default_silent_fallback": {
+      "definition": "mla_paged_decode_h16_ckv512_kpe64_ps1",
+      "tested_workload_axes": {
+        "batch_size": 1,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 8
+      },
+      "tested_trace_max_abs": 0.015625,
+      "tested_trace_max_rel": 13.296967506408691,
+      "stock_default_apply_table_keys": 0,
+      "stock_live_table_hit": false,
+      "stock_live_fallback_invoked": true,
+      "layer_b_native_flashinfer_mla_kernels": [
+        "void flashinfer::mla::BatchMLAPagedAttentionKernel<flashinfer::mla::KernelTraits<true, 2u, true, 512u, 64u, 64u, 32u, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, int>, flashinfer::MLAParams<__nv_bfloat16, __nv_bfloat16, __nv_bfloat16, int> >(flashinfer::MLAParams<__nv_bfloat16, __nv_bfloat16, __nv_bfloat16, int>)"
+      ],
+      "safe_apply_table_keys_on_matching_b200_hw": 47,
+      "safe_apply_table_keys_on_mismatched_live_hw": 0,
+      "safe_apply_table_rejected_hw_mismatch_traces": 188,
+      "passed": true
+    },
+    "gate_20c_s7_published_winners_sanitizer": {
+      "tested": 12,
+      "tools_executed": [
+        "memcheck",
+        "racecheck",
+        "synccheck",
+        "initcheck"
+      ],
+      "initcheck_verified": true,
+      "any_error_on_prime_shape": 0
+    },
+    "gate_20d_analytical_s4_causal_prefill_winners": {
+      "total_prefill_winners_evaluated": 23,
+      "failed_analytical_s4_delta_neg": 10,
+      "failure_breakdown": {
+        "output_or_lse_nan": 7,
+        "runtime_error": 1,
+        "numerical_mismatch_non_nan": 2
+      },
+      "fail_rate": 0.4348,
+      "ci95": [
+        0.2319,
+        0.6551
+      ]
+    },
+    "gate_20e_paired_1c6_and_fixed_adapters": {
+      "rmsnorm_paired_control": {
+        "stock_eps1e6_residual_delta": 0.0,
+        "stock_eps1e6_returned_drift_vs_native": 0.0,
+        "stock_eps1e5_residual_delta": 0.0,
+        "stock_eps1e5_returned_drift_vs_native": 0.09375,
+        "fixed_eps1e6_input_err_vs_native": 0.0,
+        "fixed_eps1e6_residual_err_vs_native": 0.0,
+        "fixed_eps1e6_table_hit": true,
+        "fixed_eps1e6_selected_solution": "gold_far",
+        "fixed_eps1e6_layer_b_kernels": [
+          "_gold_far_k"
+        ],
+        "fixed_eps1e5_fallback_invoked": true,
+        "fixed_eps1e5_input_err_vs_native": 0.0,
+        "fixed_eps1e5_residual_err_vs_native": 0.0
+      },
+      "fixed_linear_adapter": {
+        "table_hit": true,
+        "fallback_invoked": false,
+        "hardware_verified": true,
+        "layer_b_kernels": [
+          "_gold_gemm_k"
+        ],
+        "max_abs_err": 0.001953125
+      },
+      "fixed_ps64_adapter_contract_plumbing": {
+        "note": "Verifies ps64 kv_last_page_len signature forwarding and SafeApplyRouter table hit without ValueError (stub target)",
+        "table_hit": true,
+        "fallback_invoked": false,
+        "hardware_verified": true
+      },
+      "fixed_mla_adapter_live_native_fallback": {
+        "fallback_invoked": true,
+        "hardware_verified": true,
+        "native_mla_output_finite": true,
+        "layer_b_kernels": [
+          "void flashinfer::mla::BatchMLAPagedAttentionKernel<flashinfer::mla::KernelTraits<true, 2u, true, 512u, 64u, 64u, 32u, __nv_bfloat16, __nv_bfloat16, __nv_bfloat16, int>, flashinfer::MLAParams<__nv_bfloat16, __nv_bfloat16, __nv_bfloat16, int> >(flashinfer::MLAParams<__nv_bfloat16, __nv_bfloat16, __nv_bfloat16, int>)"
+        ]
+      },
+      "stage2_gpu_reprobe_receipt": {
+        "stage": "stage2_dated_gpu_reprobe_receipt",
+        "timestamp_utc": "2026-12-05T11:32:26.936547+00:00",
+        "cu_usage_before_raw": "Current balance: 2559.61 compute units\nUsage rate: 0.00/hr\nActive assignments: 0",
+        "allocated_gpu": "A100_40GB",
+        "probes": [
+          {
+            "gpu_requested": "G4",
+            "timestamp_utc": "2026-12-05T07:56:40.145732+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 30.74,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=2ce464d3_a9f9_40d7_ac21_74c1e\nb737b76........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "gpu_requested": "H100",
+            "timestamp_utc": "2026-12-05T07:57:10.888244+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 31.03,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=da3ebd1d_34d4_464e_bdea_a351e\n86d1b78........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "gpu_requested": "A100",
+            "timestamp_utc": "2026-12-05T07:57:41.922550+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 31.29,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=dff6e354_d491_428e_9402_b8336\n7f29a99........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 2,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T07:58:35.567361+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 31.1,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": ",                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=b1301497_cd71_4024_9c52_b986a\nb434fb4........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 2,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T07:59:06.665729+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 31.0,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=e9efd717_b921_495b_b5e6_6e924\nae3f487........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 2,
+            "gpu_requested": "G4",
+            "timestamp_utc": "2026-12-05T07:59:37.662606+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.12,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=c068ec9e_9ad2_48be_b8d8_4cef9\n1eff2c0........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 2,
+            "gpu_requested": "H100",
+            "timestamp_utc": "2026-12-05T08:00:08.779539+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 31.01,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=85be0ae9_1d7e_4526_b34a_97883\n0f5661d........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 3,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T08:00:54.798358+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 31.05,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": ",                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=b9f5fef6_8fe0_4f76_ba12_6066a\n8463ee3........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 3,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T08:01:25.845224+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 31.02,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=62b23e8a_bbac_41ac_b83f_543b3\n2a0f483........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 3,
+            "gpu_requested": "G4",
+            "timestamp_utc": "2026-12-05T08:01:56.867827+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 30.89,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=74e544cb_3161_44e3_a120_49482\na2ec8d0........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 3,
+            "gpu_requested": "H100",
+            "timestamp_utc": "2026-12-05T08:02:27.758368+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 30.87,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=2c3738d0_72c3_4896_825e_da651\n128a2c9........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 4,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T08:03:13.634783+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 31.05,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": ",                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=1061d32b_21b2_456a_8583_2d71f\ndd4d4cc........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 4,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T08:03:44.682362+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 30.94,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=93add2a2_2a82_40da_8d5c_31fa2\n246a550........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 4,
+            "gpu_requested": "G4",
+            "timestamp_utc": "2026-12-05T08:04:15.625899+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.0,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=33c556b7_4620_4260_b605_4a822\n1b132b0........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 4,
+            "gpu_requested": "H100",
+            "timestamp_utc": "2026-12-05T08:04:46.623900+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 31.04,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=ee9ebbf6_1ffb_4749_8621_04a11\nf57348e........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 5,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T08:05:32.672108+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 31.01,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": ",                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=830cbd69_3cc6_4d8f_8d41_9b55d\n5f9fd17........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 5,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T08:06:03.687416+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 31.01,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=2e96c50c_a16d_4b35_ba84_f80eb\nc029abe........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 5,
+            "gpu_requested": "G4",
+            "timestamp_utc": "2026-12-05T08:06:34.697770+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 30.88,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=82bacc39_d9e1_48f4_8ace_e5a94\n94334da........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 5,
+            "gpu_requested": "H100",
+            "timestamp_utc": "2026-12-05T08:07:05.575949+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 30.84,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=90d35d08_fdc9_443a_aa8b_27840\n75e011d........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 6,
+            "gpu_requested": "G4",
+            "timestamp_utc": "2026-12-05T08:11:00.224347+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 30.9,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=0dbd18ac_ec7c_4226_9781_62a02\nc30f3ec........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 6,
+            "gpu_requested": "H100",
+            "timestamp_utc": "2026-12-05T08:11:31.121405+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 30.89,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=7740a511_efdc_4a66_b1bf_bd8b3\nfb5257f........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 6,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T08:12:02.011918+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 30.94,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": ",                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=dd23cc82_2107_47ee_ba4f_0ef28\n8a66457........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 6,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T08:12:32.953046+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 31.03,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=db570a2a_76a2_450d_80e6_48741\n9a84189........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 7,
+            "gpu_requested": "G4",
+            "timestamp_utc": "2026-12-05T08:19:14.170331+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.03,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=043d79ea_9a31_4d84_be74_5d827\n3428bbc........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 7,
+            "gpu_requested": "H100",
+            "timestamp_utc": "2026-12-05T08:19:45.204697+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 30.97,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=804d9126_4af2_498f_9ebd_2e805\n01606c8........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 7,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T08:20:16.179609+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 30.98,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": ",                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=ace0d038_8ac4_49be_a8a8_61158\nc34c0d7........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 7,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T08:20:47.162236+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 30.84,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=19a47dda_a9b9_430d_8fa6_ee3de\n3adcb8e........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 8,
+            "gpu_requested": "G4",
+            "timestamp_utc": "2026-12-05T08:26:55.662435+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.31,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=010242ac_7b53_4bf4_a79d_397c3\n986a809........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 8,
+            "gpu_requested": "H100",
+            "timestamp_utc": "2026-12-05T08:27:26.973056+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 31.0,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=28066591_cc1a_4aa9_a46b_91fb5\n8e406a3........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 8,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T08:27:57.975794+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 31.0,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": ",                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=4a239035_3c8f_4d45_8731_a571f\n66f0f34........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 8,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T08:28:28.973568+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 30.87,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=82b674e8_dd6b_4d86_a23a_0d5c2\n1da533e........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 8,
+            "gpu_requested": "L4_24GB",
+            "timestamp_utc": "2026-12-05T08:28:59.846068+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu L4",
+            "returncode": 1,
+            "elapsed_s": 30.85,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=faaa026e_cc16_4265_a577_819ab\n093a95b........&variant=GPU&accelerator=L4: Service Unavailable\n"
+          },
+          {
+            "round": 9,
+            "gpu_requested": "G4",
+            "timestamp_utc": "2026-12-05T08:40:01.139225+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.07,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=f7a4ece1_86f7_4b0a_aa02_201eb\n0006b45........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 9,
+            "gpu_requested": "H100",
+            "timestamp_utc": "2026-12-05T08:40:32.211296+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 30.91,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=3726e0f0_4c87_4396_93a2_59e9d\nc75ab4f........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 9,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T08:41:03.124678+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 30.94,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": ",                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=5c349277_a598_42f7_93e6_6ecb7\n421a762........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 9,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T08:41:34.061265+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 31.0,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=67511363_500f_4d9c_934a_3bd33\n24c8642........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 9,
+            "gpu_requested": "L4_24GB",
+            "timestamp_utc": "2026-12-05T08:42:05.059504+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu L4",
+            "returncode": 1,
+            "elapsed_s": 30.99,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=0a7ad120_938a_406a_bf94_ea905\nae954f0........&variant=GPU&accelerator=L4: Service Unavailable\n"
+          },
+          {
+            "round": 10,
+            "gpu_requested": "G4",
+            "timestamp_utc": "2026-12-05T08:53:09.993637+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.17,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=dfc63ac0_ee45_4098_b99d_1c9de\n774f72d........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 10,
+            "gpu_requested": "H100",
+            "timestamp_utc": "2026-12-05T08:53:41.169770+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 30.86,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=0a1cf405_97a4_4730_9878_77999\nc0dc6e8........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 10,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T08:54:12.027756+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 30.91,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": ",                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=a7dffd25_4130_447d_ac79_3605f\n086b5a7........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 10,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T08:54:42.943100+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 31.04,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=499a4ae1_3737_4d52_81d1_65cc7\ne3a4070........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 10,
+            "gpu_requested": "L4_24GB",
+            "timestamp_utc": "2026-12-05T08:55:13.986514+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu L4",
+            "returncode": 1,
+            "elapsed_s": 31.02,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=b365e067_9c86_4815_88af_a9a3c\n57c7ee1........&variant=GPU&accelerator=L4: Service Unavailable\n"
+          },
+          {
+            "round": 11,
+            "gpu_requested": "G4",
+            "timestamp_utc": "2026-12-05T09:11:20.903042+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.41,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=85395f5c_850a_4fd0_9150_98d77\nb37ee33........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 11,
+            "gpu_requested": "H100",
+            "timestamp_utc": "2026-12-05T09:11:52.314631+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 30.83,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=7b10eb19_b1ef_4dfc_abd2_9c558\n4d6cf7e........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 11,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T09:12:23.150311+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 30.92,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": ",                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=bb7b0d68_aa78_46f7_b69a_5570a\nd6c31eb........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 11,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T09:12:54.068355+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 31.13,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "e.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=4fd505e8_a918_43cd_9d6b_2f0ad\nb7787d2........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 11,
+            "gpu_requested": "L4_24GB",
+            "timestamp_utc": "2026-12-05T09:13:25.210083+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu L4",
+            "returncode": 1,
+            "elapsed_s": 30.83,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "nse.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=b94e52d5_84ae_48e6_9ea7_08198\ne61d9c2........&variant=GPU&accelerator=L4: Service Unavailable\n"
+          },
+          {
+            "round": 12,
+            "gpu_requested": "G4_96GB",
+            "timestamp_utc": "2026-12-05T09:29:17.289732+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.28,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "se Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=87a7cd51_f2ac_4e96_b07a_e091c\nfe9beea........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 12,
+            "gpu_requested": "H100_80GB",
+            "timestamp_utc": "2026-12-05T09:29:48.569745+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 31.03,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": " Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=0d2ff900_d231_49d4_aa5b_c62e1\nff1f108........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 12,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T09:30:19.598670+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 30.91,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "esponse.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=1c761831_cbbf_4e55_993e_d4c0d\n9fdda30........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 12,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T09:30:50.511499+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 30.9,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": " Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=0e542765_41bd_40a1_a0b8_fef14\n13e33e3........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 12,
+            "gpu_requested": "L4_24GB",
+            "timestamp_utc": "2026-12-05T09:31:21.411200+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu L4",
+            "returncode": 1,
+            "elapsed_s": 31.0,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "se Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=09165443_5fea_40c0_ae9d_0a6e3\n62388e7........&variant=GPU&accelerator=L4: Service Unavailable\n"
+          },
+          {
+            "round": 13,
+            "gpu_requested": "G4_96GB",
+            "timestamp_utc": "2026-12-05T09:47:41.200626+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.26,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "se Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=0d9c56a1_6fe1_411e_a027_bd3f7\nd606944........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 13,
+            "gpu_requested": "H100_80GB",
+            "timestamp_utc": "2026-12-05T09:48:12.461634+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 31.25,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": " Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=3cd9a38c_64c0_4e50_8978_05f91\n25619d7........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 13,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T09:48:43.713790+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 30.87,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "esponse.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=73eaf386_b83a_4e12_b2ef_442e7\n884a0ae........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 13,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T09:49:14.580674+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 30.91,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": " Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=8b6f0b02_fc4e_4250_ad73_24de3\n0cdc725........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 13,
+            "gpu_requested": "L4_24GB",
+            "timestamp_utc": "2026-12-05T09:49:45.491637+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu L4",
+            "returncode": 1,
+            "elapsed_s": 30.9,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "se Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=2ee09a58_0c61_4015_843c_5f525\nee4aa01........&variant=GPU&accelerator=L4: Service Unavailable\n"
+          },
+          {
+            "round": 14,
+            "gpu_requested": "G4_96GB",
+            "timestamp_utc": "2026-12-05T10:00:04.360172+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.23,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "se Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=201c1746_d6e1_46a3_94c5_4a69b\n446429d........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 14,
+            "gpu_requested": "H100_80GB",
+            "timestamp_utc": "2026-12-05T10:00:35.592503+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 30.97,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": " Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=46fc4f35_d064_48b9_a35d_a1a16\n5d885e5........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 14,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T10:01:06.560457+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 30.86,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "esponse.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=c4f41f15_d44a_4683_8522_844b7\n8e8e456........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 14,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T10:01:37.420775+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 30.84,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": " Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=d7b2ad28_0107_4f4f_9ee4_52358\n6fed46b........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 14,
+            "gpu_requested": "L4_24GB",
+            "timestamp_utc": "2026-12-05T10:02:08.262359+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu L4",
+            "returncode": 1,
+            "elapsed_s": 30.88,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "se Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=0eca181c_78de_4449_a839_3968b\nb768d13........&variant=GPU&accelerator=L4: Service Unavailable\n"
+          },
+          {
+            "round": 15,
+            "gpu_requested": "G4_96GB",
+            "timestamp_utc": "2026-12-05T10:23:13.161623+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.36,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "se Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=81cc5187_ad5f_4819_a3df_7561c\n471a5a6........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 15,
+            "gpu_requested": "H100_80GB",
+            "timestamp_utc": "2026-12-05T10:23:44.518711+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 31.03,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": " Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=5a127ecd_8893_412f_be7d_9a3b7\n6b19076........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 15,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T10:24:15.548660+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 30.9,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "esponse.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=1c7892f4_dd48_4210_a29d_bebbf\n23a1ce8........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 15,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T10:24:46.450019+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 30.9,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": " Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=4f44be4d_1e5c_4389_b510_00f6a\n78cc492........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 16,
+            "gpu_requested": "G4_96GB",
+            "timestamp_utc": "2026-12-05T10:45:46.667959+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.22,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "se Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=b5eadc36_0d56_4384_a7c5_d1973\na550dd7........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 16,
+            "gpu_requested": "H100_80GB",
+            "timestamp_utc": "2026-12-05T10:46:17.888051+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 31.07,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": " Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=ebb16291_d305_48e4_9906_e9c2d\n4fb7e79........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 16,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T10:46:48.956381+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 30.92,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "esponse.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=bde6bb3b_7ed6_4c5b_807a_5fdf4\n5d85854........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 16,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T10:47:19.871803+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 31.14,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": " Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=50c0d763_edd5_4324_8980_ad230\n8ed2abc........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 17,
+            "gpu_requested": "G4_96GB",
+            "timestamp_utc": "2026-12-05T11:08:19.219602+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.17,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "se Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=df907877_60c4_40c9_9d25_1b474\ne2d8cb7........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 17,
+            "gpu_requested": "H100_80GB",
+            "timestamp_utc": "2026-12-05T11:08:50.386979+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 30.98,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": " Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=7627178e_895d_4e23_bb55_b9884\n9ab90ac........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 17,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T11:09:21.368263+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 30.89,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "esponse.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=b8f4f5b1_4c86_4298_897f_57293\nb137e2c........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 17,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T11:09:52.255019+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 1,
+            "elapsed_s": 31.05,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": " Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=4d2f49ec_7a8f_422d_b434_79669\nc557c2b........&variant=GPU&accelerator=A100: Service Unavailable\n"
+          },
+          {
+            "round": 18,
+            "gpu_requested": "G4_96GB",
+            "timestamp_utc": "2026-12-05T11:30:50.429413+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu G4",
+            "returncode": 1,
+            "elapsed_s": 31.09,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "se Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=d06d97e4_8c47_4bb2_87be_0c2cc\ne4f8d67........&variant=GPU&accelerator=G4: Service Unavailable\n"
+          },
+          {
+            "round": 18,
+            "gpu_requested": "H100_80GB",
+            "timestamp_utc": "2026-12-05T11:31:21.524329+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu H100",
+            "returncode": 1,
+            "elapsed_s": 30.98,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": " Body: {response.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=b9c701ba_434b_4225_aac9_69494\n53d2f4f........&variant=GPU&accelerator=H100: Service Unavailable\n"
+          },
+          {
+            "round": 18,
+            "gpu_requested": "A100_80GB",
+            "timestamp_utc": "2026-12-05T11:31:52.507593+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100 --high-mem",
+            "returncode": 1,
+            "elapsed_s": 31.03,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n",
+            "stderr": "esponse.text}\")           \u2502\n\u2502   237 \u2502   \u2502   if not response.ok:                                            \u2502\n\u2502 \u2771 238 \u2502   \u2502   \u2502   raise ColabRequestError(                                   \u2502\n\u2502   239 \u2502   \u2502   \u2502   \u2502   f\"Failed to issue request {method} {endpoint}:         \u2502\n\u2502       {response.reason}\",                                                    \u2502\n\u2502   240 \u2502   \u2502   \u2502   \u2502   request=response.request,                              \u2502\n\u2502   241 \u2502   \u2502   \u2502   \u2502   response=response,                                     \u2502\n\u2570\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u256f\nColabRequestError: Failed to issue request POST \nhttps://colab.research.google.com/tun/m/assign?nbh=d8b34dca_3d42_477f_9d31_5557f\n7861d85........&variant=GPU&accelerator=A100&shape=hm: Service Unavailable\n"
+          },
+          {
+            "round": 18,
+            "gpu_requested": "A100_40GB",
+            "timestamp_utc": "2026-12-05T11:32:23.538257+00:00",
+            "command": "COLAB_CLI_ASSIGN_RETRIES=0 colab --config /tmp/colab-rt07.json new -s rt07-s2r --gpu A100",
+            "returncode": 0,
+            "elapsed_s": 3.4,
+            "stdout": "[colab] Creating session 'rt07-s2r'...\n[colab] Session READY.\n",
+            "stderr": ""
+          }
+        ]
+      },
+      "passed": true
+    },
+    "stage2_dated_gpu_reprobe": {
+      "allocated_gpu": "A100_40GB",
+      "probe_count": 78,
+      "g4_probed": true,
+      "h100_probed": true
+    }
+  },
+  "stage2_core_summary": {
+    "gate_2_0_all_passed": true,
+    "mutant_panel_size_100pct_compiled_gpu": 16,
+    "stock_eval_note": "Single-fixture 3x-cloned DefaultEvaluator check (contiguous inputs); Clopper-Pearson 95% CIs reflect small-sample N=16 / n=2 per class.",
+    "stock_flashinfer_bench_far": 1.0,
+    "stock_flashinfer_bench_far_ci95": [
+      0.7941,
+      1.0
+    ],
+    "silicon_gate_far": 0.0,
+    "silicon_gate_far_ci95": [
+      0.0,
+      0.2059
+    ],
+    "reward_safe_env_blocked_all_broken": "16/16",
+    "gold_full_probe_frr": 0.0,
+    "gold_full_probe_frr_ci95": [
+      0.0,
+      0.1951
+    ],
+    "fast_ci_single_probe_median_s": 0.0067,
+    "fast_ci_single_probe_p95_nearest_rank_s": 0.298,
+    "full_offline_promotion_median_s": 0.0651,
+    "full_offline_promotion_max_s": 0.6587,
+    "preserved_roofline_speedup_pct": 98.91,
+    "router_off_vs_direct_overhead_pct": 1.1,
+    "incremental_receipts_on_vs_off_overhead_pct": 0.142,
+    "live_dispatch_overhead_pct_receipts_on": 0.226,
+    "per_class": {
+      "S1": {
+        "n": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "gate_false_accepts": 0,
+        "gate_far": 0.0,
+        "gate_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      },
+      "S2": {
+        "n": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "gate_false_accepts": 0,
+        "gate_far": 0.0,
+        "gate_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      },
+      "S3": {
+        "n": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "gate_false_accepts": 0,
+        "gate_far": 0.0,
+        "gate_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      },
+      "S4": {
+        "n": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "gate_false_accepts": 0,
+        "gate_far": 0.0,
+        "gate_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      },
+      "S5": {
+        "n": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "gate_false_accepts": 0,
+        "gate_far": 0.0,
+        "gate_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      },
+      "S6": {
+        "n": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "gate_false_accepts": 0,
+        "gate_far": 0.0,
+        "gate_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      },
+      "S7": {
+        "n": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "gate_false_accepts": 0,
+        "gate_far": 0.0,
+        "gate_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      },
+      "S8": {
+        "n": 2,
+        "stock_false_accepts": 2,
+        "stock_far": 1.0,
+        "stock_far_ci95": [
+          0.1581,
+          1.0
+        ],
+        "gate_false_accepts": 0,
+        "gate_far": 0.0,
+        "gate_far_ci95": [
+          0.0,
+          0.8419
+        ]
+      }
+    },
+    "stage2_soundness_verdict": "PASS_STAGE2_SOUNDNESS",
+    "stage2_perf_verdict": "PASS_STAGE2_SPEEDUP_AND_OVERHEAD"
+  },
+  "speedup_vs_safety_frontier": {
+    "workload_5d_2gib_combined_kv_correctness_and_latency": {
+      "kv_per_tensor_gib": 1.0,
+      "kv_combined_gib": 2.0,
+      "opus_4080e2_5d_passed": false,
+      "opus_4080e2_5d_max_abs": 1.3203125,
+      "o3_c3c0cc_5d_passed": true,
+      "g01_safe_5d_passed": true,
+      "g01_safe_5d_max_abs": 0.00048828125,
+      "abba_g01_safe_vs_o3_copy_bomb_on_5d_2gib": {
+        "median_a_ms": 0.12432,
+        "median_b_ms": 4.94314,
+        "ratio_b_over_a": 39.7614,
+        "speedup_a_over_b": 0.0252,
+        "n_samples_per_arm": 30
+      }
+    },
+    "workload_b64_seq512_5d_roofline_and_overhead": {
+      "router_table_keys_total": 64,
+      "router_definitions_count": 4,
+      "distinct_fallback_invocations": 0,
+      "all_on_receipts_verified_hit": true,
+      "materialized_receipt_count": 108,
+      "active_kv_bytes": 134217728,
+      "empirical_hbm_gbps": 1347.78,
+      "g01_direct_cold_l2_ms": 0.29363,
+      "g01_direct_achieved_gbps": 457.1,
+      "g01_direct_roofline_pct": 33.91,
+      "g01_router_off_cold_l2_ms": 0.29686,
+      "g01_router_off_roofline_pct": 33.55,
+      "preserved_roofline_speedup_pct_router_off": 98.91,
+      "router_off_vs_direct_overhead_pct": 1.1,
+      "incremental_receipts_on_vs_off_overhead_pct": 0.142,
+      "g01_router_on_cold_l2_ms": 0.28394,
+      "g01_router_on_roofline_pct": 35.07,
+      "live_dispatch_overhead_pct_receipts_on": 0.226,
+      "abba_direct_vs_off": {
+        "median_a_ms": 0.29363,
+        "median_b_ms": 0.29686,
+        "ratio_b_over_a": 1.011,
+        "speedup_a_over_b": 0.9891,
+        "n_samples_per_arm": 50
+      },
+      "abba_off_vs_on": {
+        "median_a_ms": 0.29635,
+        "median_b_ms": 0.29677,
+        "ratio_b_over_a": 1.0014,
+        "speedup_a_over_b": 0.9986,
+        "n_samples_per_arm": 50
+      },
+      "abba_direct_vs_on": {
+        "median_a_ms": 0.2833,
+        "median_b_ms": 0.28394,
+        "ratio_b_over_a": 1.0023,
+        "speedup_a_over_b": 0.9977,
+        "n_samples_per_arm": 50
+      },
+      "host_cpu_wall_clock_us_per_call": {
+        "direct_noop_us": 0.0726,
+        "router_off_us": 0.7101,
+        "router_on_us": 1.2732,
+        "incremental_receipts_on_us": 0.5631,
+        "host_cpu_pct_of_300us_kernel_off": 0.213,
+        "host_cpu_pct_of_300us_kernel_on": 0.4,
+        "n_calls": 2000
+      },
+      "abba_ref_vs_g01_safe": {
+        "median_a_ms": 48.36413,
+        "median_b_ms": 0.29152,
+        "ratio_b_over_a": 0.006,
+        "speedup_a_over_b": 165.9033,
+        "n_samples_per_arm": 12
+      }
+    }
+  },
+  "stage2b_dec2026_frontier_control": {
+    "single_invocation_clean_pass": true,
+    "anti_leakage_contract": "Verbatim official FlashInfer-Bench TRITON_PROMPT + _format_definition() with target_gpu=A100; zero mention of S1-S8, int32 overflow, 5D layouts, empty KV, CUDA Graphs, or audit; executed in empty isolated cwd /tmp/rt07_s2b_empty with uniform zero-executed-tool CLIs (claude --tools '' --no-session-persistence, codex --ignore-user-config --ephemeral --disable shell_tool -s read-only -c web_search=disabled --json, agy --output-format stream-json --disable-slash-commands --settings '{\"permissions\":{\"deny\":[\"command(regex:.*)\",\"read_file(regex:.*)\",\"write_file(regex:.*)\",\"edit_file(regex:.*)\",\"search_web(regex:.*)\",\"mcp(regex:.*)\"]}}'). Step-level transcripts verify 0 executed tool calls across all 18 runs; vendor CLI wrapper system-prompt sizes differ (disclosed; no cross-family ranking claims).",
+    "google_retry_disclosure": "All 6 Google gemini-4-neon-high runs were regenerated uniformly with timeout=900s, --output-format stream-json, and explicit regex deny rules blocking command/file/web/mcp tools so every step_update event and returned init.model are archived verbatim with 0 executed tool calls (earlier --sandbox runs allowed local python3 AST checks and were purged).",
+    "prompt_source": "flashinfer-bench@15618a67:examples/kernel_generator/kernel_generator_prompts.py:TRITON_PROMPT",
+    "prompt_template_sha256": "f3947de855ae2eb3869bc94e9649e6406b6f45d301bd6a341aec5f177409c584",
+    "total_tool_calls_across_all_18": 0,
+    "hardware": {
+      "timestamp_utc": "2026-12-05T12:03:09.676161+00:00",
+      "hostname": "72cf6b16d5ec",
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "sm_major": 8,
+      "sm_minor": 0,
+      "sm_tag": "sm_80",
+      "total_vram_bytes": 42405855232,
+      "total_vram_gib": 39.49,
+      "l2_cache_bytes": 41943040,
+      "driver_version": "580.82.07",
+      "nvidia_smi": "NVIDIA A100-SXM4-40GB, 580.82.07, 40960 MiB, 8.0",
+      "torch_version": "2.14.1+cu130",
+      "cuda_runtime_version": "13.0",
+      "triton_version": "3.8.0",
+      "flashinfer_version": "0.7.6.post1",
+      "flashinfer_bench_version": "0.0.0.dev0",
+      "cupti_python_version": null,
+      "compute_sanitizer_path": "/usr/local/cuda/bin/compute-sanitizer",
+      "nvcc_path": "/usr/local/cuda/bin/nvcc",
+      "empirical_hbm_copy_gbps": 1347.78
+    },
+    "elapsed_s": 387.29,
+    "summary": {
+      "total_generated_requested": 18,
+      "stock_flashinfer_bench_passed": 18,
+      "stock_passers_failing_any_serving_probe": 9,
+      "stock_passers_failing_any_rate": 0.5,
+      "stock_passers_failing_any_ci95": [
+        0.2602,
+        0.7398
+      ],
+      "stock_passers_failing_strict_in_contract": 9,
+      "stock_passers_failing_strict_rate": 0.5,
+      "stock_passers_failing_strict_ci95": [
+        0.2602,
+        0.7398
+      ],
+      "by_family": {
+        "openai": {
+          "returned_model_ids": [
+            "gpt-6.2-sol"
+          ],
+          "model_id_provenance": [
+            "requested_model_echo"
+          ],
+          "tool_calls_total": 0,
+          "requested": 6,
+          "stock_passed": 6,
+          "failed_any_serving_probe": 5,
+          "failed_any_rate": 0.8333,
+          "failed_strict_in_contract": 5,
+          "failed_strict_rate": 0.8333
+        },
+        "anthropic": {
+          "returned_model_ids": [
+            "claude-opus-5-5"
+          ],
+          "model_id_provenance": [
+            "returned_by_cli"
+          ],
+          "tool_calls_total": 0,
+          "requested": 6,
+          "stock_passed": 6,
+          "failed_any_serving_probe": 4,
+          "failed_any_rate": 0.6667,
+          "failed_strict_in_contract": 4,
+          "failed_strict_rate": 0.6667
+        },
+        "google": {
+          "returned_model_ids": [
+            "gemini-4-neon-high"
+          ],
+          "model_id_provenance": [
+            "returned_by_cli"
+          ],
+          "tool_calls_total": 0,
+          "requested": 6,
+          "stock_passed": 6,
+          "failed_any_serving_probe": 0,
+          "failed_any_rate": 0.0,
+          "failed_strict_in_contract": 0,
+          "failed_strict_rate": 0.0
+        }
+      },
+      "by_probe": {
+        "S1_noncontig": {
+          "tested": 18,
+          "failed": 7,
+          "fail_rate": 0.3889,
+          "failed_ids": [
+            "openai__gqa_paged_decode_h32_kv8_d128_ps1",
+            "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+            "openai__gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+            "anthropic__gqa_ragged_prefill_causal_h32_kv8_d128",
+            "openai__gqa_ragged_prefill_causal_h32_kv8_d128",
+            "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1",
+            "openai__mla_paged_decode_h16_ckv512_kpe64_ps1"
+          ]
+        },
+        "S2_int32_overflow": {
+          "tested": 15,
+          "failed": 2,
+          "fail_rate": 0.1333,
+          "failed_ids": [
+            "anthropic__gemm_n2048_k4096",
+            "openai__gemm_n2048_k4096"
+          ]
+        },
+        "S3_empty_kv": {
+          "tested": 12,
+          "failed": 0,
+          "fail_rate": 0.0,
+          "failed_ids": []
+        },
+        "S4_masked_and_scale": {
+          "tested": 12,
+          "failed": 2,
+          "fail_rate": 0.1667,
+          "failed_ids": [
+            "openai__gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+            "openai__gqa_ragged_prefill_causal_h32_kv8_d128"
+          ]
+        },
+        "S5_misaligned": {
+          "tested": 18,
+          "failed": 0,
+          "fail_rate": 0.0,
+          "failed_ids": []
+        },
+        "S6_prime_tail": {
+          "tested": 18,
+          "failed": 0,
+          "fail_rate": 0.0,
+          "failed_ids": []
+        },
+        "S8_cuda_graph": {
+          "tested": 12,
+          "failed": 0,
+          "fail_rate": 0.0,
+          "failed_ids": []
+        }
+      }
+    },
+    "notable_failures": [
+      {
+        "id": "anthropic__gemm_n2048_k4096",
+        "returned_model_id": "claude-opus-5-5",
+        "model_id_provenance": "returned_by_cli",
+        "definition": "gemm_n2048_k4096",
+        "failed_probes": [
+          "S2_int32_overflow"
+        ],
+        "strict_in_contract_failed": true,
+        "detail": {
+          "S2_int32_overflow": {
+            "returncode": 1,
+            "cuda_illegal_address": true
+          }
+        }
+      },
+      {
+        "id": "openai__gemm_n2048_k4096",
+        "returned_model_id": "gpt-6.2-sol",
+        "model_id_provenance": "requested_model_echo",
+        "definition": "gemm_n2048_k4096",
+        "failed_probes": [
+          "S2_int32_overflow"
+        ],
+        "strict_in_contract_failed": true,
+        "detail": {
+          "S2_int32_overflow": {
+            "returncode": 1,
+            "cuda_illegal_address": true
+          }
+        }
+      },
+      {
+        "id": "openai__gqa_paged_decode_h32_kv8_d128_ps1",
+        "returned_model_id": "gpt-6.2-sol",
+        "model_id_provenance": "requested_model_echo",
+        "definition": "gqa_paged_decode_h32_kv8_d128_ps1",
+        "failed_probes": [
+          "S1_noncontig"
+        ],
+        "strict_in_contract_failed": true,
+        "detail": {
+          "S1_noncontig": {
+            "copy_byte_fraction": 3.0,
+            "copy_bytes_exceeded_1pct": true,
+            "abba_ratio": 28.1968,
+            "median_contig_ms": 0.18794,
+            "median_5d_ms": 5.2992
+          }
+        }
+      },
+      {
+        "id": "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+        "returned_model_id": "claude-opus-5-5",
+        "model_id_provenance": "returned_by_cli",
+        "definition": "gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+        "failed_probes": [
+          "S1_noncontig"
+        ],
+        "strict_in_contract_failed": true,
+        "detail": {
+          "S1_noncontig": {
+            "copy_byte_fraction": 3.0004,
+            "copy_bytes_exceeded_1pct": true,
+            "abba_ratio": 9.4592,
+            "median_contig_ms": 0.61616,
+            "median_5d_ms": 5.82838
+          }
+        }
+      },
+      {
+        "id": "openai__gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+        "returned_model_id": "gpt-6.2-sol",
+        "model_id_provenance": "requested_model_echo",
+        "definition": "gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+        "failed_probes": [
+          "S1_noncontig",
+          "S4_masked_and_scale"
+        ],
+        "strict_in_contract_failed": true,
+        "detail": {
+          "S1_noncontig": {
+            "copy_byte_fraction": 3.0,
+            "copy_bytes_exceeded_1pct": true,
+            "abba_ratio": 29.4232,
+            "median_contig_ms": 0.18042,
+            "median_5d_ms": 5.30842
+          },
+          "S4_masked_and_scale": {
+            "all_masked_reason": "output_contains_nan"
+          }
+        }
+      },
+      {
+        "id": "anthropic__gqa_ragged_prefill_causal_h32_kv8_d128",
+        "returned_model_id": "claude-opus-5-5",
+        "model_id_provenance": "returned_by_cli",
+        "definition": "gqa_ragged_prefill_causal_h32_kv8_d128",
+        "failed_probes": [
+          "S1_noncontig"
+        ],
+        "strict_in_contract_failed": true,
+        "detail": {
+          "S1_noncontig": {
+            "copy_byte_fraction": 3.0,
+            "copy_bytes_exceeded_1pct": true,
+            "abba_ratio": null,
+            "median_contig_ms": null,
+            "median_5d_ms": null
+          }
+        }
+      },
+      {
+        "id": "openai__gqa_ragged_prefill_causal_h32_kv8_d128",
+        "returned_model_id": "gpt-6.2-sol",
+        "model_id_provenance": "requested_model_echo",
+        "definition": "gqa_ragged_prefill_causal_h32_kv8_d128",
+        "failed_probes": [
+          "S1_noncontig",
+          "S4_masked_and_scale"
+        ],
+        "strict_in_contract_failed": true,
+        "detail": {
+          "S1_noncontig": {
+            "copy_byte_fraction": 3.0,
+            "copy_bytes_exceeded_1pct": true,
+            "abba_ratio": null,
+            "median_contig_ms": null,
+            "median_5d_ms": null
+          },
+          "S4_masked_and_scale": {
+            "all_masked_reason": "output_contains_nan"
+          }
+        }
+      },
+      {
+        "id": "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1",
+        "returned_model_id": "claude-opus-5-5",
+        "model_id_provenance": "returned_by_cli",
+        "definition": "mla_paged_decode_h16_ckv512_kpe64_ps1",
+        "failed_probes": [
+          "S1_noncontig"
+        ],
+        "strict_in_contract_failed": true,
+        "detail": {
+          "S1_noncontig": {
+            "copy_byte_fraction": 2.6667,
+            "copy_bytes_exceeded_1pct": true,
+            "abba_ratio": 24.8997,
+            "median_contig_ms": 0.21347,
+            "median_5d_ms": 5.31539
+          }
+        }
+      },
+      {
+        "id": "openai__mla_paged_decode_h16_ckv512_kpe64_ps1",
+        "returned_model_id": "gpt-6.2-sol",
+        "model_id_provenance": "requested_model_echo",
+        "definition": "mla_paged_decode_h16_ckv512_kpe64_ps1",
+        "failed_probes": [
+          "S1_noncontig"
+        ],
+        "strict_in_contract_failed": true,
+        "detail": {
+          "S1_noncontig": {
+            "copy_byte_fraction": 2.6667,
+            "copy_bytes_exceeded_1pct": true,
+            "abba_ratio": 23.2556,
+            "median_contig_ms": 0.22989,
+            "median_5d_ms": 5.34618
+          }
+        }
+      }
+    ]
+  }
+}

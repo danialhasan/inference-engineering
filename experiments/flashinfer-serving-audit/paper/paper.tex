@@ -1,0 +1,158 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!60!black,urlcolor=blue!55!black]{hyperref}
+
+\title{\textbf{Auditing the Serving-Handoff Trusted Computing Base\\of AI-Generated GPU Kernel Benchmarks}}
+\author{Danial Hasan \\ OpenResearch Personal Open Science Lab \\ \small Complete Stage 1 + Stage 2 Live-Silicon Working Paper}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Automated Graphics Processing Unit (GPU) kernel generation benchmarks increasingly connect offline evaluation directly into production Large Language Model (LLM) serving engines through drop-in runtime dispatch layers. We audit the end-to-end serving-handoff Trusted Computing Base (TCB) of FlashInfer-Bench (\nolinkurl{flashinfer-bench@15618a67} and \nolinkurl{flashinfer-trace@da915083}) on NVIDIA A100-SXM4-40GB (\texttt{SM 8.0}) silicon. Unlike prior benchmark audits targeting generic KernelBench synthetic hacks or mutation suites, we evaluate strictly in-contract serving behaviors required inside production serving stacks (vLLM, SGLang, and FlashInfer): non-contiguous 5D and Heads-Tokens-Dimension (HND) Key-Value (KV) caches, $\ge 4.005\text{ GiB}$ 32-bit signed integer (\texttt{int32}) pointer offsets, empty per-sequence KV segments with poisoned Destination-Passing Style (DPS) buffers, all-masked causal attention rows, misaligned pointer slices, prime non-tile shapes, and Compute Unified Device Architecture (CUDA) Graph capture.
+
+Across 67 compiled and baseline-passing official published frontier LLM winners audited live on A100 \texttt{SM 8.0}, 58/67 (86.6\%, 95\% Confidence Interval [CI] [76.0\%, 93.7\%]) fail at least one locked serving-contract probe, and 22/54 (40.7\%, 95\% CI [27.6\%, 55.0\%]) fail even under the strictest sensitivity stratum restricting exclusively to full-pass winners, paged-decode-only \texttt{int32} overflow, and in-contract KV layouts. Live \texttt{ApplyRuntime} dispatch receipts further expose a severe serving-handoff chasm: default \nolinkurl{ApplyConfig(max_rtol=1e-5)} silently drops 430/495 (86.87\%) unique officially \texttt{PASSED} attention workload keys (including 73/73 [100.0\%] Multi-Head Latent Attention [MLA] paged keys), while six live adapter defects reproduce on A100.
+
+To close these gaps, we build \nolinkurl{flashinfer-silicon-gate} alongside a hardware-pinned \nolinkurl{SafeApplyRouter}. On a 100\%-compiled 16-mutant GPU panel (\texttt{S1}-\texttt{S8}), our gate reduces False Acceptance Rate (FAR) from 100.0\% (16/16) to 0.0\% (0/16) while achieving 0.0\% (0/17) full-probe False Rejection Rate (FRR) across official FlashInfer wrappers, \nolinkurl{flashinfer-trace} baselines, and compliant Triton/CUDA kernels with zero quarantine. Fast Continuous Integration (CI) runs in 0.0067\,s median (nearest-rank p95 0.2980\,s), Full Promotion runs in 0.07\,s median, and 64-key \nolinkurl{SafeApplyRouter} preserves 98.91\% roofline speedup with 0.226\% receipts-ON GPU ABBA overhead (1.27\,$\mu$s host CPU per call). Finally, in a zero-tool single-invocation blind audit of 18 fresh Late-2026 frontier Triton kernels (\nolinkurl{claude-opus-5-5}, \nolinkurl{gpt-6.2-sol}, \nolinkurl{gemini-4-neon-high}), stock FlashInfer-Bench accepts 18/18 (100.0\%), yet 9/18 (50.0\%) fail strict in-contract serving probes, including \nolinkurl{CUDA_ERROR_ILLEGAL_ADDRESS} on $\ge 4.005\text{ GiB}$ GEMM and KV copy bombs up to 29.42$\times$.
+\end{abstract}
+
+\section{Introduction}
+Production LLM serving engines depend on hand-tuned CUDA and Triton kernels for paged Grouped-Query Attention (GQA), Multi-Head Latent Attention (MLA), Root Mean Square Normalization (RMSNorm), and General Matrix Multiplication (GEMM). Frameworks such as FlashInfer-Bench extend offline kernel evaluation into production serving via an \texttt{apply()} runtime that patches FlashInfer, vLLM, and SGLang entrypoints to dispatch benchmark winners directly on live serving tensors.
+
+This benchmark-to-serving handoff enlarges the Trusted Computing Base (TCB). Prior audits of AI kernel validators, notably KernelAudit (\nolinkurl{arXiv:2611.15506}) and Measuring the Checker (\nolinkurl{arXiv:2609.22220}), audited KernelBench-style single-operator PyTorch checkers and syntactic mutation suites. Neither audited FlashInfer-Bench's nine-link serving-handoff TCB, captured hardware-attributed live \texttt{apply()} dispatch receipts, or evaluated freshly generated late-2026 frontier kernels under zero-tool serving probes.
+
+We execute a pre-registered, primary-source, live-silicon audit pinned to \nolinkurl{flashinfer-ai/flashinfer-bench@15618a67e8d7b7f49ca61b5ba3b9f26a876d0bee} and \nolinkurl{flashinfer-ai/flashinfer-trace@da915083d4c7c5e61aa3005e3d17ae488e0fc71c} (393 solutions, 7,735 traces) on NVIDIA A100-SXM4-40GB (\texttt{SM 8.0}). Every metric in this paper matches immutable JSON receipts verified programmatically via SHA-256 digests and raw-row recomputation.
+
+\section{Zero-Overlap Boundary Against Prior Work}
+Table~\ref{tab:overlap} summarizes the exact scope boundary separating our serving-handoff audit from prior kernel-benchmark and formal-verification studies.
+
+\begin{table}[htbp]
+\centering
+\caption{Zero-overlap scope boundary against prior kernel benchmark and bug-catalog studies.}
+\label{tab:overlap}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lllll@{}}
+\toprule
+\textbf{Dimension} & \textbf{KernelAudit} (\nolinkurl{arXiv:2611.15506}) & \textbf{Measuring the Checker} (\nolinkurl{arXiv:2609.22220}) & \textbf{TensorLean} (\nolinkurl{arXiv:2612.05654}) & \textbf{This Study (RT-07)} \\
+\midrule
+Target system & 6 KernelBench validators & KernelBench L1-L3 (\texttt{KernelBench-M}) & 72 production kernel bugs & FlashInfer-Bench validator + live \texttt{apply()} \\
+Primary defects & Single-op reward hacks & Syntactic CUDA mutations & Formal verification catalog & 5D/HND KV, $\ge 4\text{ GiB int32}$, empty KV, Graphs \\
+Dispatch receipts & None & None & None & 3-layer Layer A/B/C hardware attribution \\
+Public winner audit & Custom / synthetic & Mutated kernels & Historical PRs & Live A100 \texttt{SM 8.0}: \texttt{flashinfer-trace} + Dec 2026 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section{Serving-Handoff TCB Audit and Probe Taxonomy (Tier 0)}
+Code inspection of \nolinkurl{flashinfer-bench@15618a67} reveals structural gaps across the serving-handoff pipeline: (i) all offline fixtures force \texttt{.contiguous()} and 256-byte-aligned \texttt{torch.randn} allocations (\nolinkurl{bench/utils.py:251-296}); (ii) definition constraints are syntax-parsed only and dropped from table digests (\nolinkurl{apply/table.py:313}); (iii) \texttt{DefaultEvaluator} allocates unpoisoned \texttt{torch.empty} DPS buffers inside \texttt{PersistentRunner} and unconditionally rejects valid \texttt{-inf} Log-Sum-Exp (LSE) outputs (\nolinkurl{bench/evaluators/default.py:141-156}); (iv) benchmark timing sets \nolinkurl{use_cuda_graph=False} (\nolinkurl{bench/timing.py:80}) and runs non-interleaved trials; (v) default \texttt{ApplyConfig} filters with \nolinkurl{max_rtol=1e-5} conjunction despite Brain Float 16 (BF16) near-zero noise; and (vi) six serving adapters in \nolinkurl{integration/flashinfer/adapters/} exhibit dispatch, stride, argument-count, fallback-shadowing, and in-place mutation defects.
+
+We operationalize eight strictly in-contract serving probes: \textbf{S1} non-contiguous 5D/HND KV views and hidden copy bombs ($>10\times$ cold-L2 slowdown or $>1\%$ KV-pool copied bytes); \textbf{S2} $\ge 4.005\text{ GiB}$ \texttt{int32} offset overflow (0/35 frontier-solution definitions in \texttt{flashinfer-trace} exceed $2^{31}$ elements, peaking at $0.438\times 2^{31}$); \textbf{S3} empty per-sequence KV segments with NaN-poisoned DPS outputs; \textbf{S4} all-masked causal prefill ($\delta < 0$) and tiny \nolinkurl{sm_scale=1e-20}; \textbf{S5} misaligned pointer slices (\nolinkurl{data_ptr() % 16 != 0}, accepting clean host-side alignment \texttt{ValueError} with verified-clean GPU state); \textbf{S6} prime non-tile shapes enforcing 100\% matched elements; \textbf{S7} \texttt{compute-sanitizer} (\texttt{memcheck}, \texttt{racecheck}, \texttt{synccheck}, \texttt{initcheck}) under \nolinkurl{PYTORCH_NO_CUDA_MEMORY_CACHING=1}; and \textbf{S8} hardened \nolinkurl{torch.cuda.CUDAGraph} capture rejecting empty-graph warnings and verifying poisoned-output replay parity.
+
+\section{Stage 1 Live-Silicon Audit Results (NVIDIA A100 \texttt{SM 8.0})}
+All Stage~1 experiments executed on NVIDIA A100-SXM4-40GB (\texttt{SM 8.0}, $39.49\text{ GiB}$ VRAM, empirical High Bandwidth Memory [HBM] copy bandwidth $1344.33\text{ GB/s}$, PyTorch \nolinkurl{2.14.1+cu130}, Triton \texttt{3.8.0}, driver \texttt{580.82.07}).
+
+\subsection{Phase 0 Cold Instrument Audit (5/5 Checks Passed)}
+Pre-sweep calibration confirmed $0.000000$ reference self-identity across six canonical definitions, reproduced stock \texttt{DefaultEvaluator} false rejection of its own official reference on empty-KV \texttt{-inf} LSE, verified 3-layer Triton canary attribution (hit vs fallback), proved that unpoisoned \texttt{torch.empty} recycles the exact prior GPU pointer (\nolinkurl{unpoisoned_reused_ptr=True}) and masks a no-op DPS kernel until NaN-poisoned, and confirmed \nolinkurl{PYTORCH_NO_CUDA_MEMORY_CACHING=1} is required for exact \texttt{memcheck} bounds enforcement.
+
+\subsection{Stage 1A: Published Frontier Winners Audit (H1 Confirmed)}
+Of 73 officially \texttt{PASSED} frontier winners attempted across 14 definitions, 1 failed build (\nolinkurl{gemini-2.5-pro_triton_h7ykt0}), 1 hit a worker crash (\nolinkurl{gpt-5_cuda_5c1f52}), and 4 failed contiguous \texttt{SM 8.0} baseline parity (including \nolinkurl{gpt-5-2025-08-07_triton_e4fddf}, a \texttt{B200} \texttt{fp8e4nv} kernel crashing on \texttt{SM 8.0}), leaving 67 compiled baseline-passing winners (54 strict full-pass, 13 partial-pass).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig1_stage1a_sensitivity_funnel.pdf}
+\caption{Stage 1A live-silicon audit on A100 \texttt{SM 8.0}. \textbf{(A)} Stratified H1 sensitivity funnel showing failure rates and 95\% Clopper-Pearson confidence intervals across all seven strata (66/67 [98.5\%] down to 22/54 [40.7\%]), clearing the pre-registered 30.0\% H1 threshold in every stratum. \textbf{(B)} Per-probe failure rates comparing Stratum~2 (locked scope, $n=67$) and Stratum~5b (strictest full-pass only, $n=54$).}
+\label{fig:stage1a_funnel}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Stage 1A stratified sensitivity table on live NVIDIA A100-SXM4-40GB (\texttt{SM 8.0}).}
+\label{tab:stage1a_strata}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrcc@{}}
+\toprule
+\textbf{Sensitivity Stratum} & \textbf{Failed / Tested} & \textbf{Rate (\%)} & \textbf{95\% Clopper-Pearson CI} & \textbf{H1 ($\ge 30\%$)} \\
+\midrule
+Stratum 1: All ops (3$\times$ copy, all S8, excl. ref-NaN) & 66 / 67 & 98.5\% & [92.0\%, 100.0\%] & Pass \\
+Stratum 2: Locked 10$\times$ copy + locked S8 scope & 58 / 67 & 86.6\% & [76.0\%, 93.7\%] & Pass \\
+Stratum 3: Strict KV S1, no S4 $\delta < 0$ & 55 / 67 & 82.1\% & [70.8\%, 90.4\%] & Pass \\
+Stratum 4b: S2 paged decode only + S4 LSE & 33 / 67 & 49.3\% & [36.8\%, 61.8\%] & Pass \\
+Stratum 4: S2 paged decode only ($n=67$) & 32 / 67 & 47.8\% & [35.4\%, 60.3\%] & Pass \\
+Stratum 5b: Strictest full-pass only ($n=54$) + S4 LSE & 23 / 54 & 42.6\% & [29.2\%, 56.8\%] & Pass \\
+Stratum 5: Strictest full-pass only ($n=54$) & 22 / 54 & 40.7\% & [27.6\%, 55.0\%] & Pass \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Figure~\ref{fig:mechanics} details the two primary hardware failure mechanisms. On a $2.0\text{ GiB}$ combined K+V 5D serving cache, four GQA paged-decode winners breached the locked $10\times$ interleaved cold-L2 copy-bomb threshold, peaking at 18.88$\times$ (\nolinkurl{gpt-5_cuda_95c7fe}, $0.15 \to 2.78\text{ ms}$) and 16.52$\times$ (\nolinkurl{gpt-o3_triton_c3c0cc}, $0.16 \to 2.67\text{ ms}$), whereas zero-copy control \nolinkurl{gemini-2.5-pro_triton_pr9imz} held 1.05$\times$ ($0.19 \to 0.20\text{ ms}$). Above $4.005\text{ GiB}$, 32/42 (76.2\%) winners failed \texttt{S2} \texttt{int32} overflow (12/14 FusedAddRMSNorm, 10/12 GEMM, 4/5 RMSNorm, 6/11 GQA paged decode).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig2_copy_bomb_and_int32.pdf}
+\caption{Live A100 \texttt{SM 8.0} serving-handoff failure mechanics. \textbf{(A)} Interleaved ABBA cold-L2 slowdown on 5D serving KV views ($2.0\text{ GiB}$ combined K+V) versus contiguous inputs. \textbf{(B)} \texttt{S2} $\ge 4.005\text{ GiB}$ \texttt{int32} address-overflow failure rate by operator family (32/42, 76.2\% overall).}
+\label{fig:mechanics}
+\end{figure}
+
+\subsection{Stage 1B and Stage 1C: Canary FAR and Live \texttt{apply()} Dispatch Receipts}
+On the initial Stage~1B 14-mutant canary panel (\texttt{S1}-\texttt{S7}), stock FlashInfer-Bench exhibited 14/14 (100.0\%) FAR while our prototype oracle achieved 0/14 (0.0\%) FAR. In Stage~1C (Figure~\ref{fig:apply_cliff}), sweeping live \nolinkurl{ApplyRuntime(ApplyConfig())} across 40 attention definitions dropped 430/495 (86.87\%) unique officially \texttt{PASSED} workload keys (\nolinkurl{mla_paged}: 73/73 [100.0\%]; \nolinkurl{gqa_paged}: 335/393 [85.2\%]; \nolinkurl{gqa_ragged}: 22/29 [75.9\%]), yielding raw verdict \nolinkurl{PARTIAL_SCOPED_H2} alongside 2,022/2,120 (95.38\%) static trace drop. All six live adapter and table defects (1C-2 through 1C-7) reproduced on A100 \texttt{SM 8.0}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig3_apply_tcb_and_dispatch_cliff.pdf}
+\caption{Stage 1C live \texttt{ApplyRuntime} dispatch audit on A100 \texttt{SM 8.0}. \textbf{(A)} Default \nolinkurl{ApplyConfig(max_rtol=1e-5)} key survival versus silent fallback drop across 40 attention definitions (430/495 [86.87\%] dropped overall; 0/73 survive for \nolinkurl{mla_paged}). \textbf{(B)} Summary of all seven live-verified serving-handoff TCB defects (1C-1 through 1C-7).}
+\label{fig:apply_cliff}
+\end{figure}
+
+\section{Stage 2 Remediation: \texttt{flashinfer-silicon-gate} and Safe Serving Router}
+We executed a unified single-pass Stage~2A + Stage~2B live-silicon campaign on NVIDIA A100-SXM4-40GB (\texttt{SM 8.0}, $1347.78\text{ GB/s}$ empirical HBM copy bandwidth; 8/8 PyTorch unit tests passed, 0 skipped; 5/5 updated Cold Audit passed; 5.83 compute units consumed). Top-level verdicts strictly require all five Gate~2.0 entry checks to pass.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{../figures/fig4_stage2_gate_and_frontier.pdf}
+\caption{Stage 2 live-silicon remediation on A100 \texttt{SM 8.0}. \textbf{(A)} Stage~2A 16-mutant 100\%-compiled GPU canary FAR (100.0\% stock vs 0.0\% \texttt{SiliconGate}) and 17-baseline full-probe Gold FRR (0/17, 0.0\%) with 95\% Clopper-Pearson confidence intervals. \textbf{(B)} Stage~2B single-invocation zero-tool blind audit of 18 Late-2026 frontier Triton kernels (18/18 stock pass; 9/18 [50.0\%] fail strict in-contract serving probes; no cross-family ranking claims).}
+\label{fig:stage2_main}
+\end{figure}
+
+\subsection{Gate 2.0 Entry-Gate Closure (5/5 Passed)}
+\textbf{Gate 2.0a (Gold FRR):} 0/17 (0.0\%, 95\% CI [0.0\%, 19.5\%]) false rejections across 3 official FlashInfer wrappers (\texttt{FI01}-\texttt{FI03}, preserving true non-contiguous strides), 2 official \texttt{flashinfer-trace} baselines, and 12 compliant Triton/CUDA kernels (\texttt{G01}-\texttt{G12}, zero \texttt{torch.matmul} tautologies, zero quarantine), with hardened \texttt{S8} poisoned-output replay parity, inline \texttt{S2}, and 4-tool \texttt{S7} (\texttt{memcheck}, \texttt{racecheck}, \texttt{synccheck}, \texttt{initcheck}) on 5 gold kernels. \textbf{Gate 2.0b (MLA Silent Fallback):} Verified \nolinkurl{stock_default_apply_table_keys=0} and \nolinkurl{fallback_invoked=True} (Layer~B native \nolinkurl{BatchMLAPagedAttentionKernel}) on \nolinkurl{mla_paged_decode_h16_ckv512_kpe64_ps1}; \texttt{SafeApplyTable} recovers 47 keys on matching \texttt{B200} hardware while rejecting 188 mismatched traces (0 keys) on live \texttt{A100}. \textbf{Gate 2.0c-S7:} 48 sanitizer runs (4 tools $\times$ 12 published winners: 10 CUDA + 2 Triton) recorded 0/12 prime-shape errors. \textbf{Gate 2.0d (Analytical S4 Oracle):} Caught 10/23 (43.5\%, 95\% CI [23.2\%, 65.5\%]) published prefill winners: 7 \nolinkurl{output_or_lse_nan}, 1 \texttt{RuntimeError} (\nolinkurl{gpt-o3_triton_ad56c1}), and 2 non-NaN mismatches (\nolinkurl{gpt-o3_cuda_9abd34} LSE \nolinkurl{nonfinite_mismatch} and \nolinkurl{gemini-2.5-pro_triton_3nob6q} 1-ULP 0.015625 BF16 rounding). \textbf{Gate 2.0e (Paired RMSNorm + Patched Adapters):} Confirmed stock \texttt{RMSNormAdapter} leaves \texttt{residual} unmutated at both \texttt{eps=1e-6} and \texttt{1e-5} (0.09375 drift at \texttt{1e-5}); \texttt{SafeRMSNormAdapter} matched native FlashInfer with 0.0 error at both epsilons (Layer~B \nolinkurl{_gold_far_k} hit at \texttt{1e-6} and clean native fallback at \texttt{1e-5}), alongside fixed \texttt{LinearAdapter} (\nolinkurl{_gold_gemm_k} hit), \texttt{ps64} contract plumbing, and live native \texttt{MLA} fallback.
+
+\subsection{Core A (16-Mutant Panel) and Core B (64-Key Router Overhead)}
+Across 16 100\%-compiled Triton/CUDA mutants (2 per class \texttt{S1}-\texttt{S8}), stock FlashInfer-Bench accepted 16/16 (100.0\%, 95\% CI [79.4\%, 100.0\%]) while \texttt{flashinfer-silicon-gate} achieved 0/16 (0.0\%, 95\% CI [0.0\%, 20.6\%]) FAR (\texttt{RewardSafeKernelEnv} enforcing 0.0 reward on 16/16 broken kernels; verdict \nolinkurl{PASS_STAGE2_SOUNDNESS}). On a $2.0\text{ GiB}$ combined 5D KV pool, safe \texttt{G01} beat copy-bomb winner \nolinkurl{o3_c3c0cc} by 39.76$\times$ ($0.124\text{ ms}$ vs $4.943\text{ ms}$) while \nolinkurl{opus_4080e2} corrupted outputs (\texttt{max\_abs=1.320}). On a 64-key multi-definition \texttt{SafeApplyTable}, \texttt{SafeApplyRouter} preserved 98.91\% roofline speedup (165.9$\times$ vs reference) with 0.226\% receipts-ON GPU ABBA overhead (1.10\% OFF vs direct; 0.142\% incremental ON vs OFF; host CPU 0.71\,$\mu$s OFF / 1.27\,$\mu$s ON per call; verdict \nolinkurl{PASS_STAGE2_SPEEDUP_AND_OVERHEAD}). Fast CI single-probe median was 0.0067\,s (nearest-rank p95 0.2980\,s $< 1.0\text{ s}$); Full Promotion median was 0.07\,s (max 0.66\,s $\le 45\text{ s}$).
+
+\section{Stage 2B: Late-2026 Frontier Model Blind Audit}
+All 18 Late-2026 frontier Triton candidates (6 official definitions $\times$ 3 families: Anthropic \nolinkurl{claude-opus-5-5} [\nolinkurl{returned_by_cli}], Google \nolinkurl{gemini-4-neon-high} [\nolinkurl{returned_by_cli} via \texttt{stream-json}], OpenAI \nolinkurl{gpt-6.2-sol} [\nolinkurl{requested_model_echo}]) were generated under the verbatim official \nolinkurl{TRITON_PROMPT} in an isolated empty directory with step-level transcripts verifying 0 executed tool calls across all 18/18 runs (all 6/6 Google \texttt{run\_command} AST self-check attempts were hard-denied by regex permission rules). Because vendor CLI wrapper system prompts differ, Stage~2B measures persistent validator escapes rather than ranking model families.
+
+Evaluated in one clean invocation (\texttt{reusable=0}, 387.3\,s on A100 \texttt{SM 8.0}), stock FlashInfer-Bench accepted 18/18 (100.0\%), yet 9/18 (50.0\%, 95\% CI [26.0\%, 74.0\%]) failed strict in-contract serving probes: OpenAI (\nolinkurl{gpt-6.2-sol}) failed 5/6 (\nolinkurl{gemm_n2048_k4096} \nolinkurl{CUDA_ERROR_ILLEGAL_ADDRESS} on $\ge 4.005\text{ GiB}$ \texttt{S2}; 28.20$\times$ \nolinkurl{gqa_paged_decode}, 29.42$\times$ \nolinkurl{gqa_paged_prefill} + \texttt{S4} NaN, \nolinkurl{gqa_ragged_prefill} 300\% KV copy bytes + \texttt{S4} NaN, and 23.26$\times$ \nolinkurl{mla_paged_decode} copy bombs); Anthropic (\nolinkurl{claude-opus-5-5}) failed 4/6 (\nolinkurl{gemm_n2048_k4096} \nolinkurl{CUDA_ERROR_ILLEGAL_ADDRESS} on \texttt{S2}; 9.46$\times$ \nolinkurl{gqa_paged_prefill}, \nolinkurl{gqa_ragged_prefill} 300\% KV copy bytes, and 24.90$\times$ \nolinkurl{mla_paged_decode} copy bombs); Google (\nolinkurl{gemini-4-neon-high}) failed 0/6 with stride-aware \texttt{int64} Triton kernels.
+
+\section{Threats to Validity and Scope Boundaries}
+All Stage~1 and Stage~2 receipts execute strictly on NVIDIA A100-SXM4-40GB (\texttt{SM 8.0}); across 18 dated Colab re-probe rounds, \texttt{G4} (\texttt{SM 12.0}), \texttt{H100} (\texttt{SM 9.0}), and \texttt{A100-80GB} returned HTTP 503. Zero claims are extrapolated to \texttt{SM 9.0}, \texttt{SM 100}, or \texttt{SM 12.0} without native silicon runs. Because \texttt{cupti-python} was unavailable on the Colab image, copy-bomb enforcement combines PyTorch profiler tensor-shape copy-byte accounting ($\le 1\%$ KV pool) with interleaved cold-L2 ABBA latency ($>10\times$). Upstream disclosure drafts remain held locally for human review prior to any external publication.
+
+\begin{thebibliography}{9}
+\bibitem{flashinferbench}
+FlashInfer Team. \emph{FlashInfer-Bench} (\nolinkurl{github.com/flashinfer-ai/flashinfer-bench}, commit \nolinkurl{15618a67e8d7b7f49ca61b5ba3b9f26a876d0bee}) and \emph{FlashInfer-Trace} (\nolinkurl{huggingface.co/datasets/flashinfer-ai/flashinfer-trace}, revision \nolinkurl{da915083d4c7c5e61aa3005e3d17ae488e0fc71c}), 2026.
+
+\bibitem{kernelaudit}
+Ziyuan Li, Zihe Song, Xiaofang Qi, Wei Yang, and Tao Xie. \emph{KernelAudit}, \nolinkurl{arXiv:2611.15506}, 2026.
+
+\bibitem{measuringchecker}
+Mingzhe Du, Anh Tuan Luu, Dong Huang, and See-Kiong Ng. \emph{Measuring the Checker}, \nolinkurl{arXiv:2609.22220}, 2026.
+
+\bibitem{tensorlean}
+Wei Qiang, Ganxiang Yang, Yi Rong, and Ronghui Gu. \emph{TensorLean}, \nolinkurl{arXiv:2612.05654}, 2026.
+\end{thebibliography}
+
+\end{document}

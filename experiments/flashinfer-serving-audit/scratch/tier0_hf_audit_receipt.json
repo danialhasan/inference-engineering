@@ -1,0 +1,92 @@
+{
+  "flashinfer_bench_git_sha": "15618a67e8d7b7f49ca61b5ba3b9f26a876d0bee",
+  "flashinfer_main_git_sha": "203038c30d04fda56e9f895925803e52c17512d1",
+  "hf_flashinfer_trace_sha": "da915083d4c7c5e61aa3005e3d17ae488e0fc71c",
+  "hf_flashinfer_trace_last_modified": "2026-06-09T17:53:00.000Z",
+  "hf_mlsys26_contest_sha": "5e832ce88dd1013032b22a0e942979d7d2769cc3",
+  "hf_mlsys26_contest_last_modified": "2026-04-06T16:59:43.000Z",
+  "corpus_trace_audit": {
+    "total_trace_files": 196,
+    "total_traces": 7735,
+    "hardware_counts": {
+      "NVIDIA B200": 7562,
+      "NVIDIA GB200": 173
+    },
+    "status_counts": {
+      "PASSED": 5474,
+      "COMPILE_ERROR": 1262,
+      "RUNTIME_ERROR": 533,
+      "INCORRECT_NUMERICAL": 418,
+      "TIMEOUT": 48
+    },
+    "apply_default_filter_survival_atol1e2_rtol1e5": {
+      "overall_passed_surviving": 2731,
+      "overall_passed_total": 5474,
+      "attention_passed_surviving": 98,
+      "attention_passed_total": 2120,
+      "by_op_type": {
+        "gemm": {
+          "passed": 2529,
+          "survive_default": 2335,
+          "survive_1e2_1e2": 2342
+        },
+        "gqa_paged": {
+          "passed": 1438,
+          "survive_default": 70,
+          "survive_1e2_1e2": 343
+        },
+        "gqa_ragged": {
+          "passed": 286,
+          "survive_default": 27,
+          "survive_1e2_1e2": 64
+        },
+        "mla_paged": {
+          "passed": 376,
+          "survive_default": 0,
+          "survive_1e2_1e2": 40
+        },
+        "mla_ragged": {
+          "passed": 20,
+          "survive_default": 1,
+          "survive_1e2_1e2": 2
+        },
+        "moe": {
+          "passed": 76,
+          "survive_default": 21,
+          "survive_1e2_1e2": 28
+        },
+        "rmsnorm": {
+          "passed": 669,
+          "survive_default": 247,
+          "survive_1e2_1e2": 415
+        },
+        "sampling": {
+          "passed": 80,
+          "survive_default": 30,
+          "survive_1e2_1e2": 30
+        }
+      }
+    },
+    "distinct_solutions_with_passed": {
+      "full_pass": 224,
+      "partial_pass_with_failures": 22
+    },
+    "total_solution_files": 393,
+    "definitions_total": 190,
+    "definitions_with_frontier_solutions": 35,
+    "workload_files_total": 111,
+    "workloads_total": 3267,
+    "tensors_ge_2pow31_across_all_workloads": 14,
+    "tensors_ge_2pow31_in_frontier_solution_defs": 0,
+    "max_numel_in_frontier_solution_defs": 939524096
+  },
+  "frontier_static_scan_208_solutions": {
+    "total_scanned_target_6_ops": 208,
+    "dps_true_count": 0,
+    "cuda_solutions_using_stride": "0/104",
+    "gqa_paged_triton_using_int64": "2/16",
+    "gqa_paged_triton_using_stride": "10/16",
+    "rmsnorm_triton_using_int64": "0/36",
+    "gemm_triton_using_int64": "0/32"
+  }
+}

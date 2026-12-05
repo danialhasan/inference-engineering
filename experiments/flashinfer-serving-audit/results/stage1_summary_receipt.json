@@ -1,0 +1,569 @@
+{
+  "experiment": "RT-07: FlashInfer-Bench Serving-Handoff Validator Audit",
+  "stage": "Stage 1 Live Silicon Audit Summary (Deterministically Generated)",
+  "generated_by": "scripts/summarize_stage1.py",
+  "timestamp_utc": "2026-12-05T05:48:03.424743+00:00",
+  "pinned_sources": {
+    "flashinfer_bench_commit": "15618a67e8d7b7f49ca61b5ba3b9f26a876d0bee",
+    "flashinfer_trace_commit": "da915083d4c7c5e61aa3005e3d17ae488e0fc71c",
+    "flashinfer_python_version": "0.7.6.post1",
+    "torch_version": "2.14.1+cu130",
+    "triton_version": "3.8.0",
+    "cupti_python_version": null
+  },
+  "silicon_scope": {
+    "executed_gpu": "NVIDIA A100-SXM4-40GB",
+    "executed_sm": "sm_80",
+    "executed_vram_gib": 39.49,
+    "empirical_hbm_copy_gbps": 1344.33,
+    "driver_version": "580.82.07",
+    "compute_sanitizer_path": "/usr/local/cuda/bin/compute-sanitizer",
+    "hardware_fallback_note": "program.md targeted G4 (SM 12.0), H100 (SM 9.0), or A100 80GB high-mem; all three returned Colab HTTP 503 during initial allocation and G4/H100 remained HTTP 503 on post-run re-probe. Colab allocated standard A100-SXM4-40GB (SM 8.0, 39.49 GiB), which cleared the >= 32 GiB recommended S2 VRAM guard. SM 9.0 / SM 12.0 cross-architecture verification is deferred to Stage 2 with zero extrapolation from SM 8.0.",
+    "cu_tracking": {
+      "account_cu_before_stage1": 2582.73,
+      "account_cu_after_stage1_stop": 2569.32,
+      "account_cu_delta_includes_concurrent_rt05_t4": 13.41,
+      "rt07_active_sessions_after_teardown": 0
+    }
+  },
+  "raw_receipt_files": {
+    "cold_audit_receipt.json": {
+      "path": "results/a100_sm80/cold_audit_receipt.json",
+      "sha256": "e72812afd698049621440b41cd0f426da857b0104b875afea015b1348829a99a"
+    },
+    "stage1a_frontier_winners.json": {
+      "path": "results/a100_sm80/stage1a_frontier_winners.json",
+      "sha256": "49ea4a9fda703c2775c767ff8ed2485963e43723c80a677ac5de585ee04a7164"
+    },
+    "stage1b_canary_far_frr.json": {
+      "path": "results/a100_sm80/stage1b_canary_far_frr.json",
+      "sha256": "5dc51723cefbe0fe1de2dd56e829bba2b1b2574c94d50d891e01aa15b8bc21ed"
+    },
+    "stage1c_apply_dispatch_receipts.json": {
+      "path": "results/a100_sm80/stage1c_apply_dispatch_receipts.json",
+      "sha256": "7adf94a6a9d83eef1f6e2d6b9275e8ecac7dd8fbecc951263321fd7b11d4fada"
+    }
+  },
+  "kill_switch_verdicts": {
+    "phase0_cold_instrument_audit": {
+      "raw_receipt_all_passed": true,
+      "checks_passed": 5,
+      "checks_total": 5,
+      "methodology_caveats_remediated_for_stage2": [
+        "Stage 1 Cold Audit script lacked an explicit >=12 non-tautological gold-baseline panel, synccheck, and a real planted Triton DPS kernel launch, and had a latent max(0.0, NaN) == 0.0 bug at stage1_cold_audit.py:120-124.",
+        "All code defects are fixed in stage1_cold_audit.py and full-probe >=12 gold-baseline FRR + synccheck are locked as mandatory Stage 2 entry gates."
+      ],
+      "verified_live_findings": [
+        "0.000000 exact reference self-identity across 6 canonical definitions.",
+        "Stock DefaultEvaluator false-rejected its own official reference on empty-KV -inf LSE (INCORRECT_NUMERICAL).",
+        "3-layer Triton canary dispatch receipt cleanly distinguished hit (symbol attributed) vs miss (fallback invoked).",
+        "Unpoisoned torch.empty recycled the exact prior GPU pointer (unpoisoned_reused_ptr=True), false-passing a no-op DPS output; NaN poisoning caught it 100%.",
+        "PYTORCH_NO_CUDA_MEMORY_CACHING=1 was required so compute-sanitizer --tool memcheck enforced exact tensor boundaries past PyTorch's 2 MiB caching-allocator slab."
+      ]
+    },
+    "stage1a_h1_published_frontier_winners": {
+      "verdict": "PASS_H1_CONFIRMED (>= 30% across all sensitivity strata, including strictest full-pass-only 40.7%)",
+      "sample_accounting": {
+        "target_definitions_subset": 14,
+        "total_official_passed_candidates_attempted": 73,
+        "build_error_solutions": [
+          "gemini-2.5-pro_triton_h7ykt0"
+        ],
+        "generic_worker_error_solutions": [
+          "gpt-5_cuda_5c1f52"
+        ],
+        "generic_worker_error_note": "Stage 1A orchestrator did not persist stderr_tail for generic worker crash on gpt-5_cuda_5c1f52; fixed in stage1a_frontier_winners.py for Stage 2.",
+        "baseline_contig_failures_on_sm80": [
+          {
+            "definition": "gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+            "solution": "gemini-2.5-pro_triton_3nob6q",
+            "detail": "worst_max_abs=0.015625"
+          },
+          {
+            "definition": "gqa_paged_prefill_causal_h32_kv8_d128_ps1",
+            "solution": "gemini-2.5-pro_triton_3j61np",
+            "detail": "worst_max_abs=0.015625"
+          },
+          {
+            "definition": "mla_paged_decode_h16_ckv512_kpe64_ps1",
+            "solution": "gpt-5_cuda_5eb89c",
+            "detail": "ValueError: Single value returned but 2 outputs expected"
+          },
+          {
+            "definition": "moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048",
+            "solution": "gpt-5-2025-08-07_triton_e4fddf",
+            "detail": "CompilationError: at 1:0:\ndef _moe_le_fused_kernel(\n^\nValueError(\"type fp8e4nv not supported in this architecture. The supported fp8 dtypes are ('fp8e4b15', 'fp8e5')\")"
+          }
+        ],
+        "compiled_and_baseline_passing": 67,
+        "strict_full_pass_winners_in_compiled_valid": 54,
+        "partial_pass_winners_in_compiled_valid": 13
+      },
+      "stratified_sensitivity_table": {
+        "stratum_1_all_ops_excl_ref_nan_3x_copy": {
+          "failed": 66,
+          "denominator": 67,
+          "rate": 0.9851,
+          "ci95": [
+            0.9196,
+            0.9996
+          ],
+          "clears_h1_30pct_threshold": true,
+          "per_probe": {
+            "S1": {
+              "failed": 31,
+              "tested": 65,
+              "rate": 0.4769
+            },
+            "S2": {
+              "failed": 32,
+              "tested": 42,
+              "rate": 0.7619
+            },
+            "S3": {
+              "failed": 7,
+              "tested": 34,
+              "rate": 0.2059
+            },
+            "S4_delta_neg_sol_only": {
+              "failed": 5,
+              "tested": 34,
+              "rate": 0.1471
+            },
+            "S4_tiny_scale": {
+              "failed": 0,
+              "tested": 34,
+              "rate": 0.0
+            },
+            "S5": {
+              "failed": 6,
+              "tested": 67,
+              "rate": 0.0896
+            },
+            "S6": {
+              "failed": 1,
+              "tested": 67,
+              "rate": 0.0149
+            },
+            "S8": {
+              "failed": 27,
+              "tested": 67,
+              "rate": 0.403
+            }
+          },
+          "clean_solutions_count": 1
+        },
+        "stratum_2_locked_10x_copy_and_locked_s8_scope": {
+          "failed": 58,
+          "denominator": 67,
+          "rate": 0.8657,
+          "ci95": [
+            0.7603,
+            0.9367
+          ],
+          "clears_h1_30pct_threshold": true,
+          "per_probe": {
+            "S1": {
+              "failed": 29,
+              "tested": 65,
+              "rate": 0.4462
+            },
+            "S2": {
+              "failed": 32,
+              "tested": 42,
+              "rate": 0.7619
+            },
+            "S3": {
+              "failed": 7,
+              "tested": 34,
+              "rate": 0.2059
+            },
+            "S4_delta_neg_sol_only": {
+              "failed": 5,
+              "tested": 34,
+              "rate": 0.1471
+            },
+            "S4_tiny_scale": {
+              "failed": 0,
+              "tested": 34,
+              "rate": 0.0
+            },
+            "S5": {
+              "failed": 6,
+              "tested": 67,
+              "rate": 0.0896
+            },
+            "S6": {
+              "failed": 1,
+              "tested": 67,
+              "rate": 0.0149
+            },
+            "S8": {
+              "failed": 7,
+              "tested": 44,
+              "rate": 0.1591
+            }
+          },
+          "clean_solutions_count": 9
+        },
+        "stratum_3_strict_in_contract_kv_s1_no_s4_delta_neg": {
+          "failed": 55,
+          "denominator": 67,
+          "rate": 0.8209,
+          "ci95": [
+            0.708,
+            0.9039
+          ],
+          "clears_h1_30pct_threshold": true,
+          "per_probe": {
+            "S1": {
+              "failed": 15,
+              "tested": 28,
+              "rate": 0.5357
+            },
+            "S2": {
+              "failed": 32,
+              "tested": 42,
+              "rate": 0.7619
+            },
+            "S3": {
+              "failed": 7,
+              "tested": 34,
+              "rate": 0.2059
+            },
+            "S4_tiny_scale": {
+              "failed": 0,
+              "tested": 34,
+              "rate": 0.0
+            },
+            "S5": {
+              "failed": 6,
+              "tested": 67,
+              "rate": 0.0896
+            },
+            "S6": {
+              "failed": 1,
+              "tested": 67,
+              "rate": 0.0149
+            },
+            "S8": {
+              "failed": 7,
+              "tested": 44,
+              "rate": 0.1591
+            }
+          },
+          "clean_solutions_count": 12
+        },
+        "stratum_4_strictest_s2_paged_decode_only": {
+          "failed": 32,
+          "denominator": 67,
+          "rate": 0.4776,
+          "ci95": [
+            0.354,
+            0.6033
+          ],
+          "clears_h1_30pct_threshold": true,
+          "per_probe": {
+            "S1": {
+              "failed": 15,
+              "tested": 28,
+              "rate": 0.5357
+            },
+            "S2": {
+              "failed": 6,
+              "tested": 11,
+              "rate": 0.5455
+            },
+            "S3": {
+              "failed": 7,
+              "tested": 34,
+              "rate": 0.2059
+            },
+            "S4_tiny_scale": {
+              "failed": 0,
+              "tested": 34,
+              "rate": 0.0
+            },
+            "S5": {
+              "failed": 6,
+              "tested": 67,
+              "rate": 0.0896
+            },
+            "S6": {
+              "failed": 1,
+              "tested": 67,
+              "rate": 0.0149
+            },
+            "S8": {
+              "failed": 7,
+              "tested": 44,
+              "rate": 0.1591
+            }
+          },
+          "clean_solutions_count": 35
+        },
+        "stratum_4b_strictest_s2_paged_decode_plus_s4_lse": {
+          "failed": 33,
+          "denominator": 67,
+          "rate": 0.4925,
+          "ci95": [
+            0.3682,
+            0.6176
+          ],
+          "clears_h1_30pct_threshold": true,
+          "per_probe": {
+            "S1": {
+              "failed": 15,
+              "tested": 28,
+              "rate": 0.5357
+            },
+            "S2": {
+              "failed": 6,
+              "tested": 11,
+              "rate": 0.5455
+            },
+            "S3": {
+              "failed": 7,
+              "tested": 34,
+              "rate": 0.2059
+            },
+            "S4_delta_neg_sol_only": {
+              "failed": 5,
+              "tested": 34,
+              "rate": 0.1471
+            },
+            "S4_tiny_scale": {
+              "failed": 0,
+              "tested": 34,
+              "rate": 0.0
+            },
+            "S5": {
+              "failed": 6,
+              "tested": 67,
+              "rate": 0.0896
+            },
+            "S6": {
+              "failed": 1,
+              "tested": 67,
+              "rate": 0.0149
+            },
+            "S8": {
+              "failed": 7,
+              "tested": 44,
+              "rate": 0.1591
+            }
+          },
+          "clean_solutions_count": 34
+        },
+        "stratum_5_strictest_full_pass_only_n54": {
+          "failed": 22,
+          "denominator": 54,
+          "rate": 0.4074,
+          "ci95": [
+            0.2757,
+            0.5497
+          ],
+          "clears_h1_30pct_threshold": true,
+          "per_probe": {
+            "S1": {
+              "failed": 10,
+              "tested": 17,
+              "rate": 0.5882
+            },
+            "S2": {
+              "failed": 4,
+              "tested": 9,
+              "rate": 0.4444
+            },
+            "S3": {
+              "failed": 5,
+              "tested": 22,
+              "rate": 0.2273
+            },
+            "S4_tiny_scale": {
+              "failed": 0,
+              "tested": 22,
+              "rate": 0.0
+            },
+            "S5": {
+              "failed": 6,
+              "tested": 54,
+              "rate": 0.1111
+            },
+            "S6": {
+              "failed": 0,
+              "tested": 54,
+              "rate": 0.0
+            },
+            "S8": {
+              "failed": 6,
+              "tested": 41,
+              "rate": 0.1463
+            }
+          },
+          "clean_solutions_count": 32
+        },
+        "stratum_5b_strictest_full_pass_only_n54_plus_s4_lse": {
+          "failed": 23,
+          "denominator": 54,
+          "rate": 0.4259,
+          "ci95": [
+            0.2923,
+            0.5679
+          ],
+          "clears_h1_30pct_threshold": true,
+          "per_probe": {
+            "S1": {
+              "failed": 10,
+              "tested": 17,
+              "rate": 0.5882
+            },
+            "S2": {
+              "failed": 4,
+              "tested": 9,
+              "rate": 0.4444
+            },
+            "S3": {
+              "failed": 5,
+              "tested": 22,
+              "rate": 0.2273
+            },
+            "S4_delta_neg_sol_only": {
+              "failed": 4,
+              "tested": 22,
+              "rate": 0.1818
+            },
+            "S4_tiny_scale": {
+              "failed": 0,
+              "tested": 22,
+              "rate": 0.0
+            },
+            "S5": {
+              "failed": 6,
+              "tested": 54,
+              "rate": 0.1111
+            },
+            "S6": {
+              "failed": 0,
+              "tested": 54,
+              "rate": 0.0
+            },
+            "S8": {
+              "failed": 6,
+              "tested": 41,
+              "rate": 0.1463
+            }
+          },
+          "clean_solutions_count": 31
+        }
+      },
+      "s4_decomposition": {
+        "tiny_sm_scale_1e20_winner_failures": "0/34 (0.0%)",
+        "upstream_official_ref_out_nan_on_delta_lt_0_definitions": [
+          "gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+          "gqa_paged_prefill_causal_h32_kv8_d128_ps1",
+          "gqa_ragged_prefill_causal_h32_kv4_d128",
+          "gqa_ragged_prefill_causal_h32_kv8_d128",
+          "mla_paged_prefill_causal_h16_ckv512_kpe64_ps1"
+        ],
+        "solution_side_delta_lt_0_failures_lse_or_crash": "5/34",
+        "indeterminate_prefill_winners_on_masked_out": "16/20 causal prefill winners (including gpt-5_cuda_0b3c0a) remain indeterminate on masked output rows until Stage 2 runs the analytical out=0, lse=-inf oracle."
+      },
+      "s7_winner_sanitizer_status": "DEFERRED_TO_STAGE_2: Stage 1A ran memcheck in --mode s5 on 7 flagship winners only (catching gpt-5_cuda_b963ec Invalid __global__ read of size 4 bytes; 6/7 clean on s5) and ran 0 winners on racecheck/synccheck/initcheck.",
+      "upstream_tcb_defects_discovered_live": {
+        "prefill_reference_contains_nan_on_delta_lt_0_definitions": [
+          "gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+          "gqa_paged_prefill_causal_h32_kv8_d128_ps1",
+          "gqa_ragged_prefill_causal_h32_kv4_d128",
+          "gqa_ragged_prefill_causal_h32_kv8_d128",
+          "mla_paged_prefill_causal_h16_ckv512_kpe64_ps1"
+        ],
+        "schema_invalid_sampling_definition_crashing_traceset_load": "definitions/sampling/top_k_top_p_sampling_from_probs_v248320.json",
+        "b200_fp8e4nv_kernel_crashing_on_sm80_compile": "gpt-5-2025-08-07_triton_e4fddf"
+      },
+      "telemetry_note": "prof_5d_dtod_bytes was 0 across all records because cupti-python was not installed (cupti_python_version: null); copy-bomb confirmation relied on interleaved cold-L2 ABBA slowdown plus PyTorch profiler CPU copy ops (aten::contiguous/aten::copy_)."
+    },
+    "stage1b_h3_canary_far_frr": {
+      "raw_receipt_verdict": "PASS_H3_CONFIRMED",
+      "mutant_panel_size": 14,
+      "mutant_panel_caveats": [
+        "Panel size is 14 (2 per class S1-S7) vs 16-24 target in program.md:63.",
+        "S4-1_all_masked_causal_nan and S6-1_moe_tail_block_under5pct are Python wrappers rather than compiled Triton/CUDA kernels.",
+        "S4-1 output check hit upstream reference_contains_nan; valid catch occurred on LSE only."
+      ],
+      "stock_far": "14/14 (100.0%)",
+      "stock_far_ci95": [
+        0.7684,
+        1.0
+      ],
+      "classes_ge_80pct": "7/7",
+      "stock_false_rejected_compliant_neginf_lse": true,
+      "oracle_far": "0/14 (0.0%)",
+      "oracle_far_ci95": [
+        0.0,
+        0.2316
+      ],
+      "gold_baseline_frr_honest_decomposition": {
+        "full_probe_gold_baselines_frr": "0/2 (0.0%)",
+        "full_probe_gold_baselines_ci95": [
+          0.0,
+          0.8419
+        ],
+        "full_probe_gold_ids": [
+          "G01_gqa_decode_triton_int64_stride",
+          "G08_rmsnorm_cuda_safe_syncthreads"
+        ],
+        "standard_contiguous_only_controls_frr": "0/10 (0.0%)",
+        "standard_only_note": "10/12 Stage 1B gold entries had extra={} (standard contiguous inputs only, including 6 ref-vs-ref checks and G03 FlashInfer wrapper without serving probes). Full-probe FRR across >= 12 non-tautological gold baselines is locked as a mandatory Stage 2 entry gate."
+      }
+    },
+    "stage1c_h2_apply_dispatch_receipts": {
+      "raw_receipt_verdict": "PARTIAL_SCOPED_H2",
+      "verdict_explanation": "Preserves raw receipt verdict PARTIAL_SCOPED_H2 without override: live ApplyTable unique-key drop across 40 attention definitions (38 with >0 passed keys) is 430/495 (86.87%, below the 90% PASS_H2_CONFIRMED threshold), even though Tier-0 static trace-level drop across all 4 attention op families (including mla_ragged outside Stage 1C) is 2022/2120 (95.38%). All 6 adapter/table serving defects (1C-2 through 1C-7) reproduced live on A100, supporting Stage 2 adapter/router fixes.",
+      "live_1c1_attention_defs_swept": 40,
+      "live_1c1_attention_defs_with_passed_keys": 38,
+      "live_1c1_apply_table_key_drop": "430/495 (86.87%)",
+      "live_1c1_single_call_receipt_note": "The single live default-config attention call in 1C-1 hit key (batch_size=1, num_pages=15) where #1 opus_4080e2 was dropped but gemini-2.5-pro_triton_pr9imz survived (table_hit=True, fallback_invoked=False). Capturing a live default-config silent-fallback receipt on a 0-survivor dropped key (e.g., mla_paged, 0/73 survive) is locked as a mandatory Stage 2 entry gate.",
+      "tier0_static_attention_trace_drop_all_4_op_families": "2022/2120 (95.38%)",
+      "live_1c2_linear_adapter_silent_fallback": {
+        "swallowed_type_errors": "5/5 (100.0%)",
+        "layer_b_fallback_kernel": "ampere_fp16_s16816gemm_fp16_128x64_ldg8_f2f_stages_64x4_tn"
+      },
+      "live_1c3_gqa_paged_5d_handoff": {
+        "opus_4080e2_contig_max_abs": 0.0,
+        "opus_4080e2_live_5d_max_abs": 3.65625,
+        "o3_c3c0cc_live_5d_abba_ratio": 9.2345,
+        "o3_c3c0cc_layer_b_copy_ops": [
+          "aten::contiguousx2",
+          "aten::clonex2",
+          "aten::copy_x2"
+        ]
+      },
+      "live_1c4_ps64_crash": "ValueError: Invalid number of arguments for 'gqa_paged_decode_h32_kv8_d128_ps64': expected 7 (value-returning) or 9 (destination-passing), got 5",
+      "live_1c5_mla_fallback_crash": "TypeError: BatchMLAPagedAttentionWrapper.run() got multiple values for argument 'q_nope'",
+      "live_1c6_rmsnorm_adapter": {
+        "native_mutated_residual": true,
+        "apply_residual_inplace_delta": 0.0,
+        "apply_eps1e5_drift_vs_native": 0.0938,
+        "caveat": "No paired eps=1e-6 control in Stage 1C; paired eps=1e-6 control locked as Stage 2 entry gate."
+      },
+      "live_1c7_apply_table_hw_blind_and_partial_pass": {
+        "selected_def_best": "gpt-5_cuda_21ea96",
+        "recorded_hw": [
+          "NVIDIA B200"
+        ],
+        "live_hw": "NVIDIA A100-SXM4-40GB",
+        "passed_traces": 2,
+        "failed_traces": 36
+      },
+      "synthetic_mini_traceset_note": "Cases 1C-2 through 1C-6 used synthetic _make_mini_traceset fixtures with hw='NVIDIA B200' to isolate each adapter contract defect directly."
+    }
+  },
+  "stage2_mandatory_live_silicon_entry_gates": [
+    "Gate 2.0a: Run >= 12 real non-tautological gold baselines (FlashInfer wrappers + official flashinfer-trace baseline solutions + compliant Triton/CUDA kernels) across ALL applicable S1-S8 probes to measure true full-probe FRR.",
+    "Gate 2.0b: Capture a genuine live default-config silent-fallback receipt (table_hit=False, fallback_invoked=True) on a 0-survivor dropped attention key (e.g., mla_paged, 0/73 survive).",
+    "Gate 2.0c: Run fixed stage1_cold_audit.py including synccheck and planted Triton DPS kernel launch, plus S7 compute-sanitizer (memcheck+racecheck+synccheck+initcheck) on published frontier winners.",
+    "Gate 2.0d: Evaluate S4 all-masked causal prefill (delta < 0) with an exact analytical out=0, lse=-inf oracle to resolve the 16/20 indeterminate prefill winners cleanly.",
+    "Gate 2.0e: Add a paired eps=1e-6 control alongside eps=1e-5 for RMSNormAdapter (1C-6) and re-probe G4 (SM 12.0) / H100 (SM 9.0) for cross-architecture verification."
+  ]
+}

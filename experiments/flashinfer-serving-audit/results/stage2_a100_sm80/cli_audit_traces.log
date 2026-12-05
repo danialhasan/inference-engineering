@@ -1,0 +1,16 @@
+{
+  "trace_root": "/content/flashinfer-trace-valid",
+  "files_scanned": 196,
+  "definitions_scanned": 92,
+  "target_hardware": "NVIDIA A100-SXM4-40GB",
+  "accepted_traces": 0,
+  "rejected_traces": {
+    "status_not_passed": 2261,
+    "hardware_mismatch": 5474,
+    "solution_has_failed_traces": 0,
+    "tolerance_exceeded": 0,
+    "blocked_by_silicon_gate": 0
+  },
+  "definitions_with_survivors": 0,
+  "surviving_keys_total": 0
+}

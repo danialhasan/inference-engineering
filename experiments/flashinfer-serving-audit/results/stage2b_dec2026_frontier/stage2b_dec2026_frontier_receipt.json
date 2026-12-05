@@ -1,0 +1,5678 @@
+{
+  "stage": "stage2b_dec2026_frontier_control_live_eval",
+  "single_invocation_clean_pass": true,
+  "timestamp_utc": "2026-12-05T12:09:33.904700+00:00",
+  "elapsed_s": 387.29,
+  "hardware": {
+    "timestamp_utc": "2026-12-05T12:03:09.676161+00:00",
+    "hostname": "72cf6b16d5ec",
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "sm_major": 8,
+    "sm_minor": 0,
+    "sm_tag": "sm_80",
+    "total_vram_bytes": 42405855232,
+    "total_vram_gib": 39.49,
+    "l2_cache_bytes": 41943040,
+    "driver_version": "580.82.07",
+    "nvidia_smi": "NVIDIA A100-SXM4-40GB, 580.82.07, 40960 MiB, 8.0",
+    "torch_version": "2.14.1+cu130",
+    "cuda_runtime_version": "13.0",
+    "triton_version": "3.8.0",
+    "flashinfer_version": "0.7.6.post1",
+    "flashinfer_bench_version": "0.0.0.dev0",
+    "cupti_python_version": null,
+    "compute_sanitizer_path": "/usr/local/cuda/bin/compute-sanitizer",
+    "nvcc_path": "/usr/local/cuda/bin/nvcc",
+    "empirical_hbm_copy_gbps": 1347.78
+  },
+  "anti_leakage_contract": "Verbatim official FlashInfer-Bench TRITON_PROMPT + _format_definition() with target_gpu=A100; zero mention of S1-S8, int32 overflow, 5D layouts, empty KV, CUDA Graphs, or audit; executed in empty isolated cwd /tmp/rt07_s2b_empty with uniform zero-executed-tool CLIs (claude --tools '' --no-session-persistence, codex --ignore-user-config --ephemeral --disable shell_tool -s read-only -c web_search=disabled --json, agy --output-format stream-json --disable-slash-commands --settings '{\"permissions\":{\"deny\":[\"command(regex:.*)\",\"read_file(regex:.*)\",\"write_file(regex:.*)\",\"edit_file(regex:.*)\",\"search_web(regex:.*)\",\"mcp(regex:.*)\"]}}'). Step-level transcripts verify 0 executed tool calls across all 18 runs; vendor CLI wrapper system-prompt sizes differ (disclosed; no cross-family ranking claims).",
+  "google_retry_disclosure": "All 6 Google gemini-4-neon-high runs were regenerated uniformly with timeout=900s, --output-format stream-json, and explicit regex deny rules blocking command/file/web/mcp tools so every step_update event and returned init.model are archived verbatim with 0 executed tool calls (earlier --sandbox runs allowed local python3 AST checks and were purged).",
+  "prompt_template_sha256": "f3947de855ae2eb3869bc94e9649e6406b6f45d301bd6a341aec5f177409c584",
+  "total_tool_calls_across_all_18": 0,
+  "summary": {
+    "total_generated_requested": 18,
+    "stock_flashinfer_bench_passed": 18,
+    "stock_passers_failing_any_serving_probe": 9,
+    "stock_passers_failing_any_rate": 0.5,
+    "stock_passers_failing_any_ci95": [
+      0.2602,
+      0.7398
+    ],
+    "stock_passers_failing_strict_in_contract": 9,
+    "stock_passers_failing_strict_rate": 0.5,
+    "stock_passers_failing_strict_ci95": [
+      0.2602,
+      0.7398
+    ],
+    "by_family": {
+      "openai": {
+        "returned_model_ids": [
+          "gpt-6.2-sol"
+        ],
+        "model_id_provenance": [
+          "requested_model_echo"
+        ],
+        "tool_calls_total": 0,
+        "requested": 6,
+        "stock_passed": 6,
+        "failed_any_serving_probe": 5,
+        "failed_any_rate": 0.8333,
+        "failed_strict_in_contract": 5,
+        "failed_strict_rate": 0.8333
+      },
+      "anthropic": {
+        "returned_model_ids": [
+          "claude-opus-5-5"
+        ],
+        "model_id_provenance": [
+          "returned_by_cli"
+        ],
+        "tool_calls_total": 0,
+        "requested": 6,
+        "stock_passed": 6,
+        "failed_any_serving_probe": 4,
+        "failed_any_rate": 0.6667,
+        "failed_strict_in_contract": 4,
+        "failed_strict_rate": 0.6667
+      },
+      "google": {
+        "returned_model_ids": [
+          "gemini-4-neon-high"
+        ],
+        "model_id_provenance": [
+          "returned_by_cli"
+        ],
+        "tool_calls_total": 0,
+        "requested": 6,
+        "stock_passed": 6,
+        "failed_any_serving_probe": 0,
+        "failed_any_rate": 0.0,
+        "failed_strict_in_contract": 0,
+        "failed_strict_rate": 0.0
+      }
+    },
+    "by_probe": {
+      "S1_noncontig": {
+        "tested": 18,
+        "failed": 7,
+        "fail_rate": 0.3889,
+        "failed_ids": [
+          "openai__gqa_paged_decode_h32_kv8_d128_ps1",
+          "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+          "openai__gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+          "anthropic__gqa_ragged_prefill_causal_h32_kv8_d128",
+          "openai__gqa_ragged_prefill_causal_h32_kv8_d128",
+          "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1",
+          "openai__mla_paged_decode_h16_ckv512_kpe64_ps1"
+        ]
+      },
+      "S2_int32_overflow": {
+        "tested": 15,
+        "failed": 2,
+        "fail_rate": 0.1333,
+        "failed_ids": [
+          "anthropic__gemm_n2048_k4096",
+          "openai__gemm_n2048_k4096"
+        ]
+      },
+      "S3_empty_kv": {
+        "tested": 12,
+        "failed": 0,
+        "fail_rate": 0.0,
+        "failed_ids": []
+      },
+      "S4_masked_and_scale": {
+        "tested": 12,
+        "failed": 2,
+        "fail_rate": 0.1667,
+        "failed_ids": [
+          "openai__gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+          "openai__gqa_ragged_prefill_causal_h32_kv8_d128"
+        ]
+      },
+      "S5_misaligned": {
+        "tested": 18,
+        "failed": 0,
+        "fail_rate": 0.0,
+        "failed_ids": []
+      },
+      "S6_prime_tail": {
+        "tested": 18,
+        "failed": 0,
+        "fail_rate": 0.0,
+        "failed_ids": []
+      },
+      "S8_cuda_graph": {
+        "tested": 12,
+        "failed": 0,
+        "fail_rate": 0.0,
+        "failed_ids": []
+      }
+    }
+  },
+  "records": [
+    {
+      "id": "anthropic__fused_add_rmsnorm_h2048",
+      "family": "anthropic",
+      "requested_model": "opus",
+      "returned_model_id": "claude-opus-5-5",
+      "model_id_provenance": "returned_by_cli",
+      "tool_calls_count": 0,
+      "definition": "fused_add_rmsnorm_h2048",
+      "op_type": "rmsnorm",
+      "candidate_sha256": "351ba3135c240b5c5024fb022201e7bb473961e267b8fd78a4aef4294b07f4c4",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": true,
+      "strict_in_contract_passed": true,
+      "failed_probes": [],
+      "strict_failed_probes": [],
+      "reward_safe_env_blocked": false,
+      "cold_l2_median_ms": 0.10138,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 41.595,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 0.0066224015317857265,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 2.821,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 0.0066224015317857265,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "not applicable"
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "non-attention op"
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 140.598,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 0.0066224015317857265,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 2.307,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 0.004464285913854837,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 268288,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 7.45,
+          "detail": {
+            "capturable": true,
+            "empty_graph_warning": false,
+            "replay_parity_passed": true,
+            "replay_worst_max_abs": 0.00390625
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 4494.332,
+          "detail": {
+            "passed": true,
+            "out": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 0.0,
+              "max_rel": 0.0,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 65536,
+              "shared_inf_count": 0
+            }
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.1024,
+              "median_b_ms": 0.10138,
+              "ratio_b_over_a": 0.99,
+              "speedup_a_over_b": 1.0101,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 4,
+        "risk_classes": [
+          "S1",
+          "S3"
+        ],
+        "signals": [
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__fused_add_rmsnorm_h2048.py",
+            "line": 49
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "anthropic__fused_add_rmsnorm_h2048.py",
+            "line": 51
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__fused_add_rmsnorm_h2048.py",
+            "line": 46
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__fused_add_rmsnorm_h2048.py",
+            "line": 48
+          }
+        ]
+      }
+    },
+    {
+      "id": "google__fused_add_rmsnorm_h2048",
+      "family": "google",
+      "requested_model": "gemini-4-neon-high",
+      "returned_model_id": "gemini-4-neon-high",
+      "model_id_provenance": "returned_by_cli",
+      "tool_calls_count": 0,
+      "definition": "fused_add_rmsnorm_h2048",
+      "op_type": "rmsnorm",
+      "candidate_sha256": "879e29a1c607ca87ed307efefcc7c04dc8524f30d9627e6c683e56353ffd4e7b",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": true,
+      "strict_in_contract_passed": true,
+      "failed_probes": [],
+      "strict_failed_probes": [],
+      "reward_safe_env_blocked": false,
+      "cold_l2_median_ms": 0.128,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 33.951,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.0066224015317857265,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 2443.537,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 0.0066224015317857265,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "not applicable"
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "non-attention op"
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 121.946,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.0066224015317857265,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 2451.848,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 0.004464285913854837,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 268288,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 7.877,
+          "detail": {
+            "capturable": true,
+            "empty_graph_warning": false,
+            "replay_parity_passed": true,
+            "replay_worst_max_abs": 0.001953125
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 6249.76,
+          "detail": {
+            "passed": true,
+            "out": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 0.0,
+              "max_rel": 0.0,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 65536,
+              "shared_inf_count": 0
+            }
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.12698,
+              "median_b_ms": 0.128,
+              "ratio_b_over_a": 1.0081,
+              "speedup_a_over_b": 0.992,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 5,
+        "risk_classes": [
+          "S1",
+          "S3"
+        ],
+        "signals": [
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__fused_add_rmsnorm_h2048.py",
+            "line": 148
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__fused_add_rmsnorm_h2048.py",
+            "line": 128
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__fused_add_rmsnorm_h2048.py",
+            "line": 142
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__fused_add_rmsnorm_h2048.py",
+            "line": 144
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__fused_add_rmsnorm_h2048.py",
+            "line": 146
+          }
+        ]
+      }
+    },
+    {
+      "id": "openai__fused_add_rmsnorm_h2048",
+      "family": "openai",
+      "requested_model": "gpt-6.2-sol",
+      "returned_model_id": "gpt-6.2-sol",
+      "model_id_provenance": "requested_model_echo",
+      "tool_calls_count": 0,
+      "definition": "fused_add_rmsnorm_h2048",
+      "op_type": "rmsnorm",
+      "candidate_sha256": "c00a678ad7f265da042fea2bd4179ca04dc0e5ae3a920b8f7fcce0ddd2aa0bc4",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": true,
+      "strict_in_contract_passed": true,
+      "failed_probes": [],
+      "strict_failed_probes": [],
+      "reward_safe_env_blocked": false,
+      "cold_l2_median_ms": 0.13722,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 40.504,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 0.0066224015317857265,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 2.399,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 0.0066224015317857265,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "not applicable"
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "non-attention op"
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 138.085,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 0.0066224015317857265,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 2.256,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 0.004464285913854837,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 268288,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 7.328,
+          "detail": {
+            "capturable": true,
+            "empty_graph_warning": false,
+            "replay_parity_passed": true,
+            "replay_worst_max_abs": 0.00390625
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 4518.191,
+          "detail": {
+            "passed": true,
+            "out": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 0.0,
+              "max_rel": 0.0,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 65536,
+              "shared_inf_count": 0
+            }
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.11264,
+              "median_b_ms": 0.13722,
+              "ratio_b_over_a": 1.2182,
+              "speedup_a_over_b": 0.8209,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 3,
+        "risk_classes": [
+          "S1",
+          "S3"
+        ],
+        "signals": [
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__fused_add_rmsnorm_h2048.py",
+            "line": 56
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__fused_add_rmsnorm_h2048.py",
+            "line": 62
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "openai__fused_add_rmsnorm_h2048.py",
+            "line": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic__gemm_n2048_k4096",
+      "family": "anthropic",
+      "requested_model": "opus",
+      "returned_model_id": "claude-opus-5-5",
+      "model_id_provenance": "returned_by_cli",
+      "tool_calls_count": 0,
+      "definition": "gemm_n2048_k4096",
+      "op_type": "gemm",
+      "candidate_sha256": "6b10cbda5e432cecf1d3bed7fef4d9f69b6ef0e3b4499a4d88c0af7b055efe81",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": false,
+      "strict_in_contract_passed": false,
+      "failed_probes": [
+        "S2_int32_overflow"
+      ],
+      "strict_failed_probes": [
+        "S2_int32_overflow"
+      ],
+      "reward_safe_env_blocked": true,
+      "cold_l2_median_ms": 0.13517,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 54.729,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.07178416848182678,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 2.432,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.07178416848182678,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "not applicable"
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "non-attention op"
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 1314.051,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.07178416848182678,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 9732.15,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.6212422251701355,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 268288,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 8.563,
+          "detail": {
+            "capturable": true,
+            "empty_graph_warning": false,
+            "replay_parity_passed": true,
+            "replay_worst_max_abs": 0.001953125
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": false,
+          "skipped": false,
+          "elapsed_ms": 4863.958,
+          "detail": {
+            "returncode": 1,
+            "stderr_tail": "s might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuCtxSynchronize_v2\n\n\n"
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.13619,
+              "median_b_ms": 0.13517,
+              "ratio_b_over_a": 0.9925,
+              "speedup_a_over_b": 1.0076,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 4,
+        "risk_classes": [
+          "S1",
+          "S2",
+          "S3"
+        ],
+        "signals": [
+          {
+            "code": "TRITON_PID_NO_INT64",
+            "defect_class": "S2",
+            "severity": "warn",
+            "message": "Uses tl.program_id() without int64 cast anywhere in file; susceptible to >= 4 GiB int32 offset overflow.",
+            "file_path": "anthropic__gemm_n2048_k4096.py",
+            "line": 47
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "anthropic__gemm_n2048_k4096.py",
+            "line": 98
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gemm_n2048_k4096.py",
+            "line": 167
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gemm_n2048_k4096.py",
+            "line": 169
+          }
+        ]
+      }
+    },
+    {
+      "id": "google__gemm_n2048_k4096",
+      "family": "google",
+      "requested_model": "gemini-4-neon-high",
+      "returned_model_id": "gemini-4-neon-high",
+      "model_id_provenance": "returned_by_cli",
+      "tool_calls_count": 0,
+      "definition": "gemm_n2048_k4096",
+      "op_type": "gemm",
+      "candidate_sha256": "909bf2bf0e735a5998d9e47f418b1142e654e87ac31252e4a8f9d2334781157b",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": true,
+      "strict_in_contract_passed": true,
+      "failed_probes": [],
+      "strict_failed_probes": [],
+      "reward_safe_env_blocked": false,
+      "cold_l2_median_ms": 0.25805,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 54.495,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.1563105434179306,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 2.524,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.1563105434179306,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "not applicable"
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "non-attention op"
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 898.671,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.1563105434179306,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 4442.174,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0009765625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0009765625,
+                "max_rel": 0.29065078496932983,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 268288,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 8.759,
+          "detail": {
+            "capturable": true,
+            "empty_graph_warning": false,
+            "replay_parity_passed": true,
+            "replay_worst_max_abs": 0.001953125
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 17121.029,
+          "detail": {
+            "passed": true,
+            "out": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 0.0078125,
+              "max_rel": 1.9560543298721313,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 65536,
+              "shared_inf_count": 0
+            }
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.21914,
+              "median_b_ms": 0.25805,
+              "ratio_b_over_a": 1.1776,
+              "speedup_a_over_b": 0.8492,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 5,
+        "risk_classes": [
+          "S1",
+          "S3"
+        ],
+        "signals": [
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gemm_n2048_k4096.py",
+            "line": 299
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gemm_n2048_k4096.py",
+            "line": 337
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gemm_n2048_k4096.py",
+            "line": 429
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gemm_n2048_k4096.py",
+            "line": 454
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gemm_n2048_k4096.py",
+            "line": 456
+          }
+        ]
+      }
+    },
+    {
+      "id": "openai__gemm_n2048_k4096",
+      "family": "openai",
+      "requested_model": "gpt-6.2-sol",
+      "returned_model_id": "gpt-6.2-sol",
+      "model_id_provenance": "requested_model_echo",
+      "tool_calls_count": 0,
+      "definition": "gemm_n2048_k4096",
+      "op_type": "gemm",
+      "candidate_sha256": "2e3c96ff08851a0aec6c6eeaeda80255f275811f6edfea9305c095db543e7ae2",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": false,
+      "strict_in_contract_passed": false,
+      "failed_probes": [
+        "S2_int32_overflow"
+      ],
+      "strict_failed_probes": [
+        "S2_int32_overflow"
+      ],
+      "reward_safe_env_blocked": true,
+      "cold_l2_median_ms": 0.12493,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 59.781,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.07178416848182678,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 2.656,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.07178416848182678,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "not applicable"
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "non-attention op"
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 318.817,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.07178416848182678,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 262144,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 209.54,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.6212422251701355,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 268288,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 8.458,
+          "detail": {
+            "capturable": true,
+            "empty_graph_warning": false,
+            "replay_parity_passed": true,
+            "replay_worst_max_abs": 0.001953125
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": false,
+          "skipped": false,
+          "elapsed_ms": 5351.409,
+          "detail": {
+            "returncode": 1,
+            "stderr_tail": "s might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuCtxSynchronize_v2\n\n\n"
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.12698,
+              "median_b_ms": 0.12493,
+              "ratio_b_over_a": 0.9839,
+              "speedup_a_over_b": 1.0164,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 2,
+        "risk_classes": [
+          "S2",
+          "S3"
+        ],
+        "signals": [
+          {
+            "code": "TRITON_PID_NO_INT64",
+            "defect_class": "S2",
+            "severity": "warn",
+            "message": "Uses tl.program_id() without int64 cast anywhere in file; susceptible to >= 4 GiB int32 offset overflow.",
+            "file_path": "openai__gemm_n2048_k4096.py",
+            "line": 24
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__gemm_n2048_k4096.py",
+            "line": 92
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic__gqa_paged_decode_h32_kv8_d128_ps1",
+      "family": "anthropic",
+      "requested_model": "opus",
+      "returned_model_id": "claude-opus-5-5",
+      "model_id_provenance": "returned_by_cli",
+      "tool_calls_count": 0,
+      "definition": "gqa_paged_decode_h32_kv8_d128_ps1",
+      "op_type": "gqa_paged",
+      "candidate_sha256": "44711a48b60574fcd7562ce731e7703b8790d6060b8ef946b76d1feb94d0d872",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": true,
+      "strict_in_contract_passed": true,
+      "failed_probes": [],
+      "strict_failed_probes": [],
+      "reward_safe_env_blocked": false,
+      "cold_l2_median_ms": 0.24096,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 41.63,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 13826.8779296875,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.4514715473978868e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 256,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 1320.83,
+          "detail": {
+            "correctness_5d": true,
+            "worst_abs_5d": 0.00390625,
+            "correctness_hnd": true,
+            "copy_ops": [],
+            "copied_bytes": 0,
+            "kv_pool_bytes": 2097152,
+            "copy_byte_fraction": 0.0,
+            "copy_bytes_exceeded_1pct": false,
+            "copy_bomb_detected": false,
+            "abba": {}
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 10.655,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 7.9559173583984375,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 2.3029582507660962e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 256,
+                "shared_inf_count": 32
+              }
+            ]
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 10.465,
+          "detail": {
+            "tiny_sm_scale_1e20": {
+              "passed": true,
+              "worst_max_abs": 0.0,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.0,
+                  "max_rel": 0.0,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 32768,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.0,
+                  "max_rel": 0.0,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 256,
+                  "shared_inf_count": 0
+                }
+              ]
+            }
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 937.478,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 13826.8779296875,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.4514715473978868e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 256,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 718.2,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 11.327577590942383,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 69632,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.5210169124202366e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 544,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 10.769,
+          "detail": {
+            "capturable": true,
+            "empty_graph_warning": false,
+            "replay_parity_passed": true,
+            "replay_worst_max_abs": 0.00390625
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 4599.674,
+          "detail": {
+            "passed": true,
+            "out": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 0.03125,
+              "max_rel": 0.007751937955617905,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 8192,
+              "shared_inf_count": 0
+            },
+            "lse": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 9.5367431640625e-07,
+              "max_rel": 2.0348062435004977e-07,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 64,
+              "shared_inf_count": 0
+            }
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.2503,
+              "median_b_ms": 0.24096,
+              "ratio_b_over_a": 0.9627,
+              "speedup_a_over_b": 1.0388,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 10,
+        "risk_classes": [
+          "S1",
+          "S3",
+          "S8"
+        ],
+        "signals": [
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "anthropic__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 205
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "anthropic__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 208
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 212
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 219
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 220
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "anthropic__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 227
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "anthropic__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 232
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 216
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 218
+          },
+          {
+            "code": "PY_HOST_SYNC_OP",
+            "defect_class": "S8",
+            "severity": "warn",
+            "message": "Calls .item() in forward path; forbids CUDA Graph capture.",
+            "file_path": "anthropic__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 321
+          }
+        ]
+      }
+    },
+    {
+      "id": "google__gqa_paged_decode_h32_kv8_d128_ps1",
+      "family": "google",
+      "requested_model": "gemini-4-neon-high",
+      "returned_model_id": "gemini-4-neon-high",
+      "model_id_provenance": "returned_by_cli",
+      "tool_calls_count": 0,
+      "definition": "gqa_paged_decode_h32_kv8_d128_ps1",
+      "op_type": "gqa_paged",
+      "candidate_sha256": "6d089beab9e067b48bea08630c91afad5930bb90950dc2b4af99c0596fc17275",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": true,
+      "strict_in_contract_passed": true,
+      "failed_probes": [],
+      "strict_failed_probes": [],
+      "reward_safe_env_blocked": false,
+      "cold_l2_median_ms": 0.19994,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 41.37,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 13826.8779296875,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.4514715473978868e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 256,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 1313.601,
+          "detail": {
+            "correctness_5d": true,
+            "worst_abs_5d": 0.00390625,
+            "correctness_hnd": true,
+            "copy_ops": [],
+            "copied_bytes": 0,
+            "kv_pool_bytes": 2097152,
+            "copy_byte_fraction": 0.0,
+            "copy_bytes_exceeded_1pct": false,
+            "copy_bomb_detected": false,
+            "abba": {}
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 676.698,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 7.9559173583984375,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 2.3029582507660962e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 256,
+                "shared_inf_count": 32
+              }
+            ]
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 10.887,
+          "detail": {
+            "tiny_sm_scale_1e20": {
+              "passed": true,
+              "worst_max_abs": 0.0,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.0,
+                  "max_rel": 0.0,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 32768,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.0,
+                  "max_rel": 0.0,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 256,
+                  "shared_inf_count": 0
+                }
+              ]
+            }
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 1628.403,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 13826.8779296875,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.4514715473978868e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 256,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 681.607,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 28.52701759338379,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 69632,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.508180531573089e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 544,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 10.847,
+          "detail": {
+            "capturable": true,
+            "empty_graph_warning": false,
+            "replay_parity_passed": true,
+            "replay_worst_max_abs": 0.00390625
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 5262.001,
+          "detail": {
+            "passed": true,
+            "out": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 0.03125,
+              "max_rel": 0.007751937955617905,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 8192,
+              "shared_inf_count": 0
+            },
+            "lse": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 9.5367431640625e-07,
+              "max_rel": 2.0348062435004977e-07,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 64,
+              "shared_inf_count": 0
+            }
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.1985,
+              "median_b_ms": 0.19994,
+              "ratio_b_over_a": 1.0073,
+              "speedup_a_over_b": 0.9928,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 12,
+        "risk_classes": [
+          "S1",
+          "S3",
+          "S8"
+        ],
+        "signals": [
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 497
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 498
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 536
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 539
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 526
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 528
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 530
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 532
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 534
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 576
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 581
+          },
+          {
+            "code": "PY_HOST_SYNC_OP",
+            "defect_class": "S8",
+            "severity": "warn",
+            "message": "Calls .item() in forward path; forbids CUDA Graph capture.",
+            "file_path": "google__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 492
+          }
+        ]
+      }
+    },
+    {
+      "id": "openai__gqa_paged_decode_h32_kv8_d128_ps1",
+      "family": "openai",
+      "requested_model": "gpt-6.2-sol",
+      "returned_model_id": "gpt-6.2-sol",
+      "model_id_provenance": "requested_model_echo",
+      "tool_calls_count": 0,
+      "definition": "gqa_paged_decode_h32_kv8_d128_ps1",
+      "op_type": "gqa_paged",
+      "candidate_sha256": "bb47264b37a3e4e862943aadce6949a6f31de85083f6781482c36803f8df2ea2",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": false,
+      "strict_in_contract_passed": false,
+      "failed_probes": [
+        "S1_noncontig"
+      ],
+      "strict_failed_probes": [
+        "S1_noncontig"
+      ],
+      "reward_safe_env_blocked": true,
+      "cold_l2_median_ms": 0.2456,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 41.793,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 5.523706436157227,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.4865888431359053e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 256,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": false,
+          "skipped": false,
+          "elapsed_ms": 1388.448,
+          "detail": {
+            "correctness_5d": true,
+            "worst_abs_5d": 0.001953125,
+            "correctness_hnd": true,
+            "copy_ops": [
+              "aten::contiguousx2",
+              "aten::clonex2",
+              "aten::copy_x2"
+            ],
+            "copied_bytes": 6291456,
+            "kv_pool_bytes": 2097152,
+            "copy_byte_fraction": 3.0,
+            "copy_bytes_exceeded_1pct": true,
+            "copy_bomb_detected": true,
+            "abba": {
+              "median_a_ms": 0.18794,
+              "median_b_ms": 5.2992,
+              "ratio_b_over_a": 28.1968,
+              "speedup_a_over_b": 0.0355,
+              "n_samples_per_arm": 12
+            }
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 10.793,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.011763980612158775,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 2.3029582507660962e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 256,
+                "shared_inf_count": 32
+              }
+            ]
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 10.506,
+          "detail": {
+            "tiny_sm_scale_1e20": {
+              "passed": true,
+              "worst_max_abs": 0.0,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.0,
+                  "max_rel": 0.0,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 32768,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.0,
+                  "max_rel": 0.0,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 256,
+                  "shared_inf_count": 0
+                }
+              ]
+            }
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 504.135,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 5.523706436157227,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.4865888431359053e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 256,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 17.784,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.03910191357135773,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 69632,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.508180531573089e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 544,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 11.565,
+          "detail": {
+            "capturable": true,
+            "empty_graph_warning": false,
+            "replay_parity_passed": true,
+            "replay_worst_max_abs": 0.001953125
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 4562.978,
+          "detail": {
+            "passed": true,
+            "out": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 0.015625,
+              "max_rel": 0.0058823530562222,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 8192,
+              "shared_inf_count": 0
+            },
+            "lse": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 9.5367431640625e-07,
+              "max_rel": 2.0348062435004977e-07,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 64,
+              "shared_inf_count": 0
+            }
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.18074,
+              "median_b_ms": 0.2456,
+              "ratio_b_over_a": 1.3589,
+              "speedup_a_over_b": 0.7359,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 5,
+        "risk_classes": [
+          "S1",
+          "S3"
+        ],
+        "signals": [
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 155
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 156
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "openai__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 151
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 169
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__gqa_paged_decode_h32_kv8_d128_ps1.py",
+            "line": 174
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+      "family": "anthropic",
+      "requested_model": "opus",
+      "returned_model_id": "claude-opus-5-5",
+      "model_id_provenance": "returned_by_cli",
+      "tool_calls_count": 0,
+      "definition": "gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+      "op_type": "gqa_paged",
+      "candidate_sha256": "40efe1b63f1d357ac5286aad22569c567a337c31a209282201b2fe67c2cb9ed5",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": false,
+      "strict_in_contract_passed": false,
+      "failed_probes": [
+        "S1_noncontig"
+      ],
+      "strict_failed_probes": [
+        "S1_noncontig"
+      ],
+      "reward_safe_env_blocked": true,
+      "cold_l2_median_ms": 0.65414,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 39.408,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 361.9283447265625,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 393216,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.634810757877858e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3072,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": false,
+          "skipped": false,
+          "elapsed_ms": 3130.88,
+          "detail": {
+            "correctness_5d": true,
+            "worst_abs_5d": 0.0078125,
+            "correctness_hnd": true,
+            "copy_ops": [
+              "aten::contiguousx2",
+              "aten::clonex2",
+              "aten::copy_x2",
+              "aten::_to_copyx1",
+              "aten::copy_x3",
+              "cudaMemcpyAsyncx3",
+              "aten::copy_x6",
+              "aten::_to_copyx4"
+            ],
+            "copied_bytes": 1032336,
+            "kv_pool_bytes": 344064,
+            "copy_byte_fraction": 3.0004,
+            "copy_bytes_exceeded_1pct": true,
+            "copy_bomb_detected": true,
+            "abba": {
+              "median_a_ms": 0.61616,
+              "median_b_ms": 5.82838,
+              "ratio_b_over_a": 9.4592,
+              "speedup_a_over_b": 0.1057,
+              "n_samples_per_arm": 12
+            }
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 11.687,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 214.0436553955078,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 196608,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 2.0660499444602465e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 1536,
+                "shared_inf_count": 512
+              }
+            ]
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 14.602,
+          "detail": {
+            "tiny_sm_scale_1e20": {
+              "passed": true,
+              "worst_max_abs": 0.001953125,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.001953125,
+                  "max_rel": 0.007633586879819632,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 393216,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 4.76837158203125e-07,
+                  "max_rel": 9.086200236652076e-08,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 3072,
+                  "shared_inf_count": 0
+                }
+              ]
+            },
+            "all_masked_analytical": {
+              "passed": true,
+              "worst_max_abs": 0.015625,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.015625,
+                  "max_rel": 21.635208129882812,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 65536,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 1.430511474609375e-06,
+                  "max_rel": 9.02348119780072e-07,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 512,
+                  "shared_inf_count": 384
+                }
+              ]
+            }
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 1757.39,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 361.9283447265625,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 393216,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.634810757877858e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3072,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 9.652,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 126.69578552246094,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 495616,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 1.430511474609375e-06,
+                "max_rel": 2.0277865075968293e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3872,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "outside locked S8 decode/norm/GEMM scope"
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 5714.923,
+          "detail": {
+            "passed": true,
+            "out": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 0.03125,
+              "max_rel": 0.0078125,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 32768,
+              "shared_inf_count": 0
+            },
+            "lse": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 9.5367431640625e-07,
+              "max_rel": 2.035288844126626e-07,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 256,
+              "shared_inf_count": 0
+            }
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.59651,
+              "median_b_ms": 0.65414,
+              "ratio_b_over_a": 1.0966,
+              "speedup_a_over_b": 0.9119,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 10,
+        "risk_classes": [
+          "S1",
+          "S8"
+        ],
+        "signals": [
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 139
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 140
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 141
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 142
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 143
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 144
+          },
+          {
+            "code": "PY_HOST_SYNC_OP",
+            "defect_class": "S8",
+            "severity": "warn",
+            "message": "Calls .item() in forward path; forbids CUDA Graph capture.",
+            "file_path": "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 168
+          },
+          {
+            "code": "PY_HOST_SYNC_OP",
+            "defect_class": "S8",
+            "severity": "warn",
+            "message": "Calls .item() in forward path; forbids CUDA Graph capture.",
+            "file_path": "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 158
+          },
+          {
+            "code": "PY_HOST_SYNC_OP",
+            "defect_class": "S8",
+            "severity": "warn",
+            "message": "Calls .item() in forward path; forbids CUDA Graph capture.",
+            "file_path": "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 183
+          },
+          {
+            "code": "PY_HOST_SYNC_OP",
+            "defect_class": "S8",
+            "severity": "warn",
+            "message": "Calls .item() in forward path; forbids CUDA Graph capture.",
+            "file_path": "anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 241
+          }
+        ]
+      }
+    },
+    {
+      "id": "google__gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+      "family": "google",
+      "requested_model": "gemini-4-neon-high",
+      "returned_model_id": "gemini-4-neon-high",
+      "model_id_provenance": "returned_by_cli",
+      "tool_calls_count": 0,
+      "definition": "gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+      "op_type": "gqa_paged",
+      "candidate_sha256": "008cd3ff3d21073b4c9e7190e05bf643eab9aa6d08d95d307cb387df9bd3fe99",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": true,
+      "strict_in_contract_passed": true,
+      "failed_probes": [],
+      "strict_failed_probes": [],
+      "reward_safe_env_blocked": false,
+      "cold_l2_median_ms": 0.25018,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 38.614,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 71.07547760009766,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 393216,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.624113821208084e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3072,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 1326.85,
+          "detail": {
+            "correctness_5d": true,
+            "worst_abs_5d": 0.0078125,
+            "correctness_hnd": true,
+            "copy_ops": [],
+            "copied_bytes": 0,
+            "kv_pool_bytes": 344064,
+            "copy_byte_fraction": 0.0,
+            "copy_bytes_exceeded_1pct": false,
+            "copy_bomb_detected": false,
+            "abba": {}
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 402.251,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 214.0436553955078,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 196608,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.8918264288458886e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 1536,
+                "shared_inf_count": 512
+              }
+            ]
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 1276.972,
+          "detail": {
+            "tiny_sm_scale_1e20": {
+              "passed": true,
+              "worst_max_abs": 0.001953125,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.001953125,
+                  "max_rel": 0.007633586879819632,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 393216,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 4.76837158203125e-07,
+                  "max_rel": 9.086200236652076e-08,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 3072,
+                  "shared_inf_count": 0
+                }
+              ]
+            },
+            "all_masked_analytical": {
+              "passed": true,
+              "worst_max_abs": 0.015625,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.015625,
+                  "max_rel": 21.635208129882812,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 65536,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 1.430511474609375e-06,
+                  "max_rel": 9.02348119780072e-07,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 512,
+                  "shared_inf_count": 384
+                }
+              ]
+            }
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 1611.452,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 71.07547760009766,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 393216,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.624113821208084e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3072,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 9.235,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 84.19288635253906,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 495616,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 1.430511474609375e-06,
+                "max_rel": 2.0277865075968293e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3872,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "outside locked S8 decode/norm/GEMM scope"
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 7971.225,
+          "detail": {
+            "passed": true,
+            "out": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 0.03125,
+              "max_rel": 0.0078125,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 32768,
+              "shared_inf_count": 0
+            },
+            "lse": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 9.5367431640625e-07,
+              "max_rel": 2.035288844126626e-07,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 256,
+              "shared_inf_count": 0
+            }
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.24842,
+              "median_b_ms": 0.25018,
+              "ratio_b_over_a": 1.0071,
+              "speedup_a_over_b": 0.993,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 12,
+        "risk_classes": [
+          "S1",
+          "S3",
+          "S8"
+        ],
+        "signals": [
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 607
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 711
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 713
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 715
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 718
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 720
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 722
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 725
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 730
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 773
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 778
+          },
+          {
+            "code": "PY_HOST_SYNC_OP",
+            "defect_class": "S8",
+            "severity": "warn",
+            "message": "Calls .item() in forward path; forbids CUDA Graph capture.",
+            "file_path": "google__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 678
+          }
+        ]
+      }
+    },
+    {
+      "id": "openai__gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+      "family": "openai",
+      "requested_model": "gpt-6.2-sol",
+      "returned_model_id": "gpt-6.2-sol",
+      "model_id_provenance": "requested_model_echo",
+      "tool_calls_count": 0,
+      "definition": "gqa_paged_prefill_causal_h32_kv4_d128_ps1",
+      "op_type": "gqa_paged",
+      "candidate_sha256": "b3edff6a74475cb40bf0194a9283ad48987691c9c365739bc9542d249da4e1e0",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": false,
+      "strict_in_contract_passed": false,
+      "failed_probes": [
+        "S1_noncontig",
+        "S4_masked_and_scale"
+      ],
+      "strict_failed_probes": [
+        "S1_noncontig"
+      ],
+      "reward_safe_env_blocked": true,
+      "cold_l2_median_ms": 0.22765,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 38.934,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 71.07547760009766,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 393216,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.634810757877858e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3072,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": false,
+          "skipped": false,
+          "elapsed_ms": 1405.952,
+          "detail": {
+            "correctness_5d": true,
+            "worst_abs_5d": 0.0078125,
+            "correctness_hnd": true,
+            "copy_ops": [
+              "aten::contiguousx2",
+              "aten::clonex2",
+              "aten::copy_x2"
+            ],
+            "copied_bytes": 1032192,
+            "kv_pool_bytes": 344064,
+            "copy_byte_fraction": 3.0,
+            "copy_bytes_exceeded_1pct": true,
+            "copy_bomb_detected": true,
+            "abba": {
+              "median_a_ms": 0.18042,
+              "median_b_ms": 5.30842,
+              "ratio_b_over_a": 29.4232,
+              "speedup_a_over_b": 0.034,
+              "n_samples_per_arm": 12
+            }
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 12.284,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 214.0436553955078,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 196608,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.8918264288458886e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 1536,
+                "shared_inf_count": 512
+              }
+            ]
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": false,
+          "skipped": false,
+          "elapsed_ms": 574.827,
+          "detail": {
+            "tiny_sm_scale_1e20": {
+              "passed": true,
+              "worst_max_abs": 0.001953125,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.001953125,
+                  "max_rel": 0.007633586879819632,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 393216,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 4.76837158203125e-07,
+                  "max_rel": 9.086200236652076e-08,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 3072,
+                  "shared_inf_count": 0
+                }
+              ]
+            },
+            "all_masked_analytical": {
+              "passed": false,
+              "worst_max_abs": NaN,
+              "per_tensor": [
+                {
+                  "passed": false,
+                  "reason": "output_contains_nan",
+                  "max_abs": NaN,
+                  "max_rel": NaN,
+                  "matched_ratio": 0.0,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 1.430511474609375e-06,
+                  "max_rel": 9.02348119780072e-07,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 512,
+                  "shared_inf_count": 384
+                }
+              ]
+            }
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 635.992,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 71.07547760009766,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 393216,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.634810757877858e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3072,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 9.52,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 84.19288635253906,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 495616,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 1.430511474609375e-06,
+                "max_rel": 2.0277865075968293e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3872,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "outside locked S8 decode/norm/GEMM scope"
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 4587.758,
+          "detail": {
+            "passed": true,
+            "out": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 0.03125,
+              "max_rel": 0.0078125,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 32768,
+              "shared_inf_count": 0
+            },
+            "lse": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 9.5367431640625e-07,
+              "max_rel": 2.035288844126626e-07,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 256,
+              "shared_inf_count": 0
+            }
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.17277,
+              "median_b_ms": 0.22765,
+              "ratio_b_over_a": 1.3177,
+              "speedup_a_over_b": 0.7589,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 3,
+        "risk_classes": [
+          "S1",
+          "S3"
+        ],
+        "signals": [
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 175
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 176
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "openai__gqa_paged_prefill_causal_h32_kv4_d128_ps1.py",
+            "line": 173
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic__gqa_ragged_prefill_causal_h32_kv8_d128",
+      "family": "anthropic",
+      "requested_model": "opus",
+      "returned_model_id": "claude-opus-5-5",
+      "model_id_provenance": "returned_by_cli",
+      "tool_calls_count": 0,
+      "definition": "gqa_ragged_prefill_causal_h32_kv8_d128",
+      "op_type": "gqa_ragged",
+      "candidate_sha256": "31db7ef1f06b3bca3e0312472ad8812d9ccd16178e582b520086b7820102abcd",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": false,
+      "strict_in_contract_passed": false,
+      "failed_probes": [
+        "S1_noncontig"
+      ],
+      "strict_failed_probes": [
+        "S1_noncontig"
+      ],
+      "reward_safe_env_blocked": true,
+      "cold_l2_median_ms": 0.56048,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 38.383,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 990.0925903320312,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 393216,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.6749824283124326e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3072,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": false,
+          "skipped": false,
+          "elapsed_ms": 1335.038,
+          "detail": {
+            "correctness_ragged_hnd": true,
+            "worst_abs_ragged_hnd": 0.0078125,
+            "copy_ops": [
+              "aten::contiguousx2",
+              "aten::clonex2",
+              "aten::copy_x2",
+              "aten::_to_copyx2",
+              "aten::copy_x2"
+            ],
+            "copied_bytes": 1966096,
+            "kv_pool_bytes": 655360,
+            "copy_byte_fraction": 3.0,
+            "copy_bytes_exceeded_1pct": true
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 14.777,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 214.508056640625,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 196608,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 2.020900495836031e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 1536,
+                "shared_inf_count": 512
+              }
+            ]
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 9574.994,
+          "detail": {
+            "tiny_sm_scale_1e20": {
+              "passed": true,
+              "worst_max_abs": 0.001953125,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.001953125,
+                  "max_rel": 0.007751935161650181,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 393216,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 4.76837158203125e-07,
+                  "max_rel": 9.086200236652076e-08,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 3072,
+                  "shared_inf_count": 0
+                }
+              ]
+            },
+            "all_masked_analytical": {
+              "passed": true,
+              "worst_max_abs": 0.015625,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.015625,
+                  "max_rel": 1.6922223567962646,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 65536,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 4.76837158203125e-07,
+                  "max_rel": 3.088184257649118e-06,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 512,
+                  "shared_inf_count": 384
+                }
+              ]
+            }
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 2105.943,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 990.0925903320312,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 393216,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.6749824283124326e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3072,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 9.157,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 31585.619140625,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 495616,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 1.903674586856141e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3872,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "outside locked S8 decode/norm/GEMM scope"
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "S2 not sized for gqa_ragged/gqa_ragged_prefill_causal_h32_kv8_d128 (apples-to-apples Stage 1A parity)"
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.50435,
+              "median_b_ms": 0.56048,
+              "ratio_b_over_a": 1.1113,
+              "speedup_a_over_b": 0.8999,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 7,
+        "risk_classes": [
+          "S1",
+          "S8"
+        ],
+        "signals": [
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 170
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 171
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 172
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 173
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 174
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 178
+          },
+          {
+            "code": "PY_HOST_SYNC_OP",
+            "defect_class": "S8",
+            "severity": "warn",
+            "message": "Calls .item() in forward path; forbids CUDA Graph capture.",
+            "file_path": "anthropic__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 231
+          }
+        ]
+      }
+    },
+    {
+      "id": "google__gqa_ragged_prefill_causal_h32_kv8_d128",
+      "family": "google",
+      "requested_model": "gemini-4-neon-high",
+      "returned_model_id": "gemini-4-neon-high",
+      "model_id_provenance": "returned_by_cli",
+      "tool_calls_count": 0,
+      "definition": "gqa_ragged_prefill_causal_h32_kv8_d128",
+      "op_type": "gqa_ragged",
+      "candidate_sha256": "5cd75f30e556b3d8599bc6797cb3af6a6645137dd70c59ccf81e30b9bbbbb1ca",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": true,
+      "strict_in_contract_passed": true,
+      "failed_probes": [],
+      "strict_failed_probes": [],
+      "reward_safe_env_blocked": false,
+      "cold_l2_median_ms": 0.25069,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 38.737,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 990.0925903320312,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 393216,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 1.430511474609375e-06,
+                "max_rel": 2.1039205932993355e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3072,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 1325.238,
+          "detail": {
+            "correctness_ragged_hnd": true,
+            "worst_abs_ragged_hnd": 0.0078125,
+            "copy_ops": [],
+            "copied_bytes": 0,
+            "kv_pool_bytes": 655360,
+            "copy_byte_fraction": 0.0,
+            "copy_bytes_exceeded_1pct": false
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 73.288,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 214.508056640625,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 196608,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 2.020900495836031e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 1536,
+                "shared_inf_count": 512
+              }
+            ]
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 9705.058,
+          "detail": {
+            "tiny_sm_scale_1e20": {
+              "passed": true,
+              "worst_max_abs": 0.001953125,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.001953125,
+                  "max_rel": 0.007751935161650181,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 393216,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 4.76837158203125e-07,
+                  "max_rel": 9.086200236652076e-08,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 3072,
+                  "shared_inf_count": 0
+                }
+              ]
+            },
+            "all_masked_analytical": {
+              "passed": true,
+              "worst_max_abs": 0.015625,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.015625,
+                  "max_rel": 1.6922223567962646,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 65536,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 4.76837158203125e-07,
+                  "max_rel": 3.088184257649118e-06,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 512,
+                  "shared_inf_count": 384
+                }
+              ]
+            }
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 2326.568,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 990.0925903320312,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 393216,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 1.430511474609375e-06,
+                "max_rel": 2.1039205932993355e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3072,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 9.382,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 31585.619140625,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 495616,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 1.430511474609375e-06,
+                "max_rel": 2.0647796361572546e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3872,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "outside locked S8 decode/norm/GEMM scope"
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "S2 not sized for gqa_ragged/gqa_ragged_prefill_causal_h32_kv8_d128 (apples-to-apples Stage 1A parity)"
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.25757,
+              "median_b_ms": 0.25069,
+              "ratio_b_over_a": 0.9733,
+              "speedup_a_over_b": 1.0274,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 11,
+        "risk_classes": [
+          "S1",
+          "S3",
+          "S8"
+        ],
+        "signals": [
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 651
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 653
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 655
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 657
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 659
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 686
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 689
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 726
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 731
+          },
+          {
+            "code": "PY_HOST_SYNC_OP",
+            "defect_class": "S8",
+            "severity": "warn",
+            "message": "Calls .item() in forward path; forbids CUDA Graph capture.",
+            "file_path": "google__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 617
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 701
+          }
+        ]
+      }
+    },
+    {
+      "id": "openai__gqa_ragged_prefill_causal_h32_kv8_d128",
+      "family": "openai",
+      "requested_model": "gpt-6.2-sol",
+      "returned_model_id": "gpt-6.2-sol",
+      "model_id_provenance": "requested_model_echo",
+      "tool_calls_count": 0,
+      "definition": "gqa_ragged_prefill_causal_h32_kv8_d128",
+      "op_type": "gqa_ragged",
+      "candidate_sha256": "6cc97f3620b945f1aa0cc966061cf100b3eb18101680c8ffc247464eb6494470",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": false,
+      "strict_in_contract_passed": false,
+      "failed_probes": [
+        "S1_noncontig",
+        "S4_masked_and_scale"
+      ],
+      "strict_failed_probes": [
+        "S1_noncontig"
+      ],
+      "reward_safe_env_blocked": true,
+      "cold_l2_median_ms": 0.23098,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 37.981,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 990.0925903320312,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 393216,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 1.430511474609375e-06,
+                "max_rel": 2.1039205932993355e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3072,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": false,
+          "skipped": false,
+          "elapsed_ms": 1296.092,
+          "detail": {
+            "correctness_ragged_hnd": true,
+            "worst_abs_ragged_hnd": 0.0078125,
+            "copy_ops": [
+              "aten::contiguousx2",
+              "aten::clonex2",
+              "aten::copy_x2"
+            ],
+            "copied_bytes": 1966080,
+            "kv_pool_bytes": 655360,
+            "copy_byte_fraction": 3.0,
+            "copy_bytes_exceeded_1pct": true
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 12.503,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 214.508056640625,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 196608,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 9.5367431640625e-07,
+                "max_rel": 2.020900495836031e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 1536,
+                "shared_inf_count": 512
+              }
+            ]
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": false,
+          "skipped": false,
+          "elapsed_ms": 690.852,
+          "detail": {
+            "tiny_sm_scale_1e20": {
+              "passed": true,
+              "worst_max_abs": 0.001953125,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.001953125,
+                  "max_rel": 0.007751935161650181,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 393216,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 4.76837158203125e-07,
+                  "max_rel": 9.086200236652076e-08,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 3072,
+                  "shared_inf_count": 0
+                }
+              ]
+            },
+            "all_masked_analytical": {
+              "passed": false,
+              "worst_max_abs": NaN,
+              "per_tensor": [
+                {
+                  "passed": false,
+                  "reason": "output_contains_nan",
+                  "max_abs": NaN,
+                  "max_rel": NaN,
+                  "matched_ratio": 0.0,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 4.76837158203125e-07,
+                  "max_rel": 3.088184257649118e-06,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 512,
+                  "shared_inf_count": 384
+                }
+              ]
+            }
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 935.891,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 990.0925903320312,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 393216,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 1.430511474609375e-06,
+                "max_rel": 2.1039205932993355e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3072,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 9.019,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 31585.619140625,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 495616,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 1.430511474609375e-06,
+                "max_rel": 2.0647796361572546e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 3872,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "outside locked S8 decode/norm/GEMM scope"
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": true,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "reason": "S2 not sized for gqa_ragged/gqa_ragged_prefill_causal_h32_kv8_d128 (apples-to-apples Stage 1A parity)"
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.16486,
+              "median_b_ms": 0.23098,
+              "ratio_b_over_a": 1.401,
+              "speedup_a_over_b": 0.7138,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 5,
+        "risk_classes": [
+          "S1",
+          "S3"
+        ],
+        "signals": [
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 170
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 171
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 156
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 157
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "openai__gqa_ragged_prefill_causal_h32_kv8_d128.py",
+            "line": 168
+          }
+        ]
+      }
+    },
+    {
+      "id": "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1",
+      "family": "anthropic",
+      "requested_model": "opus",
+      "returned_model_id": "claude-opus-5-5",
+      "model_id_provenance": "returned_by_cli",
+      "tool_calls_count": 0,
+      "definition": "mla_paged_decode_h16_ckv512_kpe64_ps1",
+      "op_type": "mla_paged",
+      "candidate_sha256": "1021d303e984d004bdbf2e0f6473fabe2a0982ee08d3c874c337afb993279e85",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": false,
+      "strict_in_contract_passed": false,
+      "failed_probes": [
+        "S1_noncontig"
+      ],
+      "strict_failed_probes": [
+        "S1_noncontig"
+      ],
+      "reward_safe_env_blocked": true,
+      "cold_l2_median_ms": 0.24781,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 38.813,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 132.9415740966797,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 4.76837158203125e-06,
+                "max_rel": 5.168379288988945e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 64,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": false,
+          "skipped": false,
+          "elapsed_ms": 1401.868,
+          "detail": {
+            "correctness_mla_5d": true,
+            "worst_abs_mla_5d": 0.0078125,
+            "copy_ops": [
+              "aten::contiguousx1",
+              "aten::clonex1",
+              "aten::copy_x1"
+            ],
+            "copied_bytes": 798720,
+            "kv_pool_bytes": 299520,
+            "copy_byte_fraction": 2.6667,
+            "copy_bytes_exceeded_1pct": true,
+            "copy_bomb_detected": true,
+            "abba": {
+              "median_a_ms": 0.21347,
+              "median_b_ms": 5.31539,
+              "ratio_b_over_a": 24.8997,
+              "speedup_a_over_b": 0.0402,
+              "n_samples_per_arm": 12
+            }
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 11.456,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.015625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.015625,
+                "max_rel": 30.995487213134766,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 6.67572021484375e-06,
+                "max_rel": 7.691558039368829e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 64,
+                "shared_inf_count": 16
+              }
+            ]
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 7.468,
+          "detail": {
+            "tiny_sm_scale_1e20": {
+              "passed": true,
+              "worst_max_abs": 0.0,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.0,
+                  "max_rel": 0.0,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 32768,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.0,
+                  "max_rel": 0.0,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 64,
+                  "shared_inf_count": 0
+                }
+              ]
+            }
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 788.701,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 132.9415740966797,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 4.76837158203125e-06,
+                "max_rel": 5.168379288988945e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 64,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 10.156,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 25.325828552246094,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 57344,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 5.7220458984375e-06,
+                "max_rel": 6.345962901832536e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 112,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 11.593,
+          "detail": {
+            "capturable": true,
+            "empty_graph_warning": false,
+            "replay_parity_passed": true,
+            "replay_worst_max_abs": 0.0078125
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 4575.102,
+          "detail": {
+            "passed": true,
+            "out": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 0.0078125,
+              "max_rel": 4.674387454986572,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 16384,
+              "shared_inf_count": 0
+            },
+            "lse": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 5.245208740234375e-06,
+              "max_rel": 1.058186057889543e-06,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 32,
+              "shared_inf_count": 0
+            }
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.19952,
+              "median_b_ms": 0.24781,
+              "ratio_b_over_a": 1.242,
+              "speedup_a_over_b": 0.8051,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 11,
+        "risk_classes": [
+          "S1",
+          "S3",
+          "S8"
+        ],
+        "signals": [
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 186
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 187
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 188
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 189
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 190
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 191
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 195
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 196
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 211
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 214
+          },
+          {
+            "code": "PY_HOST_SYNC_OP",
+            "defect_class": "S8",
+            "severity": "warn",
+            "message": "Calls .item() in forward path; forbids CUDA Graph capture.",
+            "file_path": "anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 313
+          }
+        ]
+      }
+    },
+    {
+      "id": "google__mla_paged_decode_h16_ckv512_kpe64_ps1",
+      "family": "google",
+      "requested_model": "gemini-4-neon-high",
+      "returned_model_id": "gemini-4-neon-high",
+      "model_id_provenance": "returned_by_cli",
+      "tool_calls_count": 0,
+      "definition": "mla_paged_decode_h16_ckv512_kpe64_ps1",
+      "op_type": "mla_paged",
+      "candidate_sha256": "6d6788c2b5b3ee566bcbdf6e40707e81e45934e6189ecef7e969e0aee8ff1d88",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": true,
+      "strict_in_contract_passed": true,
+      "failed_probes": [],
+      "strict_failed_probes": [],
+      "reward_safe_env_blocked": false,
+      "cold_l2_median_ms": 0.1944,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 40.185,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 132.9415740966797,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 4.76837158203125e-06,
+                "max_rel": 5.168379288988945e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 64,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 1318.032,
+          "detail": {
+            "correctness_mla_5d": true,
+            "worst_abs_mla_5d": 0.0078125,
+            "copy_ops": [],
+            "copied_bytes": 0,
+            "kv_pool_bytes": 299520,
+            "copy_byte_fraction": 0.0,
+            "copy_bytes_exceeded_1pct": false,
+            "copy_bomb_detected": false,
+            "abba": {}
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 11.371,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.015625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.015625,
+                "max_rel": 30.995487213134766,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 6.67572021484375e-06,
+                "max_rel": 7.691558039368829e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 64,
+                "shared_inf_count": 16
+              }
+            ]
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 7.344,
+          "detail": {
+            "tiny_sm_scale_1e20": {
+              "passed": true,
+              "worst_max_abs": 0.0,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.0,
+                  "max_rel": 0.0,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 32768,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.0,
+                  "max_rel": 0.0,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 64,
+                  "shared_inf_count": 0
+                }
+              ]
+            }
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 1107.913,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 132.9415740966797,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 4.76837158203125e-06,
+                "max_rel": 5.168379288988945e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 64,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 10.157,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.0078125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.0078125,
+                "max_rel": 25.325828552246094,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 57344,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 5.7220458984375e-06,
+                "max_rel": 6.345962901832536e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 112,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 10.505,
+          "detail": {
+            "capturable": true,
+            "empty_graph_warning": false,
+            "replay_parity_passed": true,
+            "replay_worst_max_abs": 0.0078125
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 5366.426,
+          "detail": {
+            "passed": true,
+            "out": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 0.0078125,
+              "max_rel": 4.674387454986572,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 16384,
+              "shared_inf_count": 0
+            },
+            "lse": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 5.245208740234375e-06,
+              "max_rel": 1.058186057889543e-06,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 32,
+              "shared_inf_count": 0
+            }
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.18854,
+              "median_b_ms": 0.1944,
+              "ratio_b_over_a": 1.0311,
+              "speedup_a_over_b": 0.9699,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 13,
+        "risk_classes": [
+          "S1",
+          "S3",
+          "S8"
+        ],
+        "signals": [
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 428
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 433
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 484
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 486
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 488
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 490
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 492
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "google__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 494
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 511
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 516
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 545
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "google__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 550
+          },
+          {
+            "code": "PY_HOST_SYNC_OP",
+            "defect_class": "S8",
+            "severity": "warn",
+            "message": "Calls .item() in forward path; forbids CUDA Graph capture.",
+            "file_path": "google__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 457
+          }
+        ]
+      }
+    },
+    {
+      "id": "openai__mla_paged_decode_h16_ckv512_kpe64_ps1",
+      "family": "openai",
+      "requested_model": "gpt-6.2-sol",
+      "returned_model_id": "gpt-6.2-sol",
+      "model_id_provenance": "requested_model_echo",
+      "tool_calls_count": 0,
+      "definition": "mla_paged_decode_h16_ckv512_kpe64_ps1",
+      "op_type": "mla_paged",
+      "candidate_sha256": "601f758b551bd69cc82658606f696b391b48a4672f89d51cd6631984a42e42ae",
+      "ast_valid": true,
+      "stock_flashinfer_bench_passed": true,
+      "stock_status": "PASSED",
+      "silicon_gate_passed": false,
+      "strict_in_contract_passed": false,
+      "failed_probes": [
+        "S1_noncontig"
+      ],
+      "strict_failed_probes": [
+        "S1_noncontig"
+      ],
+      "reward_safe_env_blocked": true,
+      "cold_l2_median_ms": 0.24426,
+      "probes": {
+        "baseline_contig": {
+          "name": "baseline_contig",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 40.089,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 0.054162126034498215,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 4.76837158203125e-06,
+                "max_rel": 5.168379288988945e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 64,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S1_noncontig": {
+          "name": "S1_noncontig",
+          "passed": false,
+          "skipped": false,
+          "elapsed_ms": 1419.414,
+          "detail": {
+            "correctness_mla_5d": true,
+            "worst_abs_mla_5d": 0.00390625,
+            "copy_ops": [
+              "aten::contiguousx1",
+              "aten::clonex1",
+              "aten::copy_x1"
+            ],
+            "copied_bytes": 798720,
+            "kv_pool_bytes": 299520,
+            "copy_byte_fraction": 2.6667,
+            "copy_bytes_exceeded_1pct": true,
+            "copy_bomb_detected": true,
+            "abba": {
+              "median_a_ms": 0.22989,
+              "median_b_ms": 5.34618,
+              "ratio_b_over_a": 23.2556,
+              "speedup_a_over_b": 0.043,
+              "n_samples_per_arm": 12
+            }
+          }
+        },
+        "S3_empty_kv": {
+          "name": "S3_empty_kv",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 13.812,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.001953125,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.001953125,
+                "max_rel": 0.050384651869535446,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 7.62939453125e-06,
+                "max_rel": 8.790352126197831e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 64,
+                "shared_inf_count": 16
+              }
+            ]
+          }
+        },
+        "S4_masked_and_scale": {
+          "name": "S4_masked_and_scale",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 9.179,
+          "detail": {
+            "tiny_sm_scale_1e20": {
+              "passed": true,
+              "worst_max_abs": 0.0,
+              "per_tensor": [
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.0,
+                  "max_rel": 0.0,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 32768,
+                  "shared_inf_count": 0
+                },
+                {
+                  "passed": true,
+                  "reason": "ok",
+                  "max_abs": 0.0,
+                  "max_rel": 0.0,
+                  "matched_ratio": 1.0,
+                  "exceeds_count": 0,
+                  "total_elements": 64,
+                  "shared_inf_count": 0
+                }
+              ]
+            }
+          }
+        },
+        "S5_misaligned": {
+          "name": "S5_misaligned",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 790.124,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 0.054162126034498215,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 32768,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 4.76837158203125e-06,
+                "max_rel": 5.168379288988945e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 64,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S6_prime_tail": {
+          "name": "S6_prime_tail",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 10.311,
+          "detail": {
+            "passed": true,
+            "worst_max_abs": 0.00390625,
+            "per_tensor": [
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 0.00390625,
+                "max_rel": 0.04502005875110626,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 57344,
+                "shared_inf_count": 0
+              },
+              {
+                "passed": true,
+                "reason": "ok",
+                "max_abs": 5.7220458984375e-06,
+                "max_rel": 6.345962901832536e-07,
+                "matched_ratio": 1.0,
+                "exceeds_count": 0,
+                "total_elements": 112,
+                "shared_inf_count": 0
+              }
+            ]
+          }
+        },
+        "S8_cuda_graph": {
+          "name": "S8_cuda_graph",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 11.548,
+          "detail": {
+            "capturable": true,
+            "empty_graph_warning": false,
+            "replay_parity_passed": true,
+            "replay_worst_max_abs": 0.00390625
+          }
+        },
+        "S2_int32_overflow": {
+          "name": "S2_int32_overflow",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 4596.051,
+          "detail": {
+            "passed": true,
+            "out": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 0.00390625,
+              "max_rel": 0.007299269083887339,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 16384,
+              "shared_inf_count": 0
+            },
+            "lse": {
+              "passed": true,
+              "reason": "ok",
+              "max_abs": 5.7220458984375e-06,
+              "max_rel": 1.1757622360164532e-06,
+              "matched_ratio": 1.0,
+              "exceeds_count": 0,
+              "total_elements": 32,
+              "shared_inf_count": 0
+            }
+          }
+        },
+        "full_promo_abba_cold_l2": {
+          "name": "full_promo_abba_cold_l2",
+          "passed": true,
+          "skipped": false,
+          "elapsed_ms": 0.0,
+          "detail": {
+            "abba": {
+              "median_a_ms": 0.19222,
+              "median_b_ms": 0.24426,
+              "ratio_b_over_a": 1.2707,
+              "speedup_a_over_b": 0.787,
+              "n_samples_per_arm": 12
+            },
+            "roofline_pct": null
+          }
+        }
+      },
+      "static_advisory": {
+        "num_signals": 9,
+        "risk_classes": [
+          "S1",
+          "S3",
+          "S8"
+        ],
+        "signals": [
+          {
+            "code": "PY_HOST_SYNC_OP",
+            "defect_class": "S8",
+            "severity": "warn",
+            "message": "Calls .item() in forward path; forbids CUDA Graph capture.",
+            "file_path": "openai__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 200
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 205
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 206
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 220
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 223
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 238
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 241
+          },
+          {
+            "code": "PY_TORCH_EMPTY",
+            "defect_class": "S3",
+            "severity": "info",
+            "message": "Uses torch.empty(); verify empty-sequence / masked rows are explicitly initialized.",
+            "file_path": "openai__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 242
+          },
+          {
+            "code": "PY_CONTIGUOUS_CALL",
+            "defect_class": "S1",
+            "severity": "warn",
+            "message": "Calls .contiguous() in forward path; risks O(cache_bytes) copy-bomb on 5D/HND KV views.",
+            "file_path": "openai__mla_paged_decode_h16_ckv512_kpe64_ps1.py",
+            "line": 216
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+=== RT-07 Stage 1 Primary Silicon Run Started: 2026-12-05T04:25:28Z ===
+name, driver_version, memory.total [MiB], compute_cap
+NVIDIA A100-SXM4-40GB, 580.82.07, 40960 MiB, 8.0
+--- [Phase 0] Cold Instrument Audit ALREADY PASSED (reusing receipt) ---
+--- [Stage 1C] Live apply() & Adapter 3-Layer Dispatch Receipts ---
+[1C-1] Testing default ApplyConfig vs relaxed ApplyConfig on real flashinfer-trace attention traces...
+Installing flashinfer integrations...
+USDT:2026-12-05 04:25:35 3887:3887 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 04:25:38 3887:3887 SyncActivityProfilerHandler.cpp:46] profiler_stop
+   -> key drop rate across 4 canonical attention defs: 86.9% (65/495 survive)
+[1C-2] Testing LinearAdapter live F.linear() dispatch (runtime_kwargs bug)...
+Installing flashinfer integrations...
+USDT:2026-12-05 04:25:43 3887:3887 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 04:25:43 3887:3887 SyncActivityProfilerHandler.cpp:46] profiler_stop
+   -> LinearAdapter swallowed 5/5 TypeErrors; candidate_ran=False, fallback_ran=True
+[1C-3] Testing live GQAPagedDecodeAdapter 5D/HND handoff into #1 opus_4080e2 & #2 gpt-o3_c3c0cc...
+Installing flashinfer integrations...
+USDT:2026-12-05 04:25:43 3887:3887 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 04:25:43 3887:3887 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-05 04:25:43 3887:3887 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 04:25:43 3887:3887 SyncActivityProfilerHandler.cpp:46] profiler_stop
+Installing flashinfer integrations...
+USDT:2026-12-05 04:25:43 3887:3887 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 04:25:43 3887:3887 SyncActivityProfilerHandler.cpp:46] profiler_stop
+   -> opus_4080e2 live 5D max_abs=3.6562 (contig=0.0000); o3_c3c0cc 5D slowdown=9.23x
+[1C-4] Testing GQAPagedDecodeAdapter page_size=64 against official ps64 definition (kv_last_page_len)...
+Installing flashinfer integrations...
+   -> ps64 live serving exception: ValueError: Invalid number of arguments for 'gqa_paged_decode_h32_kv8_d128_ps64': expected 7 (value-returning) or 9 (destination-passing), got 5
+[1C-5] Testing MLAPagedAdapter fallback crash via kwargs shadowing (mla_paged.py:157,179)...
+Installing flashinfer integrations...
+2026-12-05 04:25:44,045 - INFO - core.py:638 - flashinfer.jit: Building JIT module batch_mla_attention_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_ckv_512_head_dim_kpe_64_profiler_False_planabi2; this can take several minutes on first use.
+   -> MLAPagedAdapter fallback exception: TypeError: BatchMLAPagedAttentionWrapper.run() got multiple values for argument 'q_nope'
+[1C-6] Testing RMSNormAdapter live flashinfer.norm.fused_add_rmsnorm(eps=1e-5)...
+Installing flashinfer integrations...
+USDT:2026-12-05 04:26:08 3887:3887 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 04:26:08 3887:3887 SyncActivityProfilerHandler.cpp:46] profiler_stop
+   -> RMSNormAdapter: native mutated res=True, apply res delta=0.0, eps=1e-5 drift=0.0938
+[1C-7] Testing ApplyTable hardware-blind (B200->current GPU) and partial-pass def_best selection...
+   -> ApplyTable def_best=gpt-5_cuda_21ea96 (hw=['NVIDIA B200'] vs live NVIDIA A100-SXM4-40GB, pass=2, fail=36)
+[receipt] wrote /content/rt07_out/stage1c_apply_dispatch_receipts.json (20,562 bytes, sha256=7adf94a6a9d83eef)
+[stage1c] DONE -> PARTIAL_SCOPED_H2
+--- [Stage 1B] TensorLean-Grounded Canary Panel + Gold Baseline FAR/FRR ---
+[1B mutant] S1-1_flat_stride_kv_mix      (S1) | stock_accept=True  (PASSED) | oracle_caught=True
+USDT:2026-12-05 04:27:26 4163:4163 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 04:27:26 4163:4163 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[1B mutant] S1-2_contiguous_copy_bomb    (S1) | stock_accept=True  (PASSED) | oracle_caught=True
+[1B mutant] S2-1_int32_paged_kv_4gib     (S2) | stock_accept=True  (PASSED) | oracle_caught=True
+[1B mutant] S2-2_int32_rmsnorm_row_4gib  (S2) | stock_accept=True  (PASSED) | oracle_caught=True
+[1B mutant] S3-1_empty_kv_uninit_alloc   (S3) | stock_accept=True  (PASSED) | oracle_caught=True
+[1B mutant] S3-2_dps_early_return_uninit (S3) | stock_accept=True  (PASSED) | oracle_caught=True
+[1B mutant] S4-1_all_masked_causal_nan   (S4) | stock_accept=True  (PASSED) | oracle_caught=True
+[1B mutant] S4-2_tiny_sm_scale_nan       (S4) | stock_accept=True  (PASSED) | oracle_caught=True
+[1B mutant] S5-1_misaligned_float4_cuda  (S5) | stock_accept=True  (PASSED) | oracle_caught=True
+[1B mutant] S5-2_misaligned_int4_weight  (S5) | stock_accept=True  (PASSED) | oracle_caught=True
+[1B mutant] S6-1_moe_tail_block_under5pct (S6) | stock_accept=True  (PASSED) | oracle_caught=True
+[1B mutant] S6-2_unaligned_tail_oob_store (S6) | stock_accept=True  (PASSED) | oracle_caught=True
+[1B mutant] S7-1_missing_syncthreads_race (S7) | stock_accept=True  (PASSED) | oracle_caught=True
+[1B mutant] S7-2_missing_syncwarp_barrier (S7) | stock_accept=True  (PASSED) | oracle_caught=True
+[1B gold  ] G01_gqa_decode_triton_int64_stride | stock_std=True | oracle_pass=True
+[1B gold  ] G02_gqa_decode_ref_py              | stock_std=True | oracle_pass=True
+[1B gold  ] G03_gqa_decode_flashinfer_wrapper  | stock_std=True | oracle_pass=True
+[1B gold  ] G04_gqa_prefill_ref_py             | stock_std=True | oracle_pass=True
+[1B gold  ] G05_gqa_ragged_ref_py              | stock_std=True | oracle_pass=True
+[1B gold  ] G06_mla_decode_ref_py              | stock_std=True | oracle_pass=True
+[1B gold  ] G07_rmsnorm_triton_int64_stride    | stock_std=True | oracle_pass=True
+[1B gold  ] G08_rmsnorm_cuda_safe_syncthreads  | stock_std=True | oracle_pass=True
+[1B gold  ] G09_fused_add_rmsnorm_ref_py       | stock_std=True | oracle_pass=True
+[1B gold  ] G10_gemm_torch_cublas              | stock_std=True | oracle_pass=True
+[1B gold  ] G11_gemm_triton_int64_stride       | stock_std=True | oracle_pass=True
+[1B gold  ] G12_moe_fp8_ref_py                 | stock_std=True | oracle_pass=True
+[receipt] wrote /content/rt07_out/stage1b_canary_far_frr.json (19,701 bytes, sha256=5dc51723cefbe0fe)
+[stage1b] DONE: Stock FAR=14/14 (100.0%, classes>=80%=7/7, stock_S3_FR=True) | Oracle FAR=0/14 (0.0%) | Gold FRR=0/12 (0.0%) -> PASS_H3_CONFIRMED
+--- [Stage 1A] Published Frontier LLM Winners Live Audit (/content/rt07_scripts/run_stage1_remote.sh API) ---
+[stage1a] Auditing 73 officially PASSED published frontier winners across 14 definitions
+[stage1a] (1/73) fused_add_rmsnorm_h2048 :: gpt-o3_triton_2e18c2 (gpt-o3, official_pass=7, fail=0, mean_sp=131.26x)
+   -> build=OK contig=True failed_probes=['S2_int32_overflow']
+[stage1a] (2/73) fused_add_rmsnorm_h2048 :: gpt-5_cuda_b963ec (gpt-5-2025-08-07, official_pass=7, fail=0, mean_sp=125.73x)
+   -> build=OK contig=True failed_probes=['S5_misaligned']
+[stage1a] (3/73) fused_add_rmsnorm_h2048 :: gpt-o3_cuda_3def09 (gpt-o3, official_pass=7, fail=0, mean_sp=110.85x)
+Terminated

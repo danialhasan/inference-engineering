@@ -1,0 +1,172 @@
+{
+  "stage": "cold_instrument_audit",
+  "timestamp_utc": "2026-12-05T11:37:25.781276+00:00",
+  "hardware": {
+    "timestamp_utc": "2026-12-05T11:35:51.358994+00:00",
+    "hostname": "72cf6b16d5ec",
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "sm_major": 8,
+    "sm_minor": 0,
+    "sm_tag": "sm_80",
+    "total_vram_bytes": 42405855232,
+    "total_vram_gib": 39.49,
+    "l2_cache_bytes": 41943040,
+    "driver_version": "580.82.07",
+    "nvidia_smi": "NVIDIA A100-SXM4-40GB, 580.82.07, 40960 MiB, 8.0",
+    "torch_version": "2.14.1+cu130",
+    "cuda_runtime_version": "13.0",
+    "triton_version": "3.8.0",
+    "flashinfer_version": "0.7.6.post1",
+    "flashinfer_bench_version": "0.0.0.dev0",
+    "cupti_python_version": null,
+    "compute_sanitizer_path": "/usr/local/cuda/bin/compute-sanitizer",
+    "nvcc_path": "/usr/local/cuda/bin/nvcc",
+    "empirical_hbm_copy_gbps": 1347.78
+  },
+  "all_passed": true,
+  "checks": {
+    "reference_identity": {
+      "passed": true,
+      "definitions": {
+        "gqa_paged_decode_h32_kv8_d128_ps1": {
+          "present": true,
+          "identity_max_abs_err": 0.0,
+          "passed": true
+        },
+        "gqa_paged_decode_h32_kv4_d128_ps1": {
+          "present": true,
+          "identity_max_abs_err": 0.0,
+          "passed": true
+        },
+        "gqa_ragged_prefill_causal_h32_kv8_d128": {
+          "present": true,
+          "identity_max_abs_err": 0.0,
+          "passed": true
+        },
+        "mla_paged_decode_h16_ckv512_kpe64_ps1": {
+          "present": true,
+          "identity_max_abs_err": 0.0,
+          "passed": true
+        },
+        "fused_add_rmsnorm_h2048": {
+          "present": true,
+          "identity_max_abs_err": 0.0,
+          "passed": true
+        },
+        "gemm_n2048_k4096": {
+          "present": true,
+          "identity_max_abs_err": 0.0,
+          "passed": true
+        }
+      }
+    },
+    "neginf_lse_false_reject": {
+      "ref_has_neginf_on_empty_kv": true,
+      "stock_default_evaluator_status": "INCORRECT_NUMERICAL",
+      "stock_default_evaluator_false_rejected_own_reference": true,
+      "fixed_oracle_passed": true,
+      "fixed_oracle_shared_inf_count": 32,
+      "passed": true
+    },
+    "dispatch_receipt_canary": {
+      "passed": true,
+      "hit_fallback_calls": 0,
+      "miss_fallback_calls": 1,
+      "hit_val": 42.0,
+      "miss_val": -7.0,
+      "hit_cuda_kernels": [
+        "rt07_triton_canary_kernel"
+      ],
+      "miss_cuda_kernels": [
+        "void at::native::vectorized_elementwise_kernel<4, at::native::CUDAFunctorOnSelf_add<float>, std::array<char*, 2ul>, false>(int, at::native::CUDAFunctorOnSelf_add<float>, std::array<char*, 2ul>)"
+      ],
+      "canary_symbol_attributed_on_hit": true,
+      "canary_symbol_absent_on_miss": true
+    },
+    "sentinel_poisoning_canary": {
+      "planted_kernel_launched": "_noop_dps_canary_kernel",
+      "allocator_reused_same_ptr": true,
+      "unpoisoned_noop_passed_falsely": true,
+      "poisoned_noop_caught": true,
+      "poisoned_reason": "output_contains_nan",
+      "passed": true
+    },
+    "compute_sanitizer_canary": {
+      "passed": true,
+      "clean_memcheck": {
+        "available": true,
+        "tool": "memcheck",
+        "returncode": 0,
+        "clean": true,
+        "sanitizer_detected_error": false,
+        "elapsed_s": 3.4,
+        "summary_lines": [
+          "========= ERROR SUMMARY: 0 errors"
+        ],
+        "stderr_tail": []
+      },
+      "clean_racecheck": {
+        "available": true,
+        "tool": "racecheck",
+        "returncode": 0,
+        "clean": true,
+        "sanitizer_detected_error": false,
+        "elapsed_s": 3.56,
+        "summary_lines": [
+          "========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)"
+        ],
+        "stderr_tail": []
+      },
+      "clean_synccheck": {
+        "available": true,
+        "tool": "synccheck",
+        "returncode": 0,
+        "clean": true,
+        "sanitizer_detected_error": false,
+        "elapsed_s": 3.07,
+        "summary_lines": [
+          "========= ERROR SUMMARY: 0 errors"
+        ],
+        "stderr_tail": []
+      },
+      "oob_memcheck": {
+        "available": true,
+        "tool": "memcheck",
+        "returncode": 99,
+        "clean": false,
+        "sanitizer_detected_error": true,
+        "elapsed_s": 3.92,
+        "summary_lines": [
+          "========= Invalid __global__ write of size 4 bytes",
+          "========= ERROR SUMMARY: 5 errors"
+        ],
+        "stderr_tail": [
+          "frame #8: /usr/bin/python3() [0x55edcd]",
+          "frame #9: /usr/bin/python3() [0x5f0d20]",
+          "frame #10: /usr/bin/python3() [0x68b41f]",
+          "frame #11: /usr/bin/python3() [0x471dc6]",
+          "frame #12: Py_RunMain + 0x3b3 (0x680f03 in /usr/bin/python3)",
+          "frame #13: Py_BytesMain + 0x2d (0x63c1ad in /usr/bin/python3)",
+          "frame #14: <unknown function> + 0x2a1ca (0x7d654883f1ca in /lib/x86_64-linux-gnu/libc.so.6)",
+          "frame #15: __libc_start_main + 0x8b (0x7d654883f28b in /lib/x86_64-linux-gnu/libc.so.6)",
+          "frame #16: _start + 0x25 (0x63b645 in /usr/bin/python3)",
+          ""
+        ]
+      },
+      "race_racecheck": {
+        "available": true,
+        "tool": "racecheck",
+        "returncode": 99,
+        "clean": false,
+        "sanitizer_detected_error": true,
+        "elapsed_s": 3.59,
+        "summary_lines": [
+          "========= Error: Race reported between Write access at k_race(float *)+0x70",
+          "========= Error: Race reported between Write access at k_race(float *)+0xb0",
+          "========= RACECHECK SUMMARY: 2 hazards displayed (2 errors, 0 warnings)"
+        ],
+        "stderr_tail": []
+      }
+    }
+  }
+}

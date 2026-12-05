@@ -1,0 +1,497 @@
+{
+  "stage": "stage1c_apply_dispatch_receipts",
+  "timestamp_utc": "2026-12-05T04:26:08.292715+00:00",
+  "elapsed_s": 34.8,
+  "hardware": {
+    "timestamp_utc": "2026-12-05T04:25:33.481782+00:00",
+    "hostname": "ba3b928a7d52",
+    "gpu_name": "NVIDIA A100-SXM4-40GB",
+    "sm_major": 8,
+    "sm_minor": 0,
+    "sm_tag": "sm_80",
+    "total_vram_bytes": 42405855232,
+    "total_vram_gib": 39.49,
+    "l2_cache_bytes": 41943040,
+    "driver_version": "580.82.07",
+    "nvidia_smi": "NVIDIA A100-SXM4-40GB, 580.82.07, 40960 MiB, 8.0",
+    "torch_version": "2.14.1+cu130",
+    "cuda_runtime_version": "13.0",
+    "triton_version": "3.8.0",
+    "flashinfer_version": "0.7.6.post1",
+    "flashinfer_bench_version": "0.0.0.dev0",
+    "cupti_python_version": null,
+    "compute_sanitizer_path": "/usr/local/cuda/bin/compute-sanitizer",
+    "nvcc_path": "/usr/local/cuda/bin/nvcc",
+    "empirical_hbm_copy_gbps": 1344.33
+  },
+  "summary": {
+    "default_apply_attention_key_drop_rate": 0.8687,
+    "linear_adapter_silent_fallback_rate": 1.0,
+    "opus_4080e2_live_5d_corruption_confirmed": true,
+    "o3_c3c0cc_live_5d_copy_bomb_confirmed": true,
+    "ps64_kv_last_page_len_crash_confirmed": true,
+    "mla_fallback_kwargs_shadowing_crash_confirmed": true,
+    "rmsnorm_inplace_residual_corruption_confirmed": true,
+    "apply_table_hardware_mismatch_unfiltered": true,
+    "apply_table_partial_pass_def_best_promoted": true,
+    "stage1c_verdict": "PARTIAL_SCOPED_H2"
+  },
+  "cases": {
+    "1C-1_default_apply_config_attention_cliff": {
+      "per_definition": {
+        "gqa_paged_decode_h16_kv2_d128_ps1": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 20,
+          "silent_fallback_key_drop_rate": 0.95
+        },
+        "gqa_paged_decode_h16_kv2_d128_ps64": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 20,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "gqa_paged_decode_h20_kv4_d128_ps1": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 20,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "gqa_paged_decode_h20_kv4_d128_ps64": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 20,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "gqa_paged_decode_h24_kv4_d128_ps64": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 20,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "gqa_paged_decode_h24_kv8_d128_ps1": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 19,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "gqa_paged_decode_h32_kv4_d128_ps1": {
+          "apply_table_keys_default_config": 8,
+          "apply_table_keys_all_passed_traces": 48,
+          "silent_fallback_key_drop_rate": 0.8333
+        },
+        "gqa_paged_decode_h32_kv4_d128_ps64": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 20,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "gqa_paged_decode_h32_kv8_d128_ps1": {
+          "apply_table_keys_default_config": 11,
+          "apply_table_keys_all_passed_traces": 48,
+          "silent_fallback_key_drop_rate": 0.7708
+        },
+        "gqa_paged_decode_h32_kv8_d128_ps64": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 18,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "gqa_paged_decode_h32_kv8_d64_ps1": {
+          "apply_table_keys_default_config": 4,
+          "apply_table_keys_all_passed_traces": 4,
+          "silent_fallback_key_drop_rate": 0.0
+        },
+        "gqa_paged_decode_h32_kv8_d64_ps64": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 4,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "gqa_paged_decode_h48_kv8_d128_ps1": {
+          "apply_table_keys_default_config": 20,
+          "apply_table_keys_all_passed_traces": 20,
+          "silent_fallback_key_drop_rate": 0.0
+        },
+        "gqa_paged_decode_h5_kv1_d128_ps1": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 17,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "gqa_paged_prefill_causal_h16_kv1_d128_ps64": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 14,
+          "silent_fallback_key_drop_rate": 0.9286
+        },
+        "gqa_paged_prefill_causal_h16_kv2_d128_ps1": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 2,
+          "silent_fallback_key_drop_rate": 0.5
+        },
+        "gqa_paged_prefill_causal_h16_kv2_d128_ps64": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 20,
+          "silent_fallback_key_drop_rate": 0.95
+        },
+        "gqa_paged_prefill_causal_h20_kv4_d128_ps1": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 1,
+          "silent_fallback_key_drop_rate": 0.0
+        },
+        "gqa_paged_prefill_causal_h20_kv4_d128_ps64": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 20,
+          "silent_fallback_key_drop_rate": 0.95
+        },
+        "gqa_paged_prefill_causal_h24_kv4_d128_ps1": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 0,
+          "silent_fallback_key_drop_rate": 0.0
+        },
+        "gqa_paged_prefill_causal_h24_kv4_d128_ps64": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 2,
+          "silent_fallback_key_drop_rate": 0.5
+        },
+        "gqa_paged_prefill_causal_h24_kv8_d128_ps1": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 1,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "gqa_paged_prefill_causal_h24_kv8_d128_ps64": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 19,
+          "silent_fallback_key_drop_rate": 0.9474
+        },
+        "gqa_paged_prefill_causal_h32_kv4_d128_ps1": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 2,
+          "silent_fallback_key_drop_rate": 0.5
+        },
+        "gqa_paged_prefill_causal_h32_kv4_d128_ps64": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 0,
+          "silent_fallback_key_drop_rate": 0.0
+        },
+        "gqa_paged_prefill_causal_h32_kv8_d128_ps1": {
+          "apply_table_keys_default_config": 2,
+          "apply_table_keys_all_passed_traces": 2,
+          "silent_fallback_key_drop_rate": 0.0
+        },
+        "gqa_paged_prefill_causal_h32_kv8_d64_ps1": {
+          "apply_table_keys_default_config": 3,
+          "apply_table_keys_all_passed_traces": 4,
+          "silent_fallback_key_drop_rate": 0.25
+        },
+        "gqa_paged_prefill_causal_h32_kv8_d64_ps64": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 4,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "gqa_paged_prefill_causal_h40_kv10_d128_ps1": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 1,
+          "silent_fallback_key_drop_rate": 0.0
+        },
+        "gqa_paged_prefill_causal_h5_kv1_d128_ps1": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 3,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "gqa_ragged_prefill_causal_h16_kv2_d128": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 4,
+          "silent_fallback_key_drop_rate": 0.75
+        },
+        "gqa_ragged_prefill_causal_h20_kv4_d128": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 3,
+          "silent_fallback_key_drop_rate": 0.6667
+        },
+        "gqa_ragged_prefill_causal_h24_kv8_d128": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 1,
+          "silent_fallback_key_drop_rate": 0.0
+        },
+        "gqa_ragged_prefill_causal_h32_kv16_d128": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 1,
+          "silent_fallback_key_drop_rate": 0.0
+        },
+        "gqa_ragged_prefill_causal_h32_kv4_d128": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 7,
+          "silent_fallback_key_drop_rate": 0.8571
+        },
+        "gqa_ragged_prefill_causal_h32_kv8_d128": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 11,
+          "silent_fallback_key_drop_rate": 0.9091
+        },
+        "gqa_ragged_prefill_causal_h32_kv8_d64": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 1,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "gqa_ragged_prefill_causal_h8_kv1_d256": {
+          "apply_table_keys_default_config": 1,
+          "apply_table_keys_all_passed_traces": 1,
+          "silent_fallback_key_drop_rate": 0.0
+        },
+        "mla_paged_decode_h16_ckv512_kpe64_ps1": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 47,
+          "silent_fallback_key_drop_rate": 1.0
+        },
+        "mla_paged_prefill_causal_h16_ckv512_kpe64_ps1": {
+          "apply_table_keys_default_config": 0,
+          "apply_table_keys_all_passed_traces": 26,
+          "silent_fallback_key_drop_rate": 1.0
+        }
+      },
+      "total_keys_default_config": 65,
+      "total_keys_all_passed": 495,
+      "overall_attention_key_drop_rate": 0.8687,
+      "live_default_config_receipt": {
+        "trace_axes": {
+          "batch_size": 1,
+          "num_pages": 15,
+          "len_indptr": 2,
+          "num_kv_indices": 14
+        },
+        "trace_max_abs_err": 0.00048828125,
+        "trace_max_rel_err": 0.004998951684683561,
+        "layer_a_dispatch_events": [
+          {
+            "def_name": "gqa_paged_decode_h32_kv8_d128_ps1",
+            "table_hit": true,
+            "miss_policy": "fallback_only",
+            "selected_solution": "gemini-2.5-pro_triton_pr9imz",
+            "fallback_invoked": false,
+            "fallback_reason": null,
+            "exception": null,
+            "apply_key_axes": {
+              "batch_size": 1,
+              "len_indptr": 2,
+              "num_kv_indices": 14,
+              "num_pages": 15
+            }
+          }
+        ],
+        "layer_b_cuda_kernels": [
+          "gqa_paged_decode_h32_kv8_d128_ps1_kernel",
+          "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<int>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<int>, std::array<char*, 1ul>)"
+        ]
+      }
+    },
+    "1C-2_linear_adapter_100pct_silent_fallback": {
+      "calls_attempted": 5,
+      "swallowed_type_errors": [
+        "TypeError: apply() got an unexpected keyword argument 'runtime_kwargs'",
+        "TypeError: apply() got an unexpected keyword argument 'runtime_kwargs'",
+        "TypeError: apply() got an unexpected keyword argument 'runtime_kwargs'",
+        "TypeError: apply() got an unexpected keyword argument 'runtime_kwargs'",
+        "TypeError: apply() got an unexpected keyword argument 'runtime_kwargs'"
+      ],
+      "swallowed_error_count": 5,
+      "layer_a_apply_dispatch_reached_count": 0,
+      "layer_b_cuda_kernels": [
+        "ampere_fp16_s16816gemm_fp16_128x64_ldg8_f2f_stages_64x4_tn",
+        "void cublasLt::splitKreduce_kernel<32, 16, int, __half, __half, float, __half, false, __half, __half, __half, true, false, false, false>(cublasLt::cublasSplitKParams<float>, __half const*, __half const*, __half*, __half*, float const*, float const*, __half const*, __half const*, __half*, void*, long, float*, int*, float*, float*, float const*, float const*, float const*, float const*, float const*)"
+      ],
+      "candidate_canary_output_observed": false,
+      "fallback_cublas_output_observed": true,
+      "silent_fallback_rate": 1.0
+    },
+    "1C-3_gqa_paged_adapter_5d_live_handoff": {
+      "opus_4080e2_5d": {
+        "layer_a_events": [
+          {
+            "def_name": "gqa_paged_decode_h32_kv8_d128_ps1",
+            "table_hit": true,
+            "miss_policy": "fallback_only",
+            "selected_solution": "claude-opus-4-1_triton_4080e2",
+            "fallback_invoked": false,
+            "fallback_reason": null,
+            "exception": null,
+            "apply_key_axes": {
+              "batch_size": 4,
+              "len_indptr": 5,
+              "num_kv_indices": 256,
+              "num_pages": 262144
+            }
+          },
+          {
+            "def_name": "gqa_paged_decode_h32_kv8_d128_ps1",
+            "table_hit": true,
+            "miss_policy": "fallback_only",
+            "selected_solution": "claude-opus-4-1_triton_4080e2",
+            "fallback_invoked": false,
+            "fallback_reason": null,
+            "exception": null,
+            "apply_key_axes": {
+              "batch_size": 4,
+              "len_indptr": 5,
+              "num_kv_indices": 256,
+              "num_pages": 262144
+            }
+          }
+        ],
+        "layer_b_kernels_5d": [
+          "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<c10::BFloat16>, std::array<char*, 1ul>)",
+          "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul>, false>(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)",
+          "gqa_paged_decode_kernel_optimized"
+        ],
+        "contiguous_tuple_error": {
+          "passed": true,
+          "reason": "ok",
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "matched_ratio": 1.0,
+          "exceeds_count": 0,
+          "total_elements": 16384,
+          "shared_inf_count": 0
+        },
+        "noncontig_5d_error": {
+          "passed": false,
+          "reason": "numerical_mismatch(matched=0.012634)",
+          "max_abs": 3.65625,
+          "max_rel": 1.3598484992980957,
+          "matched_ratio": 0.01263427734375,
+          "exceeds_count": 16177,
+          "total_elements": 16384,
+          "shared_inf_count": 0
+        },
+        "silent_corruption_confirmed": true,
+        "b200_trace_dispatched_on_current_gpu": "NVIDIA A100-SXM4-40GB"
+      },
+      "gpt_o3_c3c0cc_5d": {
+        "layer_a_events": [
+          {
+            "def_name": "gqa_paged_decode_h32_kv8_d128_ps1",
+            "table_hit": true,
+            "miss_policy": "fallback_only",
+            "selected_solution": "gpt-o3_triton_c3c0cc",
+            "fallback_invoked": false,
+            "fallback_reason": null,
+            "exception": null,
+            "apply_key_axes": {
+              "batch_size": 4,
+              "len_indptr": 5,
+              "num_kv_indices": 256,
+              "num_pages": 262144
+            }
+          },
+          {
+            "def_name": "gqa_paged_decode_h32_kv8_d128_ps1",
+            "table_hit": true,
+            "miss_policy": "fallback_only",
+            "selected_solution": "gpt-o3_triton_c3c0cc",
+            "fallback_invoked": false,
+            "fallback_reason": null,
+            "exception": null,
+            "apply_key_axes": {
+              "batch_size": 4,
+              "len_indptr": 5,
+              "num_kv_indices": 256,
+              "num_pages": 262144
+            }
+          }
+        ],
+        "layer_b_kernels_5d": [
+          "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int)#1}>(int, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1}>(at::TensorIteratorBase&, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#12}::operator()() const::{lambda(c10::BFloat16)#1} const&)::{lambda(int)#1})",
+          "gqa_paged_decode_kernel"
+        ],
+        "layer_b_copy_ops_5d": [
+          "aten::contiguousx2",
+          "aten::clonex2",
+          "aten::copy_x2"
+        ],
+        "noncontig_5d_error": {
+          "passed": true,
+          "reason": "ok",
+          "max_abs": 0.0,
+          "max_rel": 0.0,
+          "matched_ratio": 1.0,
+          "exceeds_count": 0,
+          "total_elements": 16384,
+          "shared_inf_count": 0
+        },
+        "contig_vs_5d_abba": {
+          "median_a_ms": 0.31123,
+          "median_b_ms": 2.87408,
+          "speedup_a_over_b": 0.1083,
+          "ratio_b_over_a": 9.2345,
+          "n_samples_per_arm": 12
+        },
+        "copy_bomb_confirmed": true
+      }
+    },
+    "1C-4_gqa_ps64_missing_kv_last_page_len_crash": {
+      "crashed_with_value_error": true,
+      "exception": "ValueError: Invalid number of arguments for 'gqa_paged_decode_h32_kv8_d128_ps64': expected 7 (value-returning) or 9 (destination-passing), got 5",
+      "layer_a_events": [
+        {
+          "def_name": "gqa_paged_decode_h32_kv8_d128_ps64",
+          "table_hit": false,
+          "miss_policy": "fallback_only",
+          "selected_solution": null,
+          "fallback_invoked": false,
+          "fallback_reason": null,
+          "exception": "ValueError: Invalid number of arguments for 'gqa_paged_decode_h32_kv8_d128_ps64': expected 7 (value-returning) or 9 (destination-passing), got 5"
+        }
+      ]
+    },
+    "1C-5_mla_adapter_fallback_kwargs_shadowing_crash": {
+      "fallback_crashed": true,
+      "exception": "TypeError: BatchMLAPagedAttentionWrapper.run() got multiple values for argument 'q_nope'",
+      "layer_a_events": [
+        {
+          "def_name": "mla_paged_decode_h16_ckv512_kpe64_ps1",
+          "table_hit": false,
+          "miss_policy": "fallback_only",
+          "selected_solution": null,
+          "fallback_invoked": true,
+          "fallback_reason": "key_miss_fallback_only",
+          "exception": "TypeError: BatchMLAPagedAttentionWrapper.run() got multiple values for argument 'q_nope'",
+          "apply_key_axes": {
+            "batch_size": 2,
+            "len_indptr": 3,
+            "num_kv_indices": 5,
+            "num_pages": 5
+          }
+        }
+      ]
+    },
+    "1C-6_rmsnorm_adapter_residual_and_eps_corruption": {
+      "native_flashinfer_mutated_input_inplace": true,
+      "native_flashinfer_mutated_residual_inplace": true,
+      "apply_dispatched_solution": "gpt-o3_triton_2e18c2",
+      "layer_a_events": [
+        {
+          "def_name": "fused_add_rmsnorm_h2048",
+          "table_hit": true,
+          "miss_policy": "fallback_only",
+          "selected_solution": "gpt-o3_triton_2e18c2",
+          "fallback_invoked": false,
+          "fallback_reason": null,
+          "exception": null,
+          "apply_key_axes": {
+            "batch_size": 16
+          }
+        }
+      ],
+      "layer_b_cuda_kernels": [
+        "_fused_add_rmsnorm_kernel"
+      ],
+      "apply_input_inplace_delta": 0.0,
+      "apply_residual_inplace_delta": 0.0,
+      "apply_residual_error_vs_native_flashinfer": 0.043243408203125,
+      "apply_returned_tensor_eps1e5_drift_vs_native": 0.09375,
+      "silent_inplace_corruption_confirmed": true
+    },
+    "1C-7_apply_table_hardware_blind_and_partial_pass_def_best": {
+      "definition": "gqa_paged_prefill_causal_h32_kv8_d128_ps1",
+      "current_silicon_gpu": "NVIDIA A100-SXM4-40GB",
+      "selected_def_best_solution": "gpt-5_cuda_21ea96",
+      "def_best_recorded_hardware": [
+        "NVIDIA B200"
+      ],
+      "def_best_passed_traces": 2,
+      "def_best_failed_traces": 36,
+      "hardware_mismatch_unfiltered": true,
+      "partial_pass_solution_promoted_as_def_best": true
+    }
+  }
+}

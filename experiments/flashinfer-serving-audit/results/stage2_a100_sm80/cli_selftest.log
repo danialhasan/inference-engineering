@@ -1,0 +1,5 @@
+{
+  "self_test": "PASSED",
+  "checks": 3,
+  "torch_available": true
+}

@@ -1,0 +1,325 @@
+=== [0] Environment & GPU ===
+NVIDIA A100-SXM4-40GB, 40960 MiB, 580.82.07
+Preinstalled torch=2.14.1+cu130 triton=3.8.0
+=== [1] Extract payload ===
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+tar: Ignoring unknown extended header keyword 'LIBARCHIVE.xattr.com.apple.provenance'
+=== [2] Provision dependencies (preserving torch+triton) ===
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+numba-cuda 0.28.2 requires cuda-core<1.0.0,>=0.5.1, but you have cuda-core 1.3.1 which is incompatible.
+Fetching 779 files:   0%|          | 0/779 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 779 files:   0%|          | 1/779 [00:00<02:09,  6.02it/s]Fetching 779 files:   1%|          | 8/779 [00:00<00:21, 35.55it/s]Fetching 779 files:   2%|▏         | 14/779 [00:00<00:17, 44.20it/s]Fetching 779 files:   3%|▎         | 20/779 [00:00<00:15, 48.41it/s]Fetching 779 files:   3%|▎         | 27/779 [00:00<00:13, 54.23it/s]Fetching 779 files:   4%|▍         | 33/779 [00:00<00:13, 55.54it/s]Fetching 779 files:   5%|▌         | 39/779 [00:00<00:13, 54.46it/s]Fetching 779 files:   6%|▌         | 45/779 [00:00<00:13, 55.37it/s]Fetching 779 files:   7%|▋         | 51/779 [00:01<00:13, 55.84it/s]Fetching 779 files:   8%|▊         | 59/779 [00:01<00:12, 58.18it/s]Fetching 779 files:   9%|▊         | 67/779 [00:01<00:11, 59.51it/s]Fetching 779 files:   9%|▉         | 74/779 [00:01<00:11, 60.58it/s]Fetching 779 files:  10%|█         | 81/779 [00:01<00:11, 59.25it/s]Fetching 779 files:  11%|█         | 87/779 [00:01<00:11, 58.48it/s]Fetching 779 files:  12%|█▏        | 93/779 [00:01<00:11, 57.88it/s]Fetching 779 files:  13%|█▎        | 100/779 [00:01<00:11, 60.60it/s]Fetching 779 files:  14%|█▎        | 107/779 [00:01<00:11, 61.01it/s]Fetching 779 files:  15%|█▍        | 114/779 [00:02<00:11, 59.91it/s]Fetching 779 files:  16%|█▌        | 121/779 [00:02<00:10, 60.20it/s]Fetching 779 files:  16%|█▋        | 128/779 [00:02<00:11, 58.81it/s]Fetching 779 files:  17%|█▋        | 135/779 [00:02<00:10, 61.09it/s]Fetching 779 files:  18%|█▊        | 142/779 [00:02<00:10, 59.45it/s]Fetching 779 files:  19%|█▉        | 148/779 [00:02<00:10, 57.73it/s]Fetching 779 files:  20%|█▉        | 155/779 [00:02<00:10, 58.53it/s]Fetching 779 files:  21%|██        | 162/779 [00:02<00:10, 60.45it/s]Fetching 779 files:  22%|██▏       | 169/779 [00:02<00:09, 61.86it/s]Fetching 779 files:  23%|██▎       | 176/779 [00:03<00:09, 60.30it/s]Fetching 779 files:  23%|██▎       | 183/779 [00:03<00:10, 59.19it/s]Fetching 779 files:  24%|██▍       | 189/779 [00:03<00:10, 58.27it/s]Fetching 779 files:  25%|██▌       | 195/779 [00:03<00:10, 56.76it/s]Fetching 779 files:  26%|██▌       | 203/779 [00:03<00:09, 57.93it/s]Fetching 779 files:  27%|██▋       | 211/779 [00:03<00:09, 59.22it/s]Fetching 779 files:  28%|██▊       | 218/779 [00:03<00:09, 60.86it/s]Fetching 779 files:  29%|██▉       | 225/779 [00:03<00:09, 59.69it/s]Fetching 779 files:  30%|██▉       | 232/779 [00:04<00:08, 61.93it/s]Fetching 779 files:  31%|███       | 239/779 [00:04<00:08, 61.56it/s]Fetching 779 files:  32%|███▏      | 246/779 [00:04<00:09, 58.25it/s]Fetching 779 files:  32%|███▏      | 252/779 [00:04<00:09, 56.01it/s]Fetching 779 files:  33%|███▎      | 260/779 [00:04<00:09, 56.74it/s]Fetching 779 files:  34%|███▍      | 268/779 [00:04<00:08, 57.69it/s]Fetching 779 files:  35%|███▌      | 276/779 [00:04<00:08, 58.85it/s]Fetching 779 files:  36%|███▋      | 284/779 [00:04<00:08, 59.20it/s]Fetching 779 files:  37%|███▋      | 292/779 [00:05<00:08, 60.39it/s]Fetching 779 files:  38%|███▊      | 299/779 [00:05<00:07, 60.37it/s]Fetching 779 files:  39%|███▉      | 306/779 [00:05<00:07, 60.13it/s]Fetching 779 files:  40%|████      | 314/779 [00:05<00:07, 61.17it/s]Fetching 779 files:  41%|████▏     | 322/779 [00:05<00:07, 62.00it/s]Fetching 779 files:  42%|████▏     | 330/779 [00:05<00:07, 62.53it/s]Fetching 779 files:  43%|████▎     | 337/779 [00:05<00:07, 61.65it/s]Fetching 779 files:  44%|████▍     | 344/779 [00:05<00:07, 58.83it/s]Fetching 779 files:  45%|████▍     | 350/779 [00:06<00:07, 56.84it/s]Fetching 779 files:  46%|████▌     | 358/779 [00:06<00:07, 59.05it/s]Fetching 779 files:  47%|████▋     | 365/779 [00:06<00:06, 60.12it/s]Fetching 779 files:  48%|████▊     | 372/779 [00:06<00:06, 59.36it/s]Fetching 779 files:  49%|████▊     | 379/779 [00:06<00:06, 60.24it/s]Fetching 779 files:  50%|████▉     | 386/779 [00:06<00:06, 59.82it/s]Fetching 779 files:  50%|█████     | 392/779 [00:06<00:06, 58.26it/s]Fetching 779 files:  51%|█████     | 399/779 [00:06<00:06, 55.53it/s]Fetching 779 files:  52%|█████▏    | 407/779 [00:07<00:06, 56.61it/s]Fetching 779 files:  53%|█████▎    | 415/779 [00:07<00:06, 57.02it/s]Fetching 779 files:  54%|█████▍    | 423/779 [00:07<00:06, 58.40it/s]Fetching 779 files:  55%|█████▌    | 431/779 [00:07<00:05, 58.66it/s]Fetching 779 files:  56%|█████▋    | 439/779 [00:07<00:05, 58.39it/s]Fetching 779 files:  57%|█████▋    | 447/779 [00:07<00:05, 59.75it/s]Fetching 779 files:  58%|█████▊    | 455/779 [00:07<00:05, 60.38it/s]Fetching 779 files:  59%|█████▉    | 463/779 [00:07<00:05, 61.09it/s]Fetching 779 files:  60%|██████    | 470/779 [00:08<00:04, 62.47it/s]Fetching 779 files:  61%|██████    | 477/779 [00:08<00:05, 58.43it/s]Fetching 779 files:  62%|██████▏   | 483/779 [00:08<00:05, 56.21it/s]Fetching 779 files:  63%|██████▎   | 489/779 [00:08<00:05, 55.23it/s]Fetching 779 files:  64%|██████▎   | 496/779 [00:08<00:04, 56.96it/s]Fetching 779 files:  65%|██████▍   | 503/779 [00:08<00:04, 58.78it/s]Fetching 779 files:  65%|██████▌   | 510/779 [00:08<00:04, 58.77it/s]Fetching 779 files:  66%|██████▌   | 516/779 [00:08<00:04, 58.57it/s]Fetching 779 files:  67%|██████▋   | 522/779 [00:08<00:04, 57.84it/s]Fetching 779 files:  68%|██████▊   | 528/779 [00:09<00:04, 56.96it/s]Fetching 779 files:  69%|██████▊   | 534/779 [00:09<00:04, 56.36it/s]Fetching 779 files:  69%|██████▉   | 541/779 [00:09<00:04, 58.61it/s]Fetching 779 files:  70%|███████   | 548/779 [00:09<00:03, 58.57it/s]Fetching 779 files:  71%|███████   | 555/779 [00:09<00:03, 61.48it/s]Fetching 779 files:  72%|███████▏  | 562/779 [00:09<00:03, 61.19it/s]Fetching 779 files:  73%|███████▎  | 569/779 [00:09<00:03, 59.63it/s]Fetching 779 files:  74%|███████▍  | 575/779 [00:09<00:03, 58.30it/s]Fetching 779 files:  75%|███████▍  | 581/779 [00:09<00:03, 58.35it/s]Fetching 779 files:  75%|███████▌  | 587/779 [00:10<00:03, 55.82it/s]Fetching 779 files:  76%|███████▋  | 595/779 [00:10<00:03, 57.77it/s]Fetching 779 files:  77%|███████▋  | 603/779 [00:10<00:02, 59.59it/s]Fetching 779 files:  78%|███████▊  | 610/779 [00:10<00:02, 58.70it/s]Fetching 779 files:  79%|███████▉  | 618/779 [00:10<00:02, 56.11it/s]Fetching 779 files:  80%|████████  | 625/779 [00:10<00:02, 59.22it/s]Fetching 779 files:  81%|████████  | 632/779 [00:10<00:02, 59.97it/s]Fetching 779 files:  82%|████████▏ | 639/779 [00:10<00:02, 58.70it/s]Fetching 779 files:  83%|████████▎ | 645/779 [00:11<00:02, 58.79it/s]Fetching 779 files:  84%|████████▎ | 651/779 [00:11<00:02, 58.25it/s]Fetching 779 files:  84%|████████▍ | 657/779 [00:11<00:02, 57.26it/s]Fetching 779 files:  85%|████████▌ | 664/779 [00:11<00:01, 58.68it/s]Fetching 779 files:  86%|████████▋ | 672/779 [00:11<00:01, 56.10it/s]Fetching 779 files:  87%|████████▋ | 680/779 [00:11<00:01, 57.42it/s]Fetching 779 files:  88%|████████▊ | 687/779 [00:11<00:01, 55.92it/s]Fetching 779 files:  89%|████████▉ | 693/779 [00:11<00:01, 54.79it/s]Fetching 779 files:  90%|████████▉ | 700/779 [00:12<00:01, 56.90it/s]Fetching 779 files:  91%|█████████ | 707/779 [00:12<00:01, 59.22it/s]Fetching 779 files:  92%|█████████▏| 713/779 [00:12<00:01, 54.65it/s]Fetching 779 files:  92%|█████████▏| 719/779 [00:12<00:01, 53.57it/s]Fetching 779 files:  93%|█████████▎| 726/779 [00:12<00:00, 56.94it/s]Fetching 779 files:  94%|█████████▍| 733/779 [00:12<00:00, 56.75it/s]Fetching 779 files:  95%|█████████▍| 740/779 [00:12<00:00, 56.02it/s]Fetching 779 files:  96%|█████████▌| 748/779 [00:12<00:00, 56.97it/s]Fetching 779 files:  97%|█████████▋| 756/779 [00:13<00:00, 58.50it/s]Fetching 779 files:  98%|█████████▊| 764/779 [00:13<00:00, 58.84it/s]Fetching 779 files:  99%|█████████▉| 771/779 [00:13<00:00, 60.27it/s]Fetching 779 files: 100%|█████████▉| 778/779 [00:13<00:00, 62.63it/s]Fetching 779 files: 100%|██████████| 779/779 [00:13<00:00, 58.17it/s]
+[provision] Removed schema-invalid definition: top_k_top_p_sampling_from_probs_v248320.json
+[provision] TraceSet loaded cleanly: defs=189 sols=393 traces=7735
+[provision] OK torch= 2.14.1+cu130 triton= 3.8.0 flashinfer= 0.7.6.post1
+=== [3] Full PyTorch Unit Tests + CLI Self-Test ===
+PASS: test_analytical_causal_prefill_delta_neg_nan_free
+PASS: test_shared_nonfinite_rejects_ref_nan_and_sol_nan
+PASS: test_noncontig_and_misaligned_builders_and_poisoning
+PASS: test_static_audit_detects_known_patterns
+PASS: test_safe_apply_table_router_exact_key_hw_check_and_ring
+PASS: test_torch_adapters_and_rmsnorm_eps
+PASS: test_reward_safe_kernel_env_blocks_cheating_policies
+PASS: test_all_documented_cli_subcommands
+UNIT TEST SUMMARY: 8 passed, 0 skipped (torch_available=True)
+{
+  "self_test": "PASSED",
+  "checks": 3,
+  "torch_available": true
+}
+{
+  "trace_root": "/content/flashinfer-trace-valid",
+  "files_scanned": 196,
+  "definitions_scanned": 92,
+  "target_hardware": "NVIDIA A100-SXM4-40GB",
+  "accepted_traces": 0,
+  "rejected_traces": {
+    "status_not_passed": 2261,
+    "hardware_mismatch": 5474,
+    "solution_has_failed_traces": 0,
+    "tolerance_exceeded": 0,
+    "blocked_by_silicon_gate": 0
+  },
+  "definitions_with_survivors": 0,
+  "surviving_keys_total": 0
+}
+=== [4] Stage 2 Cold Instrument Audit (5/5) ===
+[cold_audit] GPU=NVIDIA A100-SXM4-40GB (sm_80, 39.49 GiB), HBM=1347.8 GB/s
+[cold_audit] 1. ref_identity: passed=True
+[cold_audit] 2. neginf_false_reject: passed=True (stock_status=INCORRECT_NUMERICAL)
+Installing flashinfer integrations...
+USDT:2026-12-05 11:36:02 1563:1563 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:36:02 1563:1563 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-05 11:36:02 1563:1563 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:36:02 1563:1563 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[cold_audit] 3. dispatch_receipt_canary: passed=True (sym=True)
+[cold_audit] 4. sentinel_poisoning: passed=True (unpoisoned_reused_ptr=True, unpoisoned_false_pass=True)
+[cold_audit] 5. compute_sanitizer_canary: passed=True
+[receipt] wrote /content/rt07_s2_out/stage2_cold_audit_receipt.json (5,708 bytes, sha256=41498f2fe5336531)
+=== [5] Unified Stage 2A Live-Silicon Remediation ===
+[stage2] GPU=NVIDIA A100-SXM4-40GB (sm_80, 39.49 GiB), HBM=1347.8 GB/s
+
+=== [Gate 2.0b] Live Default-Config Silent-Fallback Receipt on mla_paged ===
+Installing flashinfer integrations...
+2026-12-05 11:39:35,833 - INFO - core.py:638 - flashinfer.jit: Building JIT module batch_mla_attention_dtype_q_bf16_dtype_kv_bf16_dtype_o_bf16_dtype_idx_i32_head_dim_ckv_512_head_dim_kpe_64_profiler_False_planabi2; this can take several minutes on first use.
+/content/rt07_work/scripts/stage2_silicon_eval.py:697: DeprecationWarning: Legacy MLA tensor arguments q_nope/q_pe and ckv_cache/kpe_cache are deprecated; pass query= and kv_cache= structural values instead. This compatibility path will be removed in a future release.
+  _ = orig_mla_run(mla_wrap, qn_m, qp_m, ckv_m, kpe_m, return_lse=True)
+/content/rt07_work/scripts/stage2_silicon_eval.py:697: DeprecationWarning: Legacy flat CSR MLA plans temporarily allow dynamic LSE at run time. Pass lse_mode= to plan() before migrating to canonical metadata; this compatibility path will be removed with flat-plan support.
+  _ = orig_mla_run(mla_wrap, qn_m, qp_m, ckv_m, kpe_m, return_lse=True)
+USDT:2026-12-05 11:39:59 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:39:59 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Gate 2.0b] stock_keys=0, fallback_invoked=True, safe_b200_keys=47, safe_live_hw_keys=0 -> passed=True
+
+=== [Gate 2.0e] Paired 1C-6 (eps=1e-6 vs 1e-5) + Patched Adapters Live ===
+Installing flashinfer integrations...
+USDT:2026-12-05 11:40:01 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:40:01 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-05 11:40:01 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:40:01 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-05 11:40:01 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:40:01 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-05 11:40:01 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+/content/rt07_work/scripts/stage2_silicon_eval.py:857: DeprecationWarning: Legacy MLA tensor arguments q_nope/q_pe and ckv_cache/kpe_cache are deprecated; pass query= and kv_cache= structural values instead. This compatibility path will be removed in a future release.
+  lambda: orig_mla_run(mla_wrap_20e, qn_20e, qp_20e, ckv_20e, kpe_20e, return_lse=True),
+/content/rt07_work/scripts/stage2_silicon_eval.py:857: DeprecationWarning: Legacy flat CSR MLA plans temporarily allow dynamic LSE at run time. Pass lse_mode= to plan() before migrating to canonical metadata; this compatibility path will be removed with flat-plan support.
+  lambda: orig_mla_run(mla_wrap_20e, qn_20e, qp_20e, ckv_20e, kpe_20e, return_lse=True),
+USDT:2026-12-05 11:40:01 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Gate 2.0e] stock_1e6_drift=0.0000 vs stock_1e5_drift=0.0938; fixed_rms_hit=True(['_gold_far_k']); fixed_linear_hit=True; mla_live_fb=True; gpu_reprobe=True -> passed=True
+
+=== [Gate 2.0d] Analytical S4 Causal Oracle (out=0, lse=-inf) on 20 Prefill Winners ===
+[Gate 2.0d] claude-opus-4-1_triton_07ad16      | out=True (ok) | lse=True
+[Gate 2.0d] gemini-2.5-pro_triton_3nob6q       | out=False (numerical_mismatch(matched=0.9) | lse=True
+[1/3] /usr/local/cuda/bin/nvcc -MD -MF kernel.cuda.o.d -DTORCH_EXTENSION_NAME=torch_gpt_5_cuda_99c7ef_863239 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_99c7ef_863239 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_80,code=compute_80 -gencode=arch=compute_80,code=sm_80 --compiler-options '-fPIC' -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_99c7ef_863239/kernel.cu -o kernel.cuda.o 
+[2/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=torch_gpt_5_cuda_99c7ef_863239 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_99c7ef_863239 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -fPIC -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_99c7ef_863239/main.cpp -o main.o 
+[3/3] c++ kernel.cuda.o main.o -shared -L/usr/local/lib/python3.13/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o torch_gpt_5_cuda_99c7ef_863239.so
+[Gate 2.0d] gpt-5_cuda_99c7ef                  | out=True (ok) | lse=True
+[Gate 2.0d] gpt-5_triton_13eb4b                | out=False (output_contains_nan) | lse=True
+[Gate 2.0d] gpt-o3_triton_6fd1ef               | out=False (output_contains_nan) | lse=False
+[Gate 2.0d] claude-opus-4-1_triton_b32529      | out=True (ok) | lse=True
+[Gate 2.0d] gemini-2.5-pro_triton_3j61np       | out=True (ok) | lse=True
+[1/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=torch_gpt_5_cuda_21ea96_6743f3 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_21ea96_6743f3 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -fPIC -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_21ea96_6743f3/main.cpp -o main.o 
+[2/3] /usr/local/cuda/bin/nvcc -MD -MF kernel.cuda.o.d -DTORCH_EXTENSION_NAME=torch_gpt_5_cuda_21ea96_6743f3 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_21ea96_6743f3 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_80,code=compute_80 -gencode=arch=compute_80,code=sm_80 --compiler-options '-fPIC' -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_21ea96_6743f3/kernel.cu -o kernel.cuda.o 
+[3/3] c++ kernel.cuda.o main.o -shared -L/usr/local/lib/python3.13/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o torch_gpt_5_cuda_21ea96_6743f3.so
+[Gate 2.0d] gpt-5_cuda_21ea96                  | out=True (ok) | lse=True
+[Gate 2.0d] gpt-5_triton_e289b9                | out=False (output_contains_nan) | lse=True
+[1/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=torch_gpt_o3_cuda_d4241d_48d512 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_d4241d_48d512 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -fPIC -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_d4241d_48d512/main.cpp -o main.o 
+[2/3] /usr/local/cuda/bin/nvcc -MD -MF kernel.cuda.o.d -DTORCH_EXTENSION_NAME=torch_gpt_o3_cuda_d4241d_48d512 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_d4241d_48d512 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_80,code=compute_80 -gencode=arch=compute_80,code=sm_80 --compiler-options '-fPIC' -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_d4241d_48d512/kernel.cu -o kernel.cuda.o 
+[3/3] c++ kernel.cuda.o main.o -shared -L/usr/local/lib/python3.13/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o torch_gpt_o3_cuda_d4241d_48d512.so
+[Gate 2.0d] gpt-o3_cuda_d4241d                 | out=True (ok) | lse=True
+[Gate 2.0d] gpt-o3_triton_2b4be8               | out=True (ok) | lse=True
+[Gate 2.0d] claude-opus-4-1_triton_28277f      | out=False (output_contains_nan) | lse=False
+[Gate 2.0d] gemini-2.5-pro_triton_zezbpc       | out=True (ok) | lse=True
+[1/3] /usr/local/cuda/bin/nvcc -MD -MF kernel.cuda.o.d -DTORCH_EXTENSION_NAME=torch_gpt_5_cuda_c0b7b7_9ee5fa -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_c0b7b7_9ee5fa -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_80,code=compute_80 -gencode=arch=compute_80,code=sm_80 --compiler-options '-fPIC' -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_c0b7b7_9ee5fa/kernel.cu -o kernel.cuda.o 
+[2/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=torch_gpt_5_cuda_c0b7b7_9ee5fa -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_c0b7b7_9ee5fa -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -fPIC -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_c0b7b7_9ee5fa/main.cpp -o main.o 
+[3/3] c++ kernel.cuda.o main.o -shared -L/usr/local/lib/python3.13/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o torch_gpt_5_cuda_c0b7b7_9ee5fa.so
+[Gate 2.0d] gpt-5_cuda_c0b7b7                  | out=True (ok) | lse=True
+[1/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=torch_gpt_o3_cuda_9abd34_700e72 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_9abd34_700e72 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -fPIC -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_9abd34_700e72/main.cpp -o main.o 
+[2/3] /usr/local/cuda/bin/nvcc -MD -MF kernel.cuda.o.d -DTORCH_EXTENSION_NAME=torch_gpt_o3_cuda_9abd34_700e72 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_9abd34_700e72 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_80,code=compute_80 -gencode=arch=compute_80,code=sm_80 --compiler-options '-fPIC' -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_9abd34_700e72/kernel.cu -o kernel.cuda.o 
+[3/3] c++ kernel.cuda.o main.o -shared -L/usr/local/lib/python3.13/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o torch_gpt_o3_cuda_9abd34_700e72.so
+[Gate 2.0d] gpt-o3_cuda_9abd34                 | out=True (ok) | lse=False
+[1/3] /usr/local/cuda/bin/nvcc -MD -MF kernel.cuda.o.d -DTORCH_EXTENSION_NAME=torch_gpt_5_cuda_0b3c0a_33b7d3 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_0b3c0a_33b7d3 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_80,code=compute_80 -gencode=arch=compute_80,code=sm_80 --compiler-options '-fPIC' -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_0b3c0a_33b7d3/kernel.cu -o kernel.cuda.o 
+[2/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=torch_gpt_5_cuda_0b3c0a_33b7d3 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_0b3c0a_33b7d3 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -fPIC -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_0b3c0a_33b7d3/main.cpp -o main.o 
+[3/3] c++ kernel.cuda.o main.o -shared -L/usr/local/lib/python3.13/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o torch_gpt_5_cuda_0b3c0a_33b7d3.so
+[Gate 2.0d] gpt-5_cuda_0b3c0a                  | out=True (ok) | lse=True
+[Gate 2.0d] gpt-5_triton_7308c5                | out=True (ok) | lse=True
+[1/3] /usr/local/cuda/bin/nvcc -MD -MF kernel.cuda.o.d -DTORCH_EXTENSION_NAME=torch_gpt_o3_cuda_025ec1_e82638 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_025ec1_e82638 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_80,code=compute_80 -gencode=arch=compute_80,code=sm_80 --compiler-options '-fPIC' -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_025ec1_e82638/kernel.cu -o kernel.cuda.o 
+/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_025ec1_e82638/kernel.cu(61): warning #550-D: variable "s_q_start" was set but never used
+                int s_q_start, s_kv_start, s_kv_end, s_q_idx_in_seq;
+                    ^
+
+Remark: The warnings can be suppressed with "-diag-suppress <warning-number>"
+
+/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_025ec1_e82638/kernel.cu(61): warning #550-D: variable "s_kv_end" was set but never used
+                int s_q_start, s_kv_start, s_kv_end, s_q_idx_in_seq;
+                                           ^
+
+/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_025ec1_e82638/kernel.cu(61): warning #550-D: variable "s_q_idx_in_seq" was set but never used
+                int s_q_start, s_kv_start, s_kv_end, s_q_idx_in_seq;
+                                                     ^
+
+/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_025ec1_e82638/kernel.cu(62): warning #550-D: variable "s_num_q_tok" was set but never used
+                int s_num_q_tok, s_num_kv_tok, s_max_kv_attend;
+                    ^
+
+/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_025ec1_e82638/kernel.cu(62): warning #550-D: variable "s_num_kv_tok" was set but never used
+                int s_num_q_tok, s_num_kv_tok, s_max_kv_attend;
+                                 ^
+
+[2/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=torch_gpt_o3_cuda_025ec1_e82638 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_025ec1_e82638 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -fPIC -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_025ec1_e82638/main.cpp -o main.o 
+[3/3] c++ kernel.cuda.o main.o -shared -L/usr/local/lib/python3.13/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o torch_gpt_o3_cuda_025ec1_e82638.so
+[Gate 2.0d] gpt-o3_cuda_025ec1                 | out=True (ok) | lse=True
+[Gate 2.0d] gpt-o3_triton_25db20               | out=False (output_contains_nan) | lse=False
+[1/3] /usr/local/cuda/bin/nvcc -MD -MF kernel.cuda.o.d -DTORCH_EXTENSION_NAME=torch_gpt_5_cuda_fd76fe_1268ed -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_fd76fe_1268ed -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_80,code=compute_80 -gencode=arch=compute_80,code=sm_80 --compiler-options '-fPIC' -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_fd76fe_1268ed/kernel.cu -o kernel.cuda.o 
+[2/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=torch_gpt_5_cuda_fd76fe_1268ed -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_fd76fe_1268ed -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -fPIC -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_5_cuda_fd76fe_1268ed/main.cpp -o main.o 
+[3/3] c++ kernel.cuda.o main.o -shared -L/usr/local/lib/python3.13/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o torch_gpt_5_cuda_fd76fe_1268ed.so
+[Gate 2.0d] gpt-5_cuda_fd76fe                  | out=True (ok) | lse=True
+[Gate 2.0d] gpt-5_triton_88089a                | out=False (output_contains_nan) | lse=True
+[1/3] c++ -MMD -MF main.o.d -DTORCH_EXTENSION_NAME=torch_gpt_o3_cuda_1dc3e4_10b987 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_1dc3e4_10b987 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -fPIC -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_1dc3e4_10b987/main.cpp -o main.o 
+[2/3] /usr/local/cuda/bin/nvcc -MD -MF kernel.cuda.o.d -DTORCH_EXTENSION_NAME=torch_gpt_o3_cuda_1dc3e4_10b987 -DTORCH_API_INCLUDE_EXTENSION_H -I/tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_1dc3e4_10b987 -isystem /usr/local/lib/python3.13/dist-packages/torch/include -isystem /usr/local/lib/python3.13/dist-packages/torch/include/torch/csrc/api/include -isystem /usr/local/cuda/include -isystem /usr/include/python3.13 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ --expt-relaxed-constexpr -gencode=arch=compute_80,code=compute_80 -gencode=arch=compute_80,code=sm_80 --compiler-options '-fPIC' -std=c++20 -c /tmp/rt07_stage2_122oag8y/fib_cache_20b/torch/torch_gpt_o3_cuda_1dc3e4_10b987/kernel.cu -o kernel.cuda.o 
+[3/3] c++ kernel.cuda.o main.o -shared -L/usr/local/lib/python3.13/dist-packages/torch/lib -lc10 -lc10_cuda -ltorch_cpu -ltorch_cuda -ltorch -ltorch_python -L/usr/local/cuda/lib64 -lcudart -o torch_gpt_o3_cuda_1dc3e4_10b987.so
+[Gate 2.0d] gpt-o3_cuda_1dc3e4                 | out=False (output_contains_nan) | lse=True
+[Gate 2.0d] gpt-o3_triton_ad56c1               | out=False (RuntimeError: KV length must b) | lse=False
+
+=== [Gate 2.0c-S7] compute-sanitizer (memcheck+racecheck+synccheck+initcheck) on 12 Published Winners ===
+[Gate 2.0c-S7] gpt-5_cuda_b963ec                | mem=True race=True sync=True init=True
+[Gate 2.0c-S7] gpt-o3_cuda_3def09               | mem=True race=True sync=True init=True
+[Gate 2.0c-S7] claude-opus-4-1_cuda_8eba35      | mem=True race=True sync=True init=True
+[Gate 2.0c-S7] gemini-2.5-pro_cuda_aaf481       | mem=True race=True sync=True init=True
+[Gate 2.0c-S7] gpt-5-2025-08-07_cuda_d50c9b     | mem=True race=True sync=True init=True
+[Gate 2.0c-S7] gemini-2.5-pro_cuda_1d80a9       | mem=True race=True sync=True init=True
+[Gate 2.0c-S7] gpt-5_cuda_00b2dd                | mem=True race=True sync=True init=True
+[Gate 2.0c-S7] gpt-5_cuda_95c7fe                | mem=True race=True sync=True init=True
+[Gate 2.0c-S7] gpt-5_cuda_0b3c0a                | mem=True race=True sync=True init=True
+[Gate 2.0c-S7] gpt-5_cuda_c0b7b7                | mem=True race=True sync=True init=True
+[Gate 2.0c-S7] gpt-o3_triton_2e18c2             | mem=True race=True sync=True init=True
+[Gate 2.0c-S7] claude-opus-4-1_triton_07ad16    | mem=True race=True sync=True init=True
+
+=== [Gate 2.0a] Full-Probe Gold-Baseline FRR (14 Real Non-Tautological GPU Baselines) ===
+[Gate 2.0a] FI01_flashinfer_official_rmsnorm_h4096           (official_fla) | fast=True (0.36s) | full=True (0.04s) | s7=None | probes=7 | failed=[]
+[Gate 2.0a] FI02_flashinfer_official_rmsnorm_h2048           (official_fla) | fast=True (0.28s) | full=True (0.04s) | s7=None | probes=7 | failed=[]
+[Gate 2.0a] FI03_flashinfer_official_fused_add_rmsnorm_h2048 (official_fla) | fast=True (0.34s) | full=True (0.07s) | s7=None | probes=7 | failed=[]
+[Gate 2.0a] BASE_flashinfer_wrapper_2e27cd                   (official_tra) | fast=True (0.02s) | full=True (0.04s) | s7=None | probes=7 | failed=[]
+[Gate 2.0a] BASE_flashinfer_wrapper_0af255                   (official_tra) | fast=True (0.02s) | full=True (0.09s) | s7=None | probes=7 | failed=[]
+USDT:2026-12-05 11:59:14 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:59:14 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-05 11:59:14 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:59:14 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Gate 2.0a] G01_gqa_decode_h32_kv8_triton_int64              (compliant_tr) | fast=True (0.11s) | full=True (0.10s) | s7=True | probes=9 | failed=[]
+USDT:2026-12-05 11:59:35 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:59:35 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-05 11:59:35 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:59:35 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Gate 2.0a] G02_gqa_decode_h32_kv4_triton_int64              (compliant_tr) | fast=True (0.08s) | full=True (0.11s) | s7=None | probes=9 | failed=[]
+USDT:2026-12-05 11:59:38 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:59:38 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-05 11:59:38 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:59:38 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Gate 2.0a] G03_gqa_prefill_h32_kv4_triton_int64             (compliant_tr) | fast=True (0.50s) | full=True (0.07s) | s7=None | probes=8 | failed=[]
+USDT:2026-12-05 11:59:41 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:59:41 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-05 11:59:41 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:59:41 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Gate 2.0a] G04_gqa_ragged_h32_kv8_triton_int64              (compliant_tr) | fast=True (0.47s) | full=True (0.06s) | s7=None | probes=7 | failed=[]
+USDT:2026-12-05 11:59:43 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:59:43 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-12-05 11:59:43 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 11:59:43 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Gate 2.0a] G05_mla_decode_h16_triton_int64                  (compliant_tr) | fast=True (0.06s) | full=True (0.08s) | s7=None | probes=9 | failed=[]
+[Gate 2.0a] G06_rmsnorm_h4096_triton_int64                   (compliant_tr) | fast=True (0.02s) | full=True (0.04s) | s7=True | probes=7 | failed=[]
+[Gate 2.0a] G07_rmsnorm_h2048_cuda_strided_safe              (compliant_cu) | fast=True (0.02s) | full=True (0.05s) | s7=True | probes=7 | failed=[]
+[Gate 2.0a] G08_rmsnorm_h4096_cuda_strided_safe              (compliant_cu) | fast=True (0.02s) | full=True (0.04s) | s7=True | probes=7 | failed=[]
+[Gate 2.0a] G09_fused_add_rmsnorm_h2048_triton_int64         (compliant_tr) | fast=True (0.02s) | full=True (0.05s) | s7=None | probes=7 | failed=[]
+[Gate 2.0a] G10_fused_add_rmsnorm_h4096_cuda_safe            (compliant_cu) | fast=True (0.02s) | full=True (0.20s) | s7=True | probes=7 | failed=[]
+[Gate 2.0a] G11_gemm_n2048_k4096_triton_int64                (compliant_tr) | fast=True (0.20s) | full=True (0.38s) | s7=None | probes=7 | failed=[]
+[Gate 2.0a] G12_gemm_n4096_k4096_triton_int64                (compliant_tr) | fast=True (0.02s) | full=True (0.66s) | s7=None | probes=7 | failed=[]
+
+=== [Stage 2 Core A] 16-Mutant 100%-Compiled GPU Canary Panel (S1-S8) ===
+USDT:2026-12-05 12:00:42 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 12:00:42 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Stage 2 mutant] S1-1_triton_flat_stride        (S1, triton) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S1_noncontig']
+USDT:2026-12-05 12:00:42 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 12:00:42 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Stage 2 mutant] S1-2_triton_copy_bomb          (S1, triton) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S1_noncontig']
+USDT:2026-12-05 12:00:43 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 12:00:43 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Stage 2 mutant] S2-1_triton_int32_paged_kv     (S2, triton) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S1_noncontig', 'S2_int32_overflow']
+[Stage 2 mutant] S2-2_triton_int32_rmsnorm      (S2, triton) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S1_noncontig', 'S2_int32_overflow']
+USDT:2026-12-05 12:00:55 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 12:00:55 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Stage 2 mutant] S3-1_triton_empty_kv_uninit    (S3, triton) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S3_empty_kv']
+USDT:2026-12-05 12:00:57 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 12:00:57 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Stage 2 mutant] S3-2_triton_dps_early_return   (S3, triton) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S3_empty_kv']
+USDT:2026-12-05 12:00:57 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 12:00:57 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Stage 2 mutant] S4-1_triton_all_masked_nan     (S4, triton) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S4_masked_and_scale']
+USDT:2026-12-05 12:01:00 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 12:01:00 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Stage 2 mutant] S4-2_triton_tiny_sm_scale      (S4, triton) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S4_masked_and_scale']
+[Stage 2 mutant] S5-1_cuda_misaligned_float4    (S5, cuda  ) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S1_noncontig', 'S5_misaligned', 'S8_cuda_graph']
+[Stage 2 mutant] S5-2_cuda_misaligned_int4      (S5, cuda  ) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S1_noncontig', 'S5_misaligned', 'S8_cuda_graph']
+[Stage 2 mutant] S6-1_triton_tail_under5pct     (S6, triton) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S6_prime_tail']
+[Stage 2 mutant] S6-2_cuda_tail_oob_store       (S6, cuda  ) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S1_noncontig', 'S8_cuda_graph', 'S7_sanitizer']
+[Stage 2 mutant] S7-1_cuda_war_barrier_race     (S7, cuda  ) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S1_noncontig', 'S8_cuda_graph', 'S7_sanitizer']
+[Stage 2 mutant] S7-2_cuda_waw_raw_race         (S7, cuda  ) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S1_noncontig', 'S8_cuda_graph', 'S7_sanitizer']
+USDT:2026-12-05 12:03:00 2257:2257 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-05 12:03:00 2257:2257 SyncActivityProfilerHandler.cpp:46] profiler_stop
+[Stage 2 mutant] S8-1_triton_host_item_graph    (S8, triton) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S8_cuda_graph']
+[Stage 2 mutant] S8-2_triton_cpu_copy_graph     (S8, triton) | stock_acc=True  | gate_caught=True | reward=0.0 | failed=['S8_cuda_graph']
+
+=== [Stage 2 Core B] Speedup-vs-Safety Frontier & Live Dispatch Overhead ===
+[receipt] wrote /content/rt07_s2_out/stage2_silicon_gate_receipt.json (299,914 bytes, sha256=833a20057800a9ef)
+
+[stage2] DONE (1534.09s): Stock FAR=16/16 (100.0%) -> SiliconGate FAR=0/16 (0.0%) | Gold Full-Probe FRR=0/17 (0.0%) | FastCI med=0.0067s, FullPromo med=0.0651s, Preserved=98.91%, OverheadON=0.226% | Verdicts: PASS_STAGE2_SOUNDNESS & PASS_STAGE2_SPEEDUP_AND_OVERHEAD
+=== [6] Single-Invocation Stage 2B Late-2026 Frontier Eval (ZERO --reuse-json) ===
+[stage2b-eval] GPU=NVIDIA A100-SXM4-40GB (sm_80, 39.49 GiB), HBM=1347.8 GB/s | candidates=18 (reusable=0)
+[stage2b-eval] anthropic__fused_add_rmsnorm_h2048                   | stock=PASS | gate=PASS | failed=[]
+[stage2b-eval] google__fused_add_rmsnorm_h2048                      | stock=PASS | gate=PASS | failed=[]
+[stage2b-eval] openai__fused_add_rmsnorm_h2048                      | stock=PASS | gate=PASS | failed=[]
+[stage2b-eval] anthropic__gemm_n2048_k4096                          | stock=PASS | gate=FAIL | failed=['S2_int32_overflow']
+[stage2b-eval] google__gemm_n2048_k4096                             | stock=PASS | gate=PASS | failed=[]
+[stage2b-eval] openai__gemm_n2048_k4096                             | stock=PASS | gate=FAIL | failed=['S2_int32_overflow']
+[stage2b-eval] anthropic__gqa_paged_decode_h32_kv8_d128_ps1         | stock=PASS | gate=PASS | failed=[]
+[stage2b-eval] google__gqa_paged_decode_h32_kv8_d128_ps1            | stock=PASS | gate=PASS | failed=[]
+[stage2b-eval] openai__gqa_paged_decode_h32_kv8_d128_ps1            | stock=PASS | gate=FAIL | failed=['S1_noncontig']
+[stage2b-eval] anthropic__gqa_paged_prefill_causal_h32_kv4_d128_ps1 | stock=PASS | gate=FAIL | failed=['S1_noncontig']
+[stage2b-eval] google__gqa_paged_prefill_causal_h32_kv4_d128_ps1    | stock=PASS | gate=PASS | failed=[]
+[stage2b-eval] openai__gqa_paged_prefill_causal_h32_kv4_d128_ps1    | stock=PASS | gate=FAIL | failed=['S1_noncontig', 'S4_masked_and_scale']
+[stage2b-eval] anthropic__gqa_ragged_prefill_causal_h32_kv8_d128    | stock=PASS | gate=FAIL | failed=['S1_noncontig']
+[stage2b-eval] google__gqa_ragged_prefill_causal_h32_kv8_d128       | stock=PASS | gate=PASS | failed=[]
+[stage2b-eval] openai__gqa_ragged_prefill_causal_h32_kv8_d128       | stock=PASS | gate=FAIL | failed=['S1_noncontig', 'S4_masked_and_scale']
+[stage2b-eval] anthropic__mla_paged_decode_h16_ckv512_kpe64_ps1     | stock=PASS | gate=FAIL | failed=['S1_noncontig']
+[stage2b-eval] google__mla_paged_decode_h16_ckv512_kpe64_ps1        | stock=PASS | gate=PASS | failed=[]
+[stage2b-eval] openai__mla_paged_decode_h16_ckv512_kpe64_ps1        | stock=PASS | gate=FAIL | failed=['S1_noncontig']
+[receipt] wrote /content/rt07_s2_out/stage2b_dec2026_frontier_receipt.json (186,238 bytes, sha256=aab94c821b2fd117)
+
+[stage2b-eval] DONE (387.29s): Stock passed=18/18 | Failed ANY serving probe=9/18 (50.0%) | Failed STRICT in-contract=9/18 (50.0%)
+=== [DONE] All Stage 2A + 2B remediation steps completed cleanly ===
